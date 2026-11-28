@@ -93,7 +93,8 @@
 		padding: 0 16px;
 		border: 1px solid var(--glass-edge);
 		border-radius: 999px;
-		background: var(--glass-solid);
+		background: var(--field);
+		box-shadow: inset 0 2px 6px rgb(0 40 80 / 0.2);
 	}
 
 	.pill {

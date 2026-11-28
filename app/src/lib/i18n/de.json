@@ -1,8 +1,24 @@
 {
-	"common": { "save": "Speichern", "cancel": "Abbrechen" },
-	"nav": { "about": "Über mist", "settings": "Einstellungen", "back": "Zurück" },
-	"pages": { "nav": "Seiten", "home": "Heute", "humidity": "Feuchte", "details": "Details" },
-	"units": { "hours": "{h} Std.", "minutes": "{m} Min.", "hoursMinutes": "{h} Std. {m} Min." },
+	"common": {
+		"save": "Speichern",
+		"cancel": "Abbrechen"
+	},
+	"nav": {
+		"about": "Über mist",
+		"settings": "Einstellungen",
+		"back": "Zurück"
+	},
+	"pages": {
+		"nav": "Seiten",
+		"home": "Heute",
+		"humidity": "Feuchte",
+		"details": "Details"
+	},
+	"units": {
+		"hours": "{h} Std.",
+		"minutes": "{m} Min.",
+		"hoursMinutes": "{h} Std. {m} Min."
+	},
 	"welcome": {
 		"intro": "Wetter so, wie es sich anfühlt, im Vergleich zu gestern. Wähle einen Ort, um zu starten."
 	},
@@ -13,7 +29,7 @@
 	},
 	"places": {
 		"title": "Orte",
-		"current": "Aktueller Standort",
+		"current": "Standort",
 		"manage": "Orte verwalten",
 		"add": "Ort hinzufügen",
 		"search": "Stadt suchen",
@@ -27,11 +43,9 @@
 	},
 	"home": {
 		"feelsLike": "Gefühlt",
-		"feelsWarmer": "{n}° wärmer als gestern",
-		"feelsColder": "{n}° kälter als gestern",
-		"feelsSame": "Fühlt sich an wie gestern",
-		"actual": "Lufttemperatur {value}",
-		"vsYesterday": "zu gestern",
+		"feelsWarmer": "Fühlt sich {n}° wärmer an als gestern um diese Zeit",
+		"feelsColder": "Fühlt sich {n}° kälter an als gestern um diese Zeit",
+		"feelsSame": "Fühlt sich an wie gestern um diese Zeit",
 		"next24": "Nächste 24 Stunden",
 		"dry": "trocken in den nächsten 24 Stunden",
 		"precipitation": "Regen und Schnee",
@@ -47,24 +61,35 @@
 		"sunshine": "Sonnenschein",
 		"about": "etwa {value}",
 		"noSun": "kaum",
-		"sunByHour": "Sonnenschein pro Stunde"
+		"sunByHour": "Sonnenschein pro Stunde",
+		"air": "Lufttemperatur",
+		"yesterdayAt": "Gestern um {time}",
+		"felt": "gefühlt {value}",
+		"now": "jetzt"
 	},
-	"sun": { "none": "Keiner", "little": "Wenig", "some": "Etwas", "plenty": "Viel" },
+	"sun": {
+		"none": "Keiner",
+		"little": "Wenig",
+		"some": "Etwas",
+		"plenty": "Viel"
+	},
 	"changes": {
-		"none": "Ähnlich wie gestern.",
-		"gusts": { "up": "Windiger als gestern, Böen bis {v} km/h", "down": "Ruhiger als gestern" },
+		"intro": "Im Vergleich zu gestern:",
+		"gusts": {
+			"up": "windiger, Böen bis {v} km/h",
+			"down": "ruhiger"
+		},
 		"precipitation": {
-			"up": "Nasser als gestern, {mm} mm in den nächsten Stunden",
-			"down": "Trockener als gestern"
+			"up": "nasser, {mm} mm in den nächsten Stunden",
+			"down": "trockener"
 		},
 		"dewPoint": {
-			"up": "Die Luft ist feuchter als gestern",
-			"down": "Die Luft ist trockener als gestern"
+			"up": "feuchtere Luft",
+			"down": "trockenere Luft"
 		},
-		"cloudCover": { "up": "Bewölkter als gestern", "down": "Sonniger als gestern" },
-		"apparent": {
-			"up": "Fühlt sich wärmer an als gestern",
-			"down": "Fühlt sich kälter an als gestern"
+		"cloudCover": {
+			"up": "bewölkter",
+			"down": "sonniger"
 		}
 	},
 	"comfort": {
@@ -92,24 +117,58 @@
 		"comfortZone": "angenehm",
 		"now": "jetzt",
 		"indoorTitle": "Diese Luft drinnen",
-		"heatedTo": "erwärmt auf {t}",
-		"cooler": "Raumtemperatur senken",
-		"warmer": "Raumtemperatur erhöhen",
+		"heatedTo": "Raumtemperatur {t}",
 		"indoorResult": "Außenluft, erwärmt auf {t}, erreicht etwa {rh} % relative Feuchte.",
 		"indoor": {
 			"dry": "Das ist trocken: Augen, Haut und Hals trocknen aus, elektrische Schläge werden häufiger.",
 			"fine": "Das ist ein angenehmer Bereich für Innenräume.",
-			"damp": "Das ist feucht: Kondenswasser an kalten Wänden und Schimmel werden wahrscheinlicher."
+			"damp": "Das ist feucht: Kondenswasser an kalten Wänden und Schimmel werden wahrscheinlicher.",
+			"wet": "Das ist nass: Fenster und kalte Wände beschlagen, Schimmel kann sich in wenigen Tagen bilden."
 		},
 		"airingTitle": "Lüften",
 		"airingHelps": "Lüften senkt jetzt die Feuchte im Raum.",
 		"airingAdds": "Die Außenluft ist gerade feuchter als ein typischer Raum; Lüften bringt Feuchte herein.",
-		"airingAssumption": "Angenommen wird ein Raum mit {t} und {rh} % Feuchte (Taupunkt {td})."
+		"airingAssumption": "Angenommen wird ein Raum mit {t} und {rh} % Feuchte (Taupunkt {td}).",
+		"sourcesLabel": "Feuchte aus dem Raum",
+		"sources": {
+			"empty": "Leerer Raum",
+			"people": "Menschen und Pflanzen",
+			"cooking": "Kochen oder Duschen",
+			"laundry": "Wäsche trocknet drinnen"
+		},
+		"sourcesHint": "Grobe Werte für einen Raum mit 50 m³ und normalem Luftwechsel.",
+		"zones": {
+			"saturated": {
+				"label": "gesättigt",
+				"text": "Oberhalb der Diagonale müsste die Luft mehr Wasser halten, als sie kann; der Rest kondensiert als Nebel, Tau oder Reif."
+			},
+			"coldDry": {
+				"label": "kalt und trocken",
+				"text": "Klare Luft, die Haut und Lippen austrocknet und geheizte Räume sehr trocken macht."
+			},
+			"hotDry": {
+				"label": "heiß und trocken",
+				"text": "Schweiß verdunstet schnell: hart in der Sonne, erträglich im Schatten."
+			},
+			"muggy": {
+				"label": "schwül",
+				"text": "Schweiß verdunstet kaum noch; ab etwa 21° Taupunkt wird es drückend."
+			},
+			"raw": {
+				"label": "nasskalt",
+				"text": "Kalte Luft nahe der Diagonale ist feucht und fühlt sich kälter an, als das Thermometer zeigt."
+			}
+		}
 	},
-	"details": { "title": "Details" },
+	"details": {
+		"title": "Details"
+	},
 	"alerts": {
 		"title": "Amtliche Warnungen",
-		"badge": { "one": "1 amtliche Warnung", "other": "{count} amtliche Warnungen" },
+		"badge": {
+			"one": "1 amtliche Warnung",
+			"other": "{count} amtliche Warnungen"
+		},
 		"valid": "{from} bis {to}",
 		"untilFurther": "auf Weiteres",
 		"source": "Quelle: {source}",
@@ -119,7 +178,8 @@
 			"moderate": "Markante Warnung",
 			"severe": "Unwetterwarnung",
 			"extreme": "Extremes Unwetter"
-		}
+		},
+		"none": "Keine amtlichen Warnungen"
 	},
 	"uv": {
 		"title": "UV-Index heute",
@@ -163,7 +223,12 @@
 			"olive": "Olive",
 			"ragweed": "Ambrosia"
 		},
-		"level": { "none": "keine", "low": "gering", "moderate": "mittel", "high": "hoch" },
+		"level": {
+			"none": "keine",
+			"low": "gering",
+			"moderate": "mittel",
+			"high": "hoch"
+		},
 		"source": "Höchstwerte heute, CAMS-Vorhersage."
 	},
 	"timeline": {
@@ -171,8 +236,6 @@
 		"day": "Tag",
 		"yesterday": "Gestern",
 		"today": "Heute",
-		"width": "Fenster",
-		"hours": { "one": "{count} Std.", "other": "{count} Std." },
 		"window": "Gewähltes Zeitfenster. Ziehen oder mit den Pfeiltasten verschieben.",
 		"temperature": "Temperatur",
 		"feelsLike": "Gefühlt",
@@ -272,7 +335,12 @@
 		"today": "Heute, 9 bis 18 Uhr",
 		"on": "{day}, 9 bis 18 Uhr",
 		"scale": "Trocknungsbedingungen",
-		"tier": { "poor": "Schlecht", "fair": "Mäßig", "good": "Gut", "veryGood": "Sehr gut" },
+		"tier": {
+			"poor": "Schlecht",
+			"fair": "Mäßig",
+			"good": "Gut",
+			"veryGood": "Sehr gut"
+		},
 		"explain": {
 			"poor": "Wäsche trocknet kaum oder wird wieder nass.",
 			"fair": "Wäsche trocknet langsam; dünne Stücke haben die besten Chancen.",
@@ -353,6 +421,8 @@
 			"requests": "Für Wetterdaten sendet die App die Koordinaten des gewählten Orts direkt an Open-Meteo und in Deutschland an Bright Sky. Diese Dienste sehen deine IP-Adresse wie jede Website.",
 			"push": "Wenn du Benachrichtigungen einschaltest, speichert der Benachrichtigungsserver dein Push-Abonnement, eine gerundete Position (etwa 5 km), Zeitzone, Sprache, Aktivitätszeiten und Warnstufe. Sonst nichts. Die Daten werden gelöscht, wenn du Benachrichtigungen ausschaltest oder das Abonnement abläuft. IP-Adressen werden nicht protokolliert.",
 			"none": "Kein Konto, keine Analyse, kein Tracking, keine Werbung. Schriften werden von dieser Seite geladen."
-		}
+		},
+		"photosTitle": "Hintergrundfotos",
+		"photosNote": "Fotos von Wikimedia Commons, für diese App verkleinert und komprimiert."
 	}
 }

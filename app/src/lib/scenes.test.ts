@@ -1,0 +1,30 @@
+import { expect, it } from 'vitest';
+import { forecastFixture, T0 } from './insights/fixtures';
+import { sceneAt, sceneCandidates, seasonOf } from './scenes';
+
+it('maps months to seasons on both hemispheres', () => {
+	expect(seasonOf(1, 52)).toBe('winter');
+	expect(seasonOf(4, 41)).toBe('spring');
+	expect(seasonOf(7, 52)).toBe('summer');
+	expect(seasonOf(7, -33)).toBe('winter');
+});
+
+it('reads the sky of the current hour', () => {
+	const snowyNight = forecastFixture({ snowfall: () => 0.2, isDay: () => 0 });
+	expect(sceneAt(snowyNight, T0 + 3600, 52)).toEqual({
+		season: 'winter',
+		daypart: 'night',
+		sky: 'snow'
+	});
+	const grey = forecastFixture({ cloudCover: () => 90 });
+	expect(sceneAt(grey, T0 + 3600, 52).sky).toBe('cloudy');
+});
+
+it('falls back from exact to season-neutral to clear', () => {
+	expect(sceneCandidates({ season: 'autumn', daypart: 'night', sky: 'rain' }).slice(0, 4)).toEqual([
+		'autumn-night-rain',
+		'any-night-rain',
+		'autumn-night-clear',
+		'any-night-clear'
+	]);
+});

@@ -111,7 +111,7 @@
 	.status {
 		padding: 8px 14px;
 		border-radius: 999px;
-		background: var(--warn-bg);
+		background: rgb(255 255 255 / 0.18);
 		color: var(--warn);
 		font-size: 0.9rem;
 		text-align: center;

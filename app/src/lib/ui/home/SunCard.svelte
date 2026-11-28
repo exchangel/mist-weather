@@ -112,7 +112,7 @@
 	}
 
 	.t0 {
-		background: var(--hairline);
+		background: rgb(255 255 255 / 0.22);
 	}
 
 	.t1 {
@@ -124,7 +124,7 @@
 	}
 
 	.t3 {
-		background: rgb(235 160 20);
+		background: var(--sun);
 	}
 
 	.ends {

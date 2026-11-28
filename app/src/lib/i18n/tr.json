@@ -1,8 +1,24 @@
 {
-	"common": { "save": "Kaydet", "cancel": "Vazgeç" },
-	"nav": { "about": "mist hakkında", "settings": "Ayarlar", "back": "Geri" },
-	"pages": { "nav": "Sayfalar", "home": "Bugün", "humidity": "Nem", "details": "Detaylar" },
-	"units": { "hours": "{h} sa", "minutes": "{m} dk", "hoursMinutes": "{h} sa {m} dk" },
+	"common": {
+		"save": "Kaydet",
+		"cancel": "Vazgeç"
+	},
+	"nav": {
+		"about": "mist hakkında",
+		"settings": "Ayarlar",
+		"back": "Geri"
+	},
+	"pages": {
+		"nav": "Sayfalar",
+		"home": "Bugün",
+		"humidity": "Nem",
+		"details": "Detaylar"
+	},
+	"units": {
+		"hours": "{h} sa",
+		"minutes": "{m} dk",
+		"hoursMinutes": "{h} sa {m} dk"
+	},
 	"welcome": {
 		"intro": "Havayı nasıl hissettireceğine göre, dünle karşılaştırarak anlatır. Başlamak için bir yer seç."
 	},
@@ -27,11 +43,9 @@
 	},
 	"home": {
 		"feelsLike": "Hissedilen",
-		"feelsWarmer": "Dünden {n}° daha sıcak hissediliyor",
-		"feelsColder": "Dünden {n}° daha soğuk hissediliyor",
-		"feelsSame": "Dünkü gibi hissediliyor",
-		"actual": "Hava sıcaklığı {value}",
-		"vsYesterday": "düne göre",
+		"feelsWarmer": "Dün bu saate göre {n}° daha sıcak hissediliyor",
+		"feelsColder": "Dün bu saate göre {n}° daha soğuk hissediliyor",
+		"feelsSame": "Dün bu saattekiyle aynı hissediliyor",
 		"next24": "Sonraki 24 saat",
 		"dry": "sonraki 24 saat kuru",
 		"precipitation": "Yağmur ve kar",
@@ -47,22 +61,36 @@
 		"sunshine": "Güneşlenme",
 		"about": "yaklaşık {value}",
 		"noSun": "neredeyse yok",
-		"sunByHour": "Saat saat güneş"
+		"sunByHour": "Saat saat güneş",
+		"air": "Hava sıcaklığı",
+		"yesterdayAt": "Dün {time}",
+		"felt": "hissedilen {value}",
+		"now": "şimdi"
 	},
-	"sun": { "none": "Yok", "little": "Az", "some": "Orta", "plenty": "Bol" },
+	"sun": {
+		"none": "Yok",
+		"little": "Az",
+		"some": "Orta",
+		"plenty": "Bol"
+	},
 	"changes": {
-		"none": "Dünkünden pek farklı değil.",
+		"intro": "Düne göre:",
 		"gusts": {
-			"up": "Dünden daha rüzgarlı, hamleler en fazla {v} km/sa",
-			"down": "Dünden daha sakin"
+			"up": "daha rüzgarlı, hamleler en fazla {v} km/sa",
+			"down": "daha sakin"
 		},
 		"precipitation": {
-			"up": "Dünden daha yağışlı, önümüzdeki saatlerde {mm} mm",
-			"down": "Dünden daha kuru"
+			"up": "daha yağışlı, önümüzdeki saatlerde {mm} mm",
+			"down": "daha kuru"
 		},
-		"dewPoint": { "up": "Hava dünden daha nemli", "down": "Hava dünden daha kuru" },
-		"cloudCover": { "up": "Dünden daha bulutlu", "down": "Dünden daha güneşli" },
-		"apparent": { "up": "Dünden daha sıcak hissediliyor", "down": "Dünden daha soğuk hissediliyor" }
+		"dewPoint": {
+			"up": "hava daha nemli",
+			"down": "hava daha kuru"
+		},
+		"cloudCover": {
+			"up": "daha bulutlu",
+			"down": "daha güneşli"
+		}
 	},
 	"comfort": {
 		"veryDry": "çok kuru",
@@ -89,29 +117,69 @@
 		"comfortZone": "rahat",
 		"now": "şimdi",
 		"indoorTitle": "Bu hava içeride",
-		"heatedTo": "içerisi {t}",
-		"cooler": "İç sıcaklığı düşür",
-		"warmer": "İç sıcaklığı artır",
+		"heatedTo": "İç sıcaklık {t}",
 		"indoorResult": "Dış hava {t} ısıtılınca bağıl nem yaklaşık %{rh} olur.",
 		"indoor": {
 			"dry": "Bu kuru: göz, cilt ve boğaz kurur, statik elektrik çarpmaları artar.",
 			"fine": "Bu, iç mekan için rahat bir aralık.",
-			"damp": "Bu nemli: soğuk duvarlarda yoğuşma ve küf olasılığı artar."
+			"damp": "Bu nemli: soğuk duvarlarda yoğuşma ve küf olasılığı artar.",
+			"wet": "Bu ıslak: camlar ve soğuk duvarlar buğulanır, birkaç günde küf başlayabilir."
 		},
 		"airingTitle": "Havalandırma",
 		"airingHelps": "Şimdi pencereyi açmak içerideki nemi azaltır.",
 		"airingAdds": "Dış hava şu an tipik bir odadan daha nemli; havalandırmak içeriye nem katar.",
-		"airingAssumption": "{t} sıcaklıkta ve %{rh} nemli bir oda varsayılıyor (çiy noktası {td})."
+		"airingAssumption": "{t} sıcaklıkta ve %{rh} nemli bir oda varsayılıyor (çiy noktası {td}).",
+		"sourcesLabel": "İçeride açığa çıkan nem",
+		"sources": {
+			"empty": "Boş oda",
+			"people": "İnsanlar ve bitkiler",
+			"cooking": "Yemek veya duş",
+			"laundry": "İçeride kuruyan çamaşır"
+		},
+		"sourcesHint": "Normal havalandırmalı 50 m³ bir oda için kaba değerler.",
+		"zones": {
+			"saturated": {
+				"label": "doygun",
+				"text": "Diyagonalin üstünde hava taşıyabileceğinden fazla su taşırdı; fazlası sis, çiy veya kırağı olarak yoğuşur."
+			},
+			"coldDry": {
+				"label": "soğuk ve kuru",
+				"text": "Cildi ve dudakları kurutan, ısıtılan odaları çok kurutan berrak hava."
+			},
+			"hotDry": {
+				"label": "sıcak ve kuru",
+				"text": "Ter hızla buharlaşır: güneşte sert, gölgede katlanılabilir."
+			},
+			"muggy": {
+				"label": "bunaltıcı",
+				"text": "Ter artık iyi buharlaşamaz; yaklaşık 21° çiy noktasından sonra boğucu gelir."
+			},
+			"raw": {
+				"label": "nemli soğuk",
+				"text": "Diyagonale yakın soğuk hava nemlidir ve termometrenin gösterdiğinden daha soğuk hissedilir."
+			}
+		}
 	},
-	"details": { "title": "Detaylar" },
+	"details": {
+		"title": "Detaylar"
+	},
 	"alerts": {
 		"title": "Resmi uyarılar",
-		"badge": { "one": "1 resmi uyarı", "other": "{count} resmi uyarı" },
+		"badge": {
+			"one": "1 resmi uyarı",
+			"other": "{count} resmi uyarı"
+		},
 		"valid": "{from} – {to}",
 		"untilFurther": "yeni duyuruya kadar",
 		"source": "Kaynak: {source}",
 		"external": "Bu bölge için resmi uyarılar:",
-		"severity": { "minor": "Düşük", "moderate": "Orta", "severe": "Şiddetli", "extreme": "Aşırı" }
+		"severity": {
+			"minor": "Düşük",
+			"moderate": "Orta",
+			"severe": "Şiddetli",
+			"extreme": "Aşırı"
+		},
+		"none": "Resmi uyarı yok"
 	},
 	"uv": {
 		"title": "Bugünkü UV indeksi",
@@ -155,7 +223,12 @@
 			"olive": "Zeytin",
 			"ragweed": "Ambrosia"
 		},
-		"level": { "none": "yok", "low": "düşük", "moderate": "orta", "high": "yüksek" },
+		"level": {
+			"none": "yok",
+			"low": "düşük",
+			"moderate": "orta",
+			"high": "yüksek"
+		},
 		"source": "Bugünün en yüksek değerleri, CAMS tahmini."
 	},
 	"timeline": {
@@ -163,8 +236,6 @@
 		"day": "Gün",
 		"yesterday": "Dün",
 		"today": "Bugün",
-		"width": "Pencere",
-		"hours": { "one": "{count} sa", "other": "{count} sa" },
 		"window": "Seçili zaman penceresi. Sürükle ya da ok tuşlarıyla kaydır.",
 		"temperature": "Sıcaklık",
 		"feelsLike": "Hissedilen",
@@ -264,7 +335,12 @@
 		"today": "Bugün, 09.00–18.00",
 		"on": "{day}, 09.00–18.00",
 		"scale": "Kuruma koşulları",
-		"tier": { "poor": "Kötü", "fair": "Orta", "good": "İyi", "veryGood": "Çok iyi" },
+		"tier": {
+			"poor": "Kötü",
+			"fair": "Orta",
+			"good": "İyi",
+			"veryGood": "Çok iyi"
+		},
 		"explain": {
 			"poor": "Çamaşır pek kurumaz ya da yeniden ıslanabilir.",
 			"fair": "Çamaşır yavaş kurur; ince parçaların şansı daha yüksek.",
@@ -345,6 +421,8 @@
 			"requests": "Hava verisi için uygulama seçili yerin koordinatlarını doğrudan Open-Meteo'ya, Almanya'da ayrıca Bright Sky'a gönderir. Bu servisler her web sitesi gibi IP adresini görür.",
 			"push": "Bildirimleri açarsan bildirim sunucusu push aboneliğini, yuvarlanmış bir konumu (yaklaşık 5 km), saat dilimini, dili, aktivite saatlerini ve uyarı seviyesini saklar. Başka bir şey saklanmaz. Bildirimleri kapattığında veya abonelik sona erdiğinde veriler silinir. IP adresleri kaydedilmez.",
 			"none": "Hesap, analitik, izleme ve reklam yok. Yazı tipleri bu siteden yüklenir."
-		}
+		},
+		"photosTitle": "Arka plan fotoğrafları",
+		"photosNote": "Wikimedia Commons fotoğrafları, bu uygulama için küçültülüp sıkıştırıldı."
 	}
 }

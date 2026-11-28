@@ -1,8 +1,24 @@
 {
-	"common": { "save": "Save", "cancel": "Cancel" },
-	"nav": { "about": "About mist", "settings": "Settings", "back": "Back" },
-	"pages": { "nav": "Pages", "home": "Today", "humidity": "Humidity", "details": "Details" },
-	"units": { "hours": "{h} h", "minutes": "{m} min", "hoursMinutes": "{h} h {m} min" },
+	"common": {
+		"save": "Save",
+		"cancel": "Cancel"
+	},
+	"nav": {
+		"about": "About mist",
+		"settings": "Settings",
+		"back": "Back"
+	},
+	"pages": {
+		"nav": "Pages",
+		"home": "Today",
+		"humidity": "Humidity",
+		"details": "Details"
+	},
+	"units": {
+		"hours": "{h} h",
+		"minutes": "{m} min",
+		"hoursMinutes": "{h} h {m} min"
+	},
 	"welcome": {
 		"intro": "Weather told by how it feels, compared with yesterday. Choose a place to start."
 	},
@@ -13,7 +29,7 @@
 	},
 	"places": {
 		"title": "Places",
-		"current": "Current location",
+		"current": "My location",
 		"manage": "Manage places",
 		"add": "Add a place",
 		"search": "Search for a city",
@@ -27,11 +43,9 @@
 	},
 	"home": {
 		"feelsLike": "Feels like",
-		"feelsWarmer": "{n}° warmer than yesterday",
-		"feelsColder": "{n}° colder than yesterday",
-		"feelsSame": "Feels like yesterday",
-		"actual": "Air temperature {value}",
-		"vsYesterday": "vs. yesterday",
+		"feelsWarmer": "Feels {n}° warmer than yesterday at this time",
+		"feelsColder": "Feels {n}° colder than yesterday at this time",
+		"feelsSame": "Feels the same as yesterday at this time",
 		"next24": "Next 24 hours",
 		"dry": "dry for the next 24 hours",
 		"precipitation": "Rain and snow",
@@ -47,25 +61,36 @@
 		"sunshine": "Sunshine",
 		"about": "about {value}",
 		"noSun": "hardly any",
-		"sunByHour": "Sunshine by hour"
+		"sunByHour": "Sunshine by hour",
+		"air": "Air temperature",
+		"yesterdayAt": "Yesterday at {time}",
+		"felt": "felt {value}",
+		"now": "now"
 	},
-	"sun": { "none": "None", "little": "A little", "some": "Some", "plenty": "Plenty" },
+	"sun": {
+		"none": "None",
+		"little": "A little",
+		"some": "Some",
+		"plenty": "Plenty"
+	},
 	"changes": {
-		"none": "Much like yesterday.",
+		"intro": "Compared with yesterday:",
 		"gusts": {
-			"up": "Windier than yesterday, gusts up to {v} km/h",
-			"down": "Calmer than yesterday"
+			"up": "windier, gusts up to {v} km/h",
+			"down": "calmer"
 		},
 		"precipitation": {
-			"up": "Wetter than yesterday, {mm} mm in the next hours",
-			"down": "Drier than yesterday"
+			"up": "wetter, {mm} mm in the next hours",
+			"down": "drier"
 		},
 		"dewPoint": {
-			"up": "The air is more humid than yesterday",
-			"down": "The air is drier than yesterday"
+			"up": "more humid air",
+			"down": "drier air"
 		},
-		"cloudCover": { "up": "Cloudier than yesterday", "down": "Sunnier than yesterday" },
-		"apparent": { "up": "Feels warmer than yesterday", "down": "Feels colder than yesterday" }
+		"cloudCover": {
+			"up": "cloudier",
+			"down": "sunnier"
+		}
 	},
 	"comfort": {
 		"veryDry": "very dry",
@@ -92,24 +117,58 @@
 		"comfortZone": "comfortable",
 		"now": "now",
 		"indoorTitle": "This air indoors",
-		"heatedTo": "heated to {t}",
-		"cooler": "Lower indoor temperature",
-		"warmer": "Raise indoor temperature",
+		"heatedTo": "Indoor temperature {t}",
 		"indoorResult": "Outdoor air warmed to {t} reaches about {rh} % relative humidity.",
 		"indoor": {
 			"dry": "That is dry: eyes, skin and throat dry out and static shocks are more likely.",
 			"fine": "That is a comfortable indoor range.",
-			"damp": "That is damp: condensation on cold walls and mould become more likely."
+			"damp": "That is damp: condensation on cold walls and mould become more likely.",
+			"wet": "That is wet: windows and cold walls fog up and mould can start within days."
 		},
 		"airingTitle": "Airing out",
 		"airingHelps": "Opening the windows now lowers the humidity inside.",
 		"airingAdds": "The outside air is wetter than a typical room right now; airing adds moisture.",
-		"airingAssumption": "Assumes a room at {t} with {rh} % humidity (dew point {td})."
+		"airingAssumption": "Assumes a room at {t} with {rh} % humidity (dew point {td}).",
+		"sourcesLabel": "Moisture released indoors",
+		"sources": {
+			"empty": "Empty room",
+			"people": "People and plants",
+			"cooking": "Cooking or a shower",
+			"laundry": "Laundry drying inside"
+		},
+		"sourcesHint": "Rough values for a 50 m³ room with normal ventilation.",
+		"zones": {
+			"saturated": {
+				"label": "saturated",
+				"text": "Above the diagonal the air would hold more water than it can; the extra condenses as fog, dew or frost."
+			},
+			"coldDry": {
+				"label": "cold and dry",
+				"text": "Crisp air that dries out skin and lips, and makes heated rooms very dry."
+			},
+			"hotDry": {
+				"label": "hot and dry",
+				"text": "Sweat evaporates quickly: harsh in the sun, bearable in the shade."
+			},
+			"muggy": {
+				"label": "muggy",
+				"text": "Sweat can no longer evaporate well; from a dew point of about 21° it feels oppressive."
+			},
+			"raw": {
+				"label": "raw cold",
+				"text": "Cold air close to the diagonal is damp and feels colder than the thermometer says."
+			}
+		}
 	},
-	"details": { "title": "Details" },
+	"details": {
+		"title": "Details"
+	},
 	"alerts": {
 		"title": "Official warnings",
-		"badge": { "one": "1 official warning", "other": "{count} official warnings" },
+		"badge": {
+			"one": "1 official warning",
+			"other": "{count} official warnings"
+		},
 		"valid": "{from} until {to}",
 		"untilFurther": "further notice",
 		"source": "Source: {source}",
@@ -119,7 +178,8 @@
 			"moderate": "Moderate",
 			"severe": "Severe",
 			"extreme": "Extreme"
-		}
+		},
+		"none": "No official warnings"
 	},
 	"uv": {
 		"title": "UV index today",
@@ -163,7 +223,12 @@
 			"olive": "Olive",
 			"ragweed": "Ragweed"
 		},
-		"level": { "none": "none", "low": "low", "moderate": "moderate", "high": "high" },
+		"level": {
+			"none": "none",
+			"low": "low",
+			"moderate": "moderate",
+			"high": "high"
+		},
 		"source": "Highest values today, CAMS forecast."
 	},
 	"timeline": {
@@ -171,8 +236,6 @@
 		"day": "Day",
 		"yesterday": "Yesterday",
 		"today": "Today",
-		"width": "Window",
-		"hours": { "one": "{count} h", "other": "{count} h" },
 		"window": "Selected time window. Drag or use the arrow keys to move it.",
 		"temperature": "Temperature",
 		"feelsLike": "Feels",
@@ -272,7 +335,12 @@
 		"today": "Today, 9:00 to 18:00",
 		"on": "{day}, 9:00 to 18:00",
 		"scale": "Drying conditions",
-		"tier": { "poor": "Poor", "fair": "Fair", "good": "Good", "veryGood": "Very good" },
+		"tier": {
+			"poor": "Poor",
+			"fair": "Fair",
+			"good": "Good",
+			"veryGood": "Very good"
+		},
 		"explain": {
 			"poor": "Laundry will barely dry or may get wet again.",
 			"fair": "Laundry dries slowly; thin items have the best chance.",
@@ -353,6 +421,8 @@
 			"requests": "To get weather data, the app sends the coordinates of the selected place directly to Open-Meteo and, in Germany, to Bright Sky. These services see your IP address like any website does.",
 			"push": "If you turn on notifications, the notification server stores your push subscription, a rounded position (about 5 km), time zone, language, activity times and warning level. Nothing else. The data is deleted when you turn notifications off or the subscription expires. IP addresses are not logged.",
 			"none": "No accounts, no analytics, no tracking, no ads. Fonts are served from this site."
-		}
+		},
+		"photosTitle": "Background photos",
+		"photosNote": "Photos from Wikimedia Commons, resized and compressed for this app."
 	}
 }

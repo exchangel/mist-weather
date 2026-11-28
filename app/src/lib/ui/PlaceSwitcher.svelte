@@ -14,9 +14,6 @@
 		aria-controls="place-list"
 		onclick={() => (open = !open)}
 	>
-		{#if active?.gps}
-			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 20l8-4 8 4z" /></svg>
-		{/if}
 		<span>{active ? placeName(active) : ''}</span>
 		<svg class="chev" class:open viewBox="0 0 24 24" aria-hidden="true">
 			<path d="m6 9 6 6 6-6" />
@@ -47,6 +44,7 @@
 <style>
 	.switcher {
 		position: relative;
+		flex: 1;
 		min-width: 0;
 	}
 
@@ -58,8 +56,9 @@
 		padding: 6px 4px;
 		border: 0;
 		background: none;
-		font-size: 1.25rem;
+		font-size: 1.05rem;
 		font-weight: 600;
+		text-shadow: inherit;
 		cursor: pointer;
 	}
 
@@ -96,8 +95,10 @@
 		margin: 0;
 		padding: 8px;
 		list-style: none;
+		border: 1px solid var(--glass-edge);
 		border-radius: var(--radius-inner);
 		background: var(--glass-solid);
+		box-shadow: var(--glass-shadow);
 	}
 
 	.list button,
