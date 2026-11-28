@@ -12,7 +12,8 @@
 		dayStart,
 		windowStart = $bindable(),
 		windowHours,
-		occurrences
+		occurrences,
+		now
 	}: {
 		forecast: Forecast;
 		airQuality: AirQuality | null;
@@ -22,6 +23,7 @@
 		windowStart: number;
 		windowHours: number;
 		occurrences: Occurrence[];
+		now: number;
 	} = $props();
 
 	const HOURS = 24;
@@ -90,7 +92,7 @@
 				floor: 0,
 				series: [
 					{ key: t('home.windMean'), values: pick(h.windSpeed), kind: 'line', cls: 's1' },
-					{ key: t('home.gusts'), values: pick(h.windGusts), kind: 'line', cls: 's2' }
+					{ key: t('home.gusts'), values: pick(h.windGusts), kind: 'line', cls: 's3 dashed' }
 				]
 			},
 			{
@@ -145,6 +147,11 @@
 		return d;
 	}
 
+	const nowX = $derived.by(() => {
+		const offset = (now - h.time[dayStart]) / 3600;
+		return offset >= 0 && offset < HOURS ? LEFT + offset * col : null;
+	});
+
 	const total = $derived(panels.length * (PANEL_H + 22));
 	const winK = $derived(windowStart - dayStart);
 	const bands = $derived(
@@ -196,7 +203,7 @@
 	onpointerup={() => (dragging = false)}
 	onpointercancel={() => (dragging = false)}
 >
-	<svg {width} height={total + 18} aria-hidden="true">
+	<svg {width} height={total + 30} aria-hidden="true">
 		{#each bands as b (b.o.activity.id + b.o.start)}
 			{@const x0 = LEFT + Math.max(0, b.from) * col}
 			{@const x1 = LEFT + Math.min(HOURS, b.to) * col}
@@ -217,6 +224,10 @@
 				<line class="grid" x1={LEFT} x2={width} y1={PANEL_H - 4} y2={PANEL_H - 4} />
 				<text class="tick" x={LEFT - 4} y="10">{s.hi}</text>
 				<text class="tick" x={LEFT - 4} y={PANEL_H - 2}>{s.lo}</text>
+				{#if s.lo < 0 && s.hi > 0 && s.y(0) - 10 > 12 && PANEL_H - 2 - s.y(0) > 12}
+					<line class="zero" x1={LEFT} x2={width} y1={s.y(0)} y2={s.y(0)} />
+					<text class="tick" x={LEFT - 4} y={s.y(0) + 3}>0</text>
+				{/if}
 				{#each p.series as series (series.cls + series.key)}
 					{#if series.kind === 'line'}
 						<path class="line {series.cls}" d={linePath(series.values, s.y)} />
@@ -243,6 +254,11 @@
 				<text class="tick x" x={x(k)} y={total + 14}>{hour(h.time[i], forecast.timezone)}</text>
 			{/if}
 		{/each}
+
+		{#if nowX !== null}
+			<line class="now" x1={nowX} x2={nowX} y1="0" y2={total} />
+			<text class="now-label" x={nowX} y={total + 28}>{t('home.now')}</text>
+		{/if}
 
 		{#if winK + windowHours > 0 && winK < HOURS}
 			<rect
@@ -271,23 +287,23 @@
 	}
 
 	.label {
-		fill: var(--ink-soft);
+		fill: var(--plate-soft);
 		font-size: 12px;
 		font-weight: 600;
 	}
 
 	.key {
-		fill: var(--ink-faint);
+		fill: var(--plate-soft);
 		font-size: 11px;
 		text-anchor: end;
 	}
 
 	.grid {
-		stroke: var(--hairline);
+		stroke: var(--plate-grid);
 	}
 
 	.tick {
-		fill: var(--ink-faint);
+		fill: var(--plate-soft);
 		font-size: 10px;
 		text-anchor: end;
 	}
@@ -295,6 +311,28 @@
 	.tick.x {
 		text-anchor: middle;
 		font-size: 11px;
+	}
+
+	.zero {
+		stroke: var(--plate-soft);
+		stroke-opacity: 0.45;
+	}
+
+	.dashed {
+		stroke-dasharray: 5 3;
+	}
+
+	.now {
+		stroke: var(--plate-ink);
+		stroke-width: 1.5;
+		stroke-dasharray: 2 3;
+	}
+
+	.now-label {
+		fill: var(--plate-ink);
+		font-size: 11px;
+		font-weight: 700;
+		text-anchor: middle;
 	}
 
 	.line {
@@ -329,23 +367,23 @@
 	}
 
 	.sun {
-		fill: rgb(235 160 20);
+		fill: var(--sun);
 	}
 
 	.activity {
-		fill: var(--band);
+		fill: rgb(21 101 192 / 0.1);
 	}
 
 	.activity-label {
-		fill: var(--accent);
+		fill: var(--series-1);
 		font-size: 10px;
 		font-weight: 600;
 	}
 
 	.window {
-		fill: var(--accent-bright);
+		fill: var(--series-1);
 		fill-opacity: 0.12;
-		stroke: var(--accent-bright);
+		stroke: var(--series-1);
 		stroke-width: 2;
 	}
 </style>

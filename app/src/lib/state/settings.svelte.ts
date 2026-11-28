@@ -8,7 +8,6 @@ export interface Settings {
 	language: Language | null;
 	showAllCards: boolean;
 	indoorTemperature: number;
-	windowHours: number;
 	activities: Activity[];
 	notifications: boolean;
 	alertMinSeverity: Severity;
@@ -20,7 +19,6 @@ export const settings = $state<Settings>({
 	language: null,
 	showAllCards: false,
 	indoorTemperature: 21,
-	windowHours: 2,
 	activities: [],
 	notifications: false,
 	alertMinSeverity: 'moderate'

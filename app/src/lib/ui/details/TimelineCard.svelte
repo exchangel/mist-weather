@@ -26,7 +26,8 @@
 		now: number;
 	} = $props();
 
-	const WIDTHS = [1, 2, 3, 6, 12, 24];
+	// One hour is enough to read conditions; drag along the chart to move it.
+	const HOURS = 1;
 	const LIST_LIMIT = 4;
 
 	const h = $derived(forecast.hourly);
@@ -52,14 +53,13 @@
 		}
 	});
 
-	const hours = $derived(settings.windowHours);
 	const occurrences = $derived(
 		upcoming(settings.activities, h.time[0], forecast.timezone, forecast.daily.time.length + 1)
 	);
 	const next = $derived(occurrences.filter((o) => o.end > now).slice(0, LIST_LIMIT));
 	const summary = $derived(
 		windowStart >= 0
-			? summarizeWindow(forecast, airQuality, normals, h.time[windowStart], hours)
+			? summarizeWindow(forecast, airQuality, normals, h.time[windowStart], HOURS)
 			: null
 	);
 
@@ -79,17 +79,11 @@
 		}
 	}
 
-	function setWidth(w: number) {
-		settings.windowHours = w;
-		windowStart = Math.min(windowStart, h.time.length - w);
-	}
-
 	function jumpTo(o: Occurrence) {
 		const start = hourIndex(h.time, o.start);
 		if (start < 0) return;
 		const n = days.findLastIndex((d) => d.start <= start);
 		day = n;
-		settings.windowHours = Math.max(1, Math.min(24, Math.ceil((o.end - o.start) / 3600)));
 		windowStart = start;
 	}
 </script>
@@ -108,31 +102,25 @@
 	</div>
 
 	{#if day >= 0}
-		<Timeline
-			{forecast}
-			{airQuality}
-			dayStart={days[day].start}
-			bind:windowStart
-			windowHours={hours}
-			{occurrences}
-		/>
+		<div class="plate">
+			<Timeline
+				{forecast}
+				{airQuality}
+				dayStart={days[day].start}
+				bind:windowStart
+				windowHours={HOURS}
+				{occurrences}
+				{now}
+			/>
+		</div>
 	{/if}
-
-	<div class="chips widths" role="group" aria-label={t('timeline.width')}>
-		<span class="faint">{t('timeline.width')}</span>
-		{#each WIDTHS as w (w)}
-			<button class="pill small" aria-pressed={w === hours} onclick={() => setWidth(w)}>
-				{t('timeline.hours', { count: w })}
-			</button>
-		{/each}
-	</div>
 
 	{#if summary}
 		<div class="readout">
 			<h3>
 				{weekday(h.time[windowStart], forecast.timezone, 'long')},
 				{clockTime(h.time[windowStart], forecast.timezone)}–{clockTime(
-					h.time[windowStart] + hours * 3600,
+					h.time[windowStart] + HOURS * 3600,
 					forecast.timezone
 				)}
 			</h3>

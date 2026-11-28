@@ -9,60 +9,93 @@
 <section class="glass tray" id="alerts" tabindex="-1">
 	<h2>{t('alerts.title')}</h2>
 	{#each alerts as a (a.id)}
-		<article class="alert" data-severity={a.severity}>
-			<p class="level">{t(`alerts.severity.${a.severity}`)}</p>
-			<h3>{a.headline}</h3>
-			<p class="faint num">
-				{t('alerts.valid', {
-					from: dayAndTime(a.onset, timezone),
-					to: Number.isFinite(a.expires)
-						? dayAndTime(a.expires, timezone)
-						: t('alerts.untilFurther')
-				})}
-			</p>
+		<!-- Most warnings are minor; the headline is enough until someone wants the full text. -->
+		<details class="alert" data-severity={a.severity}>
+			<summary>
+				<span class="level">{t(`alerts.severity.${a.severity}`)}</span>
+				<span class="headline">{a.headline}</span>
+				<span class="faint num">
+					{t('alerts.valid', {
+						from: dayAndTime(a.onset, timezone),
+						to: Number.isFinite(a.expires)
+							? dayAndTime(a.expires, timezone)
+							: t('alerts.untilFurther')
+					})}
+				</span>
+			</summary>
 			<p class="text">{a.description}</p>
 			{#if a.instruction}<p class="text muted">{a.instruction}</p>{/if}
 			<p class="faint">{t('alerts.source', { source: a.source })}</p>
-		</article>
+		</details>
 	{/each}
 </section>
 
 <style>
 	.tray {
 		display: grid;
-		gap: 12px;
+		gap: 10px;
 		padding: 14px 16px;
 		scroll-margin-top: 16px;
 	}
 
 	.alert {
-		display: grid;
-		gap: 6px;
-		padding: 12px 14px;
+		border: 1px solid rgb(255 255 255 / 0.4);
 		border-left: 4px solid var(--warn);
 		border-radius: var(--radius-inner);
-		background: var(--warn-bg);
-	}
-
-	.alert[data-severity='minor'] {
-		border-left-color: #d9a400;
+		background: rgb(255 255 255 / 0.12);
 	}
 
 	.alert[data-severity='severe'],
 	.alert[data-severity='extreme'] {
-		border-left-color: #c0262d;
+		border-left-color: #ff8a7a;
+	}
+
+	summary {
+		position: relative;
+		display: grid;
+		gap: 2px;
+		padding: 10px 36px 10px 12px;
+		list-style: none;
+		cursor: pointer;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary::after {
+		content: '';
+		position: absolute;
+		top: 16px;
+		right: 14px;
+		width: 8px;
+		height: 8px;
+		border-right: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		transform: rotate(45deg);
+		transition: transform 0.25s var(--spring);
+	}
+
+	details[open] summary::after {
+		transform: rotate(225deg);
 	}
 
 	.level {
-		font-weight: 700;
 		color: var(--warn);
+		font-size: 0.85rem;
+		font-weight: 700;
 	}
 
-	h3 {
-		font-size: 1rem;
+	.headline {
+		font-weight: 600;
 	}
 
 	.text {
+		padding: 0 12px 8px;
 		white-space: pre-line;
+	}
+
+	details > .faint {
+		padding: 0 12px 10px;
 	}
 </style>
