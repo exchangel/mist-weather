@@ -1,26 +1,24 @@
 /* Only the Latin subsets: English, German and Turkish need nothing else. */
 @font-face {
-	font-family: 'Source Sans 3 Variable';
+	font-family: 'Varela Round';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 200 900;
-	src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2')
-		format('woff2-variations');
+	font-weight: 400;
+	src: url('@fontsource/varela-round/files/varela-round-latin-400-normal.woff2') format('woff2');
 	unicode-range:
 		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
 		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-	font-family: 'Source Sans 3 Variable';
+	font-family: 'Varela Round';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 200 900;
-	src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-ext-wght-normal.woff2')
-		format('woff2-variations');
+	font-weight: 400;
+	src: url('@fontsource/varela-round/files/varela-round-latin-ext-400-normal.woff2') format('woff2');
 	unicode-range:
 		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
 		U+A720-A7FF;
 }
 
@@ -45,7 +43,8 @@
 	--warn-glow: rgb(255 200 90 / 0.85);
 
 	--glass:
-		linear-gradient(180deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.1)), rgb(18 70 120 / 0.2);
+		linear-gradient(180deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.1)),
+		rgb(18 70 120 / var(--glass-tint, 0.2));
 	--glass-solid: rgb(22 78 132 / 0.94);
 	--glass-edge: rgb(255 255 255 / 0.7);
 	--glass-shine: rgb(255 255 255 / 0.55);
@@ -73,7 +72,7 @@
 	--radius-tray: 22px;
 	--radius-inner: 14px;
 	--gutter: 16px;
-	--font: 'Source Sans 3 Variable', 'Segoe UI', system-ui, sans-serif;
+	--font: 'Varela Round', 'Segoe UI', system-ui, sans-serif;
 }
 
 *,

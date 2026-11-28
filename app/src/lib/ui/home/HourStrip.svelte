@@ -229,7 +229,7 @@
 	}
 
 	path.mean {
-		stroke: var(--series-1);
+		stroke: var(--series-2);
 	}
 
 	path.gusts {
@@ -291,9 +291,12 @@
 		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
 	}
 
-	i.rain,
-	i.mean {
+	i.rain {
 		background: var(--series-1);
+	}
+
+	i.mean {
+		background: var(--series-2);
 	}
 
 	i.snow {

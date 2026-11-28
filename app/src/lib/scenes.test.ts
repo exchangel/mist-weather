@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { forecastFixture, T0 } from './insights/fixtures';
-import { sceneAt, sceneCandidates, scenePhoto, seasonOf } from './scenes';
+import { sceneAt, sceneStyle, seasonOf } from './scenes';
 
 it('maps months to seasons on both hemispheres', () => {
 	expect(seasonOf(1, 52)).toBe('winter');
@@ -20,17 +20,26 @@ it('reads the sky of the current hour', () => {
 	expect(sceneAt(grey, T0 + 3600, 52).sky).toBe('cloudy');
 });
 
-it('falls back from exact to season-neutral to clear', () => {
-	expect(sceneCandidates({ season: 'autumn', daypart: 'night', sky: 'rain' }).slice(0, 4)).toEqual([
-		'autumn-night-rain',
-		'any-night-rain',
-		'autumn-night-clear',
-		'any-night-clear'
-	]);
+it('styles every combination of season, time and sky', () => {
+	for (const season of ['winter', 'spring', 'summer', 'autumn'] as const) {
+		for (const daypart of ['day', 'night'] as const) {
+			for (const sky of ['clear', 'cloudy', 'rain', 'snow'] as const) {
+				const style = sceneStyle({ season, daypart, sky });
+				expect(style.background).toMatch(/linear-gradient\(180deg, #/);
+				expect(style.background).not.toContain('undefined');
+			}
+		}
+	}
 });
 
-it('picks the first photo that exists', () => {
-	const scene = { season: 'autumn', daypart: 'day', sky: 'rain' } as const;
-	expect(scenePhoto(scene, new Set(['any-day-rain', 'autumn-day-clear']))).toBe('any-day-rain');
-	expect(scenePhoto(scene, new Set())).toBeNull();
+it('lets daylight in only on clear days', () => {
+	expect(sceneStyle({ season: 'summer', daypart: 'day', sky: 'clear' }).background).toContain(
+		'255 236 150'
+	);
+	expect(sceneStyle({ season: 'summer', daypart: 'day', sky: 'rain' }).background).not.toContain(
+		'radial'
+	);
+	expect(sceneStyle({ season: 'summer', daypart: 'night', sky: 'clear' }).background).not.toContain(
+		'radial'
+	);
 });

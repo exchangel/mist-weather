@@ -4,12 +4,9 @@ import { self } from '$app/service-worker';
 import type { PushPayload } from '../lib/push/payload';
 
 const CACHE = `mist-${version}`;
-// Photos are large and only one is shown at a time, so they are cached when first used.
-const PHOTOS = '/scenes/';
-const PHOTO_CACHE = 'mist-scenes';
 const SHELL = [
 	...immutable.map((f) => f.path),
-	...assets.map((f) => f.path).filter((p) => !`/${p}`.replace(/^\/\//, '/').startsWith(PHOTOS)),
+	...assets.map((f) => f.path),
 	...prerendered.map((f) => f.path)
 ];
 
@@ -26,31 +23,15 @@ self.addEventListener('activate', (event) => {
 	event.waitUntil(
 		caches
 			.keys()
-			.then((keys) =>
-				Promise.all(
-					keys.filter((k) => k !== CACHE && k !== PHOTO_CACHE).map((k) => caches.delete(k))
-				)
-			)
+			.then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
 			.then(() => self.clients.claim())
 	);
 });
 
-// App shell and photos only. Weather data lives in IndexedDB, so API calls go straight to the network.
+// App shell only. Weather data lives in IndexedDB, so API calls go straight to the network.
 self.addEventListener('fetch', (event) => {
 	const url = new URL(event.request.url);
 	if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
-	if (url.pathname.startsWith(PHOTOS)) {
-		event.respondWith(
-			caches.open(PHOTO_CACHE).then(async (cache) => {
-				const hit = await cache.match(event.request);
-				if (hit) return hit;
-				const res = await fetch(event.request);
-				if (res.ok) await cache.put(event.request, res.clone());
-				return res;
-			})
-		);
-		return;
-	}
 	event.respondWith(
 		caches.match(event.request, { ignoreSearch: true }).then(
 			(hit) =>

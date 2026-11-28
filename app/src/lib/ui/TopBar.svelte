@@ -4,6 +4,7 @@
 	import { goToPage } from '#lib/state/pager.svelte.ts';
 	import { weather } from '#lib/state/weather.svelte.ts';
 	import Bubble from './Bubble.svelte';
+	import Logo from './Logo.svelte';
 	import PlaceSwitcher from './PlaceSwitcher.svelte';
 
 	const alertCount = $derived(weather.alerts.length);
@@ -12,8 +13,7 @@
 <header>
 	<!-- The app name doubles as the way to the about page. -->
 	<a class="brand press" href={resolve('/about')} aria-label={t('nav.about')}>
-		<img src="/icon.svg" alt="" width="30" height="30" />
-		<span class="name">mist</span>
+		<Logo />
 	</a>
 	<PlaceSwitcher />
 	<nav>
@@ -46,17 +46,6 @@
 		color: inherit;
 		text-decoration: none;
 		transition: transform 0.25s var(--spring);
-	}
-
-	.brand img {
-		border-radius: 50%;
-		box-shadow: 0 2px 6px rgb(0 40 80 / 0.3);
-	}
-
-	.name {
-		font-size: 1.35rem;
-		font-weight: 700;
-		letter-spacing: -0.01em;
 	}
 
 	nav {
