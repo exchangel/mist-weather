@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { forecastFixture, T0 } from './insights/fixtures';
-import { sceneAt, sceneCandidates, seasonOf } from './scenes';
+import { sceneAt, sceneCandidates, scenePhoto, seasonOf } from './scenes';
 
 it('maps months to seasons on both hemispheres', () => {
 	expect(seasonOf(1, 52)).toBe('winter');
@@ -27,4 +27,10 @@ it('falls back from exact to season-neutral to clear', () => {
 		'autumn-night-clear',
 		'any-night-clear'
 	]);
+});
+
+it('picks the first photo that exists', () => {
+	const scene = { season: 'autumn', daypart: 'day', sky: 'rain' } as const;
+	expect(scenePhoto(scene, new Set(['any-day-rain', 'autumn-day-clear']))).toBe('any-day-rain');
+	expect(scenePhoto(scene, new Set())).toBeNull();
 });

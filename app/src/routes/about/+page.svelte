@@ -3,7 +3,6 @@
 	import { NORMAL_FIRST_YEAR, NORMAL_LAST_YEAR } from '#lib/api/archive.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { IMPRESSUM } from '#lib/legal.ts';
-	import { licenseUrl, SCENE_PHOTOS } from '#lib/scenes.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 
 	const METHODS = [
@@ -62,25 +61,6 @@
 				{t('about.sources.dwd')}
 				<a href="https://brightsky.dev/" target="_blank" rel="external noopener">Bright Sky</a>
 			</li>
-		</ul>
-	</section>
-
-	<section class="glass tray" id="photos">
-		<h2>{t('about.photosTitle')}</h2>
-		<p class="faint">{t('about.photosNote')}</p>
-		<ul>
-			{#each Object.values(SCENE_PHOTOS) as photo (photo.source)}
-				<li>
-					<a href={photo.source} target="_blank" rel="external noopener">{photo.author}</a>,
-					{#if licenseUrl(photo.license)}
-						<a href={licenseUrl(photo.license)} target="_blank" rel="external noopener">
-							{photo.license}
-						</a>
-					{:else}
-						{photo.license}
-					{/if}
-				</li>
-			{/each}
 		</ul>
 	</section>
 

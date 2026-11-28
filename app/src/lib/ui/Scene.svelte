@@ -1,22 +1,78 @@
-<script lang="ts">
-	import { scenePhoto, type Scene } from '#lib/scenes.ts';
+<script lang="ts" module>
+	import { assets } from '$app/manifest';
 
-	let { scene, blurred }: { scene: Scene; blurred: boolean } = $props();
+	const FOLDER = 'scenes/';
+	// Scene key -> URL, for whatever photos have been dropped into static/scenes.
+	const FILES = new Map(
+		assets
+			.map((a) => (a.path as string).replace(/^\//, ''))
+			.filter((p) => p.startsWith(FOLDER) && /\.(jpe?g|webp)$/.test(p))
+			.map((p) => [p.slice(FOLDER.length).replace(/\.\w+$/, ''), `/${p}`])
+	);
+	const KEYS = new Set([...FILES.keys()].filter((k) => !k.endsWith('-wide')));
 
-	const photo = $derived(scenePhoto(scene));
+	// White text has to stay readable on the tinted pages, so the photo colour is pulled towards deep blue.
+	const DEEP: [number, number, number] = [22, 78, 128];
+
+	function mix(a: number[], b: number[], t: number): string {
+		return `rgb(${a.map((v, i) => Math.round(v * (1 - t) + b[i] * t)).join(' ')})`;
+	}
+
+	/** Average colour of an image, read from a tiny downscaled copy. */
+	function averageColour(src: string): Promise<number[]> {
+		return new Promise((resolve, reject) => {
+			const img = new Image();
+			img.onload = () => {
+				const canvas = document.createElement('canvas');
+				canvas.width = canvas.height = 8;
+				const ctx = canvas.getContext('2d')!;
+				ctx.drawImage(img, 0, 0, 8, 8);
+				const px = ctx.getImageData(0, 0, 8, 8).data;
+				const sum = [0, 0, 0];
+				for (let i = 0; i < px.length; i += 4) for (let c = 0; c < 3; c++) sum[c] += px[i + c];
+				resolve(sum.map((v) => v / (px.length / 4)));
+			};
+			img.onerror = reject;
+			img.src = src;
+		});
+	}
 </script>
 
-<div class="scene" class:blurred class:night={scene.daypart === 'night'} aria-hidden="true">
-	{#if photo}
-		<div class="photo" style:background-image="url('/scenes/{photo}.jpg')"></div>
+<script lang="ts">
+	import { MediaQuery } from 'svelte/reactivity';
+	import { scenePhoto, type Scene } from '#lib/scenes.ts';
+
+	let { scene, muted }: { scene: Scene; muted: boolean } = $props();
+
+	const landscape = new MediaQuery('(orientation: landscape)');
+	const key = $derived(scenePhoto(scene, KEYS));
+	const src = $derived(
+		key ? (landscape.current && FILES.get(`${key}-wide`)) || FILES.get(key) : undefined
+	);
+
+	let tint = $state<string | null>(null);
+
+	$effect(() => {
+		if (!src) {
+			tint = null;
+			return;
+		}
+		let current = true;
+		averageColour(src)
+			.then((c) => {
+				if (current) tint = `linear-gradient(180deg, ${mix(c, DEEP, 0.7)}, ${mix(c, DEEP, 0.45)})`;
+			})
+			.catch(() => (tint = null));
+		return () => (current = false);
+	});
+</script>
+
+<div class="scene" class:night={scene.daypart === 'night'} aria-hidden="true">
+	<div class="tint" style:background={tint}></div>
+	{#if src}
+		<div class="photo" class:hidden={muted} style:background-image="url('{src}')"></div>
 	{/if}
-	<div class="scrim"></div>
 	<div class="flare"></div>
-	<div class="bubbles">
-		<i style="--x: 74%; --y: 86%; --s: 64px"></i>
-		<i style="--x: 88%; --y: 80%; --s: 26px"></i>
-		<i style="--x: 6%; --y: 90%; --s: 38px"></i>
-	</div>
 </div>
 
 <style>
@@ -25,76 +81,57 @@
 		inset: 0;
 		z-index: -1;
 		overflow: hidden;
+	}
+
+	.tint {
+		position: absolute;
+		inset: 0;
 		background: linear-gradient(180deg, var(--sky-top), var(--sky-low));
+		transition: background 0.6s ease;
 	}
 
 	.photo {
 		position: absolute;
-		inset: -40px;
+		inset: 0;
 		background-position: center;
 		background-size: cover;
-		transition: filter 0.5s ease;
+		transition: opacity 0.5s ease;
 	}
 
-	/* The other pages keep the mood of the photo but not its detail. */
-	.blurred .photo {
-		filter: blur(26px) saturate(1.25);
-	}
-
-	/* Keeps white text readable on bright skies without hiding the photo. */
-	.scrim {
+	/* A light veil keeps white text readable on bright photos. */
+	.photo::after {
+		content: '';
 		position: absolute;
 		inset: 0;
 		background: linear-gradient(
 			180deg,
-			rgb(0 40 80 / 0.28) 0%,
-			rgb(0 40 80 / 0.08) 40%,
-			rgb(0 40 80 / 0.3) 100%
+			rgb(0 40 80 / 0.25),
+			rgb(0 40 80 / 0.05) 45%,
+			rgb(0 40 80 / 0.25)
 		);
 	}
 
-	.night .scrim {
-		background: rgb(0 15 40 / 0.35);
+	/* The other pages keep the photo's colour but not its detail. */
+	.photo.hidden {
+		opacity: 0;
 	}
 
 	.flare {
 		position: absolute;
-		top: -120px;
-		left: -120px;
-		width: 420px;
-		height: 420px;
+		top: -140px;
+		left: -140px;
+		width: 460px;
+		height: 460px;
 		background: radial-gradient(
 			circle,
-			rgb(255 255 255 / 0.55) 0%,
-			rgb(255 255 255 / 0.18) 22%,
+			rgb(255 255 255 / 0.4) 0%,
+			rgb(255 255 255 / 0.12) 24%,
 			transparent 60%
 		);
 		pointer-events: none;
 	}
 
-	.night .flare,
-	.blurred .flare {
-		opacity: 0.3;
-	}
-
-	.bubbles i {
-		position: absolute;
-		left: var(--x);
-		top: var(--y);
-		width: var(--s);
-		height: var(--s);
-		border: 1px solid rgb(255 255 255 / 0.6);
-		border-radius: 50%;
-		background: radial-gradient(
-			circle at 32% 28%,
-			rgb(255 255 255 / 0.85) 0 8%,
-			rgb(255 255 255 / 0.12) 30%,
-			rgb(120 200 255 / 0.15) 70%,
-			rgb(255 255 255 / 0.35) 100%
-		);
-	}
-
-	.blurred .bubbles {
-		opacity: 0;
+	.night .flare {
+		opacity: 0.25;
 	}
 </style>

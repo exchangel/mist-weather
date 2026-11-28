@@ -9,7 +9,7 @@ const PHOTOS = '/scenes/';
 const PHOTO_CACHE = 'mist-scenes';
 const SHELL = [
 	...immutable.map((f) => f.path),
-	...assets.map((f) => f.path).filter((p) => !p.startsWith(PHOTOS)),
+	...assets.map((f) => f.path).filter((p) => !`/${p}`.replace(/^\/\//, '/').startsWith(PHOTOS)),
 	...prerendered.map((f) => f.path)
 ];
 

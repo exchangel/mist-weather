@@ -48,6 +48,14 @@ Build the app against a local worker with `PUBLIC_PUSH_URL=http://localhost:8787
 5. `npm run deploy`. `APP_ORIGIN` and `VAPID_SUBJECT` in `wrangler.toml` must match the Pages URL; change them if `mist-weather.pages.dev` is not the one you get.
 6. In Cloudflare Pages, connect the GitHub repository: root directory `app`, build command `npm run build`, output `build`, environment variables `PUBLIC_PUSH_URL` (worker URL) and `PUBLIC_VAPID_KEY`.
 
+## Background photos
+
+Drop photos into `app/static/scenes/` and rebuild; no code changes are needed. Name them
+`<season>-<day|night>-<clear|cloudy|rain|snow>.jpg`, where season is `spring`, `summer`, `autumn`,
+`winter` or `any` (for example `winter-day-snow.jpg`, `any-night-rain.jpg`). A missing combination
+falls back to a season-neutral photo, then to a clear sky, then to the plain gradient. An optional
+`<name>-wide.jpg` is used on landscape screens. Portrait 1080×1920, JPEG or WebP, under ~300 KB.
+
 ## Data
 
 Forecasts, geocoding, ERA5 climate data, air quality and pollen come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, non-commercial use). Official warnings for Germany: Quelle: Deutscher Wetterdienst, via [Bright Sky](https://brightsky.dev/). Turkish locations link to MGM's warning page, which has no open feed.

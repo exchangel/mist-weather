@@ -48,7 +48,7 @@
 
 <Scene
 	scene={sceneAt(weather.forecast, clock.now, activePlace()?.latitude ?? 50)}
-	blurred={page.route.id !== '/' || pager.current > 0}
+	muted={page.route.id !== '/' || pager.current > 0}
 />
 
 {#if ready}
