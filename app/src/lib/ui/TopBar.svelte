@@ -32,8 +32,8 @@
 </header>
 
 <style>
-	/* Fixed, full-width bar from the very top. Its solid colour matches the page background,
-	   which iOS uses for the strip under the status bar, so the top edge reads as one surface. */
+	/* Fixed, opaque bar covering the top edge. iOS 26 blurs the top of home-screen web apps
+	   unless it finds a solid fixed box there, so this bar must stay opaque. */
 	header {
 		position: fixed;
 		top: 0;

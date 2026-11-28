@@ -93,10 +93,8 @@
 		fill: #1f88c9;
 	}
 
+	/* Active warnings only change the rim colour; no halo. */
 	.glow {
-		box-shadow:
-			inset 0 -2px 4px rgb(0 40 90 / 0.25),
-			0 0 0 2px rgb(255 255 255 / 0.35),
-			0 0 14px 2px var(--warn-glow);
+		border: 2px solid var(--warn);
 	}
 </style>

@@ -48,7 +48,7 @@
 		"feelsSame": "Dün bu saattekiyle aynı hissediliyor",
 		"next24": "Sonraki 24 saat",
 		"dry": "sonraki 24 saat kuru",
-		"precipitation": "Yağmur ve kar",
+		"precipitation": "Yağmur, kar ve rüzgar",
 		"precipSummary": "{mm} mm, olasılık en fazla %{chance}",
 		"wind": "Rüzgar",
 		"gustsUpTo": "ani rüzgar en fazla {v} km/sa",

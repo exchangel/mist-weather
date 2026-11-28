@@ -16,9 +16,10 @@
 <div class="scene" style:background={style.background} aria-hidden="true"></div>
 
 <style>
+	/* Overshoots the viewport so no strip of page background shows under the home indicator. */
 	.scene {
 		position: fixed;
-		inset: 0;
+		inset: -120px 0;
 		z-index: -1;
 	}
 </style>

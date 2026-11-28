@@ -40,7 +40,6 @@
 	--ink-shadow: 0 1px 1px rgb(0 32 64 / 0.25);
 	--accent: #d6f6ff;
 	--warn: #ffd98a;
-	--warn-glow: rgb(255 200 90 / 0.85);
 
 	/* Plain frosted glass: a little white plus a neutral shade on light skies, no colour of its own. */
 	--glass:

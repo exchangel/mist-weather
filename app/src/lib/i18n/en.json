@@ -48,7 +48,7 @@
 		"feelsSame": "Feels the same as yesterday at this time",
 		"next24": "Next 24 hours",
 		"dry": "dry for the next 24 hours",
-		"precipitation": "Rain and snow",
+		"precipitation": "Rain, snow and wind",
 		"precipSummary": "{mm} mm, chance up to {chance} %",
 		"wind": "Wind",
 		"gustsUpTo": "gusts up to {v} km/h",
