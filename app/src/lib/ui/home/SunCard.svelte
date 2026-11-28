@@ -112,19 +112,19 @@
 	}
 
 	.t0 {
-		background: rgb(255 255 255 / 0.22);
+		background: rgb(255 255 255 / 0.16);
 	}
 
 	.t1 {
-		background: rgb(240 180 40 / 0.35);
+		background: #f3ecd2;
 	}
 
 	.t2 {
-		background: rgb(240 170 30 / 0.65);
+		background: #ffe6a6;
 	}
 
 	.t3 {
-		background: var(--sun);
+		background: #ffd877;
 	}
 
 	.ends {

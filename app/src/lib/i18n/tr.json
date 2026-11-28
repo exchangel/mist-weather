@@ -113,12 +113,10 @@
 		"readout": "sıcaklık {t}, çiy noktası {td}, fark {spread}",
 		"mapTitle": "Bugün hava nasıl hissettirecek",
 		"mapLabel": "Sonraki 24 saat için saatlik sıcaklık ve çiy noktası",
-		"mapHint": "Her adım bir saat. Çizgi gri kenara ne kadar yakınsa hava doygunluğa o kadar yakındır.",
 		"comfortZone": "rahat",
 		"now": "şimdi",
 		"indoorTitle": "Bu hava içeride",
 		"heatedTo": "İç sıcaklık {t}",
-		"indoorResult": "Dış hava {t} ısıtılınca bağıl nem yaklaşık %{rh} olur.",
 		"indoor": {
 			"dry": "Bu kuru: göz, cilt ve boğaz kurur, statik elektrik çarpmaları artar.",
 			"fine": "Bu, iç mekan için rahat bir aralık.",
@@ -129,34 +127,28 @@
 		"airingHelps": "Şimdi pencereyi açmak içerideki nemi azaltır.",
 		"airingAdds": "Dış hava şu an tipik bir odadan daha nemli; havalandırmak içeriye nem katar.",
 		"airingAssumption": "{t} sıcaklıkta ve %{rh} nemli bir oda varsayılıyor (çiy noktası {td}).",
-		"sourcesLabel": "İçeride açığa çıkan nem",
-		"sources": {
-			"empty": "Boş oda",
-			"people": "İnsanlar ve bitkiler",
-			"cooking": "Yemek veya duş",
-			"laundry": "İçeride kuruyan çamaşır"
-		},
-		"sourcesHint": "Normal havalandırmalı 50 m³ bir oda için kaba değerler.",
 		"zones": {
-			"saturated": {
-				"label": "doygun",
-				"text": "Diyagonalin üstünde hava taşıyabileceğinden fazla su taşırdı; fazlası sis, çiy veya kırağı olarak yoğuşur."
+			"saturated": "sis, çiy, kırağı",
+			"coldDry": "soğuk ve kuru",
+			"hotDry": "sıcak ve kuru",
+			"muggy": "bunaltıcı"
+		},
+		"indoorLabel": "içerideki bağıl nem",
+		"indoorIdeal": "rahat: %40–60",
+		"tips": {
+			"dry": {
+				"title": "Kuru iç havaya karşı",
+				"1": "Odaları daha sıcak değil 19–21° tut; sıcak hava daha kuru hissettirir.",
+				"2": "Pencereyi vasistasta bırakmak yerine beş dakika ardına kadar açarak havalandır.",
+				"3": "Çamaşırı içeride kurut veya kaloriferin üstüne bir kap su koy.",
+				"4": "Bitkiler ve nemlendirici yardımcı olur; nemlendiriciyi sık temizle."
 			},
-			"coldDry": {
-				"label": "soğuk ve kuru",
-				"text": "Cildi ve dudakları kurutan, ısıtılan odaları çok kurutan berrak hava."
-			},
-			"hotDry": {
-				"label": "sıcak ve kuru",
-				"text": "Ter hızla buharlaşır: güneşte sert, gölgede katlanılabilir."
-			},
-			"muggy": {
-				"label": "bunaltıcı",
-				"text": "Ter artık iyi buharlaşamaz; yaklaşık 21° çiy noktasından sonra boğucu gelir."
-			},
-			"raw": {
-				"label": "nemli soğuk",
-				"text": "Diyagonale yakın soğuk hava nemlidir ve termometrenin gösterdiğinden daha soğuk hissedilir."
+			"damp": {
+				"title": "Nemli iç havaya karşı",
+				"1": "Günde birkaç kez 5–10 dakika pencereleri ardına kadar açarak havalandır.",
+				"2": "Yemek pişirirken kapak kullan, duştan sonra aspiratörü çalıştır.",
+				"3": "Odaları eşit ısıt, mobilyaları dış duvarlardan birkaç santim uzak tut.",
+				"4": "Çamaşırı dışarıda veya iyi havalanan bir odada kurut."
 			}
 		}
 	},
@@ -421,8 +413,6 @@
 			"requests": "Hava verisi için uygulama seçili yerin koordinatlarını doğrudan Open-Meteo'ya, Almanya'da ayrıca Bright Sky'a gönderir. Bu servisler her web sitesi gibi IP adresini görür.",
 			"push": "Bildirimleri açarsan bildirim sunucusu push aboneliğini, yuvarlanmış bir konumu (yaklaşık 5 km), saat dilimini, dili, aktivite saatlerini ve uyarı seviyesini saklar. Başka bir şey saklanmaz. Bildirimleri kapattığında veya abonelik sona erdiğinde veriler silinir. IP adresleri kaydedilmez.",
 			"none": "Hesap, analitik, izleme ve reklam yok. Yazı tipleri bu siteden yüklenir."
-		},
-		"photosTitle": "Arka plan fotoğrafları",
-		"photosNote": "Wikimedia Commons fotoğrafları, bu uygulama için küçültülüp sıkıştırıldı."
+		}
 	}
 }

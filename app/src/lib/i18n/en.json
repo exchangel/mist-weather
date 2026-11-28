@@ -113,12 +113,10 @@
 		"readout": "temperature {t}, dew point {td}, gap {spread}",
 		"mapTitle": "How the air will feel today",
 		"mapLabel": "Hourly temperature against dew point for the next 24 hours",
-		"mapHint": "Each step is an hour. The closer the line runs to the shaded edge, the closer the air is to saturation.",
 		"comfortZone": "comfortable",
 		"now": "now",
 		"indoorTitle": "This air indoors",
 		"heatedTo": "Indoor temperature {t}",
-		"indoorResult": "Outdoor air warmed to {t} reaches about {rh} % relative humidity.",
 		"indoor": {
 			"dry": "That is dry: eyes, skin and throat dry out and static shocks are more likely.",
 			"fine": "That is a comfortable indoor range.",
@@ -129,34 +127,28 @@
 		"airingHelps": "Opening the windows now lowers the humidity inside.",
 		"airingAdds": "The outside air is wetter than a typical room right now; airing adds moisture.",
 		"airingAssumption": "Assumes a room at {t} with {rh} % humidity (dew point {td}).",
-		"sourcesLabel": "Moisture released indoors",
-		"sources": {
-			"empty": "Empty room",
-			"people": "People and plants",
-			"cooking": "Cooking or a shower",
-			"laundry": "Laundry drying inside"
-		},
-		"sourcesHint": "Rough values for a 50 m³ room with normal ventilation.",
 		"zones": {
-			"saturated": {
-				"label": "saturated",
-				"text": "Above the diagonal the air would hold more water than it can; the extra condenses as fog, dew or frost."
+			"saturated": "fog, dew, frost",
+			"coldDry": "cold and dry",
+			"hotDry": "hot and dry",
+			"muggy": "muggy"
+		},
+		"indoorLabel": "relative humidity indoors",
+		"indoorIdeal": "comfortable: 40–60 %",
+		"tips": {
+			"dry": {
+				"title": "Against dry indoor air",
+				"1": "Keep rooms at 19–21° rather than warmer; warmer air feels drier.",
+				"2": "Air out for five minutes with windows wide open instead of leaving them tilted.",
+				"3": "Dry laundry indoors or put a bowl of water on the radiator.",
+				"4": "Plants and a humidifier help; clean the humidifier often."
 			},
-			"coldDry": {
-				"label": "cold and dry",
-				"text": "Crisp air that dries out skin and lips, and makes heated rooms very dry."
-			},
-			"hotDry": {
-				"label": "hot and dry",
-				"text": "Sweat evaporates quickly: harsh in the sun, bearable in the shade."
-			},
-			"muggy": {
-				"label": "muggy",
-				"text": "Sweat can no longer evaporate well; from a dew point of about 21° it feels oppressive."
-			},
-			"raw": {
-				"label": "raw cold",
-				"text": "Cold air close to the diagonal is damp and feels colder than the thermometer says."
+			"damp": {
+				"title": "Against damp indoor air",
+				"1": "Air out with windows wide open for 5–10 minutes, several times a day.",
+				"2": "Use lids when cooking and run the fan after showering.",
+				"3": "Heat rooms evenly and keep furniture a few centimetres from outside walls.",
+				"4": "Dry laundry outside or in a well-ventilated room."
 			}
 		}
 	},
@@ -421,8 +413,6 @@
 			"requests": "To get weather data, the app sends the coordinates of the selected place directly to Open-Meteo and, in Germany, to Bright Sky. These services see your IP address like any website does.",
 			"push": "If you turn on notifications, the notification server stores your push subscription, a rounded position (about 5 km), time zone, language, activity times and warning level. Nothing else. The data is deleted when you turn notifications off or the subscription expires. IP addresses are not logged.",
 			"none": "No accounts, no analytics, no tracking, no ads. Fonts are served from this site."
-		},
-		"photosTitle": "Background photos",
-		"photosNote": "Photos from Wikimedia Commons, resized and compressed for this app."
+		}
 	}
 }

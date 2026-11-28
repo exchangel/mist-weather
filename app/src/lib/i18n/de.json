@@ -113,12 +113,10 @@
 		"readout": "Temperatur {t}, Taupunkt {td}, Abstand {spread}",
 		"mapTitle": "So fühlt sich die Luft heute an",
 		"mapLabel": "Stündliche Temperatur gegen Taupunkt für die nächsten 24 Stunden",
-		"mapHint": "Jeder Schritt ist eine Stunde. Je näher die Linie am grauen Rand verläuft, desto näher ist die Luft an der Sättigung.",
 		"comfortZone": "angenehm",
 		"now": "jetzt",
 		"indoorTitle": "Diese Luft drinnen",
 		"heatedTo": "Raumtemperatur {t}",
-		"indoorResult": "Außenluft, erwärmt auf {t}, erreicht etwa {rh} % relative Feuchte.",
 		"indoor": {
 			"dry": "Das ist trocken: Augen, Haut und Hals trocknen aus, elektrische Schläge werden häufiger.",
 			"fine": "Das ist ein angenehmer Bereich für Innenräume.",
@@ -129,34 +127,28 @@
 		"airingHelps": "Lüften senkt jetzt die Feuchte im Raum.",
 		"airingAdds": "Die Außenluft ist gerade feuchter als ein typischer Raum; Lüften bringt Feuchte herein.",
 		"airingAssumption": "Angenommen wird ein Raum mit {t} und {rh} % Feuchte (Taupunkt {td}).",
-		"sourcesLabel": "Feuchte aus dem Raum",
-		"sources": {
-			"empty": "Leerer Raum",
-			"people": "Menschen und Pflanzen",
-			"cooking": "Kochen oder Duschen",
-			"laundry": "Wäsche trocknet drinnen"
-		},
-		"sourcesHint": "Grobe Werte für einen Raum mit 50 m³ und normalem Luftwechsel.",
 		"zones": {
-			"saturated": {
-				"label": "gesättigt",
-				"text": "Oberhalb der Diagonale müsste die Luft mehr Wasser halten, als sie kann; der Rest kondensiert als Nebel, Tau oder Reif."
+			"saturated": "Nebel, Tau, Reif",
+			"coldDry": "kalt und trocken",
+			"hotDry": "heiß und trocken",
+			"muggy": "schwül"
+		},
+		"indoorLabel": "relative Luftfeuchte drinnen",
+		"indoorIdeal": "angenehm: 40–60 %",
+		"tips": {
+			"dry": {
+				"title": "Gegen trockene Raumluft",
+				"1": "Räume auf 19–21° statt wärmer heizen; wärmere Luft wirkt trockener.",
+				"2": "Fünf Minuten stoßlüften statt Fenster gekippt lassen.",
+				"3": "Wäsche drinnen trocknen oder eine Schale Wasser auf die Heizung stellen.",
+				"4": "Pflanzen und ein Luftbefeuchter helfen; den Befeuchter oft reinigen."
 			},
-			"coldDry": {
-				"label": "kalt und trocken",
-				"text": "Klare Luft, die Haut und Lippen austrocknet und geheizte Räume sehr trocken macht."
-			},
-			"hotDry": {
-				"label": "heiß und trocken",
-				"text": "Schweiß verdunstet schnell: hart in der Sonne, erträglich im Schatten."
-			},
-			"muggy": {
-				"label": "schwül",
-				"text": "Schweiß verdunstet kaum noch; ab etwa 21° Taupunkt wird es drückend."
-			},
-			"raw": {
-				"label": "nasskalt",
-				"text": "Kalte Luft nahe der Diagonale ist feucht und fühlt sich kälter an, als das Thermometer zeigt."
+			"damp": {
+				"title": "Gegen feuchte Raumluft",
+				"1": "Mehrmals am Tag 5–10 Minuten stoßlüften.",
+				"2": "Beim Kochen Deckel nutzen und nach dem Duschen den Lüfter laufen lassen.",
+				"3": "Räume gleichmäßig heizen und Möbel ein paar Zentimeter von Außenwänden abrücken.",
+				"4": "Wäsche draußen oder in einem gut gelüfteten Raum trocknen."
 			}
 		}
 	},
@@ -421,8 +413,6 @@
 			"requests": "Für Wetterdaten sendet die App die Koordinaten des gewählten Orts direkt an Open-Meteo und in Deutschland an Bright Sky. Diese Dienste sehen deine IP-Adresse wie jede Website.",
 			"push": "Wenn du Benachrichtigungen einschaltest, speichert der Benachrichtigungsserver dein Push-Abonnement, eine gerundete Position (etwa 5 km), Zeitzone, Sprache, Aktivitätszeiten und Warnstufe. Sonst nichts. Die Daten werden gelöscht, wenn du Benachrichtigungen ausschaltest oder das Abonnement abläuft. IP-Adressen werden nicht protokolliert.",
 			"none": "Kein Konto, keine Analyse, kein Tracking, keine Werbung. Schriften werden von dieser Seite geladen."
-		},
-		"photosTitle": "Hintergrundfotos",
-		"photosNote": "Fotos von Wikimedia Commons, für diese App verkleinert und komprimiert."
+		}
 	}
 }

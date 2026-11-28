@@ -371,7 +371,7 @@
 	}
 
 	.activity {
-		fill: rgb(21 101 192 / 0.1);
+		fill: rgb(255 255 255 / 0.1);
 	}
 
 	.activity-label {
