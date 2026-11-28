@@ -11,9 +11,10 @@ crons = ["*/10 * * * *"]
 enabled = false
 
 [vars]
-APP_ORIGIN = "https://mist-weather.pages.dev"
-VAPID_SUBJECT = "https://mist-weather.pages.dev"
+APP_ORIGIN = "https://mist-weather.leventb151.workers.dev"
+VAPID_SUBJECT = "https://mist-weather.leventb151.workers.dev"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "mist"
+database_id = "b7da963d-6080-4784-9659-b47c16403da1"

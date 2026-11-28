@@ -45,8 +45,8 @@ Build the app against a local worker with `PUBLIC_PUSH_URL=http://localhost:8787
 2. `npx wrangler d1 create mist --jurisdiction eu` and add the printed `database_id` to `wrangler.toml`.
 3. `npx wrangler d1 execute mist --remote --file schema.sql`
 4. `npm run vapid-keys`, then `npx wrangler secret put VAPID_PUBLIC_KEY` and `npx wrangler secret put VAPID_PRIVATE_KEY`.
-5. `npm run deploy`. `APP_ORIGIN` and `VAPID_SUBJECT` in `wrangler.toml` must match the Pages URL; change them if `mist-weather.pages.dev` is not the one you get.
-6. In Cloudflare Pages, connect the GitHub repository: root directory `app`, build command `npm run build`, output `build`, environment variables `PUBLIC_PUSH_URL` (worker URL) and `PUBLIC_VAPID_KEY`.
+5. `npm run deploy`. `APP_ORIGIN` and `VAPID_SUBJECT` in `wrangler.toml` must match the app's URL.
+6. In Cloudflare, create a Worker from the GitHub repository: path `app`, build command `npm run build`, deploy command `npx wrangler deploy` (uses `app/wrangler.jsonc`), build variables `PUBLIC_PUSH_URL` (push worker URL), `PUBLIC_VAPID_KEY` and `NODE_VERSION=24`. The app is then served at `https://mist-weather.<subdomain>.workers.dev`.
 
 ## Data
 
