@@ -1,8 +1,16 @@
 <script lang="ts" module>
+	import { get, set } from 'idb-keyval';
 	import { SvelteSet } from 'svelte/reactivity';
 
-	// Once per launch and place: closing it should stick until the app is opened again.
+	const KEY = 'easter:ankara';
+	// Shown once per place, ever: closing it is remembered across launches.
 	const dismissed = new SvelteSet<string>();
+	let loaded = $state(false);
+
+	void get<string[]>(KEY)
+		.then((ids) => ids?.forEach((id) => dismissed.add(id)))
+		.catch(() => undefined)
+		.finally(() => (loaded = true));
 </script>
 
 <script lang="ts">
@@ -12,10 +20,11 @@
 
 	let { place }: { place: SavedPlace } = $props();
 
-	const open = $derived(isAnkara(place) && !dismissed.has(place.id));
+	const open = $derived(loaded && isAnkara(place) && !dismissed.has(place.id));
 
 	function close() {
 		dismissed.add(place.id);
+		void set(KEY, [...dismissed]).catch(() => undefined);
 	}
 </script>
 
