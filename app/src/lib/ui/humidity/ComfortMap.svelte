@@ -42,56 +42,81 @@
 	const route = $derived(
 		idx.map((_, k) => `${k ? 'L' : 'M'}${x(ts[k]).toFixed(1)},${y(tds[k]).toFixed(1)}`).join('')
 	);
+	// Where each corner of the map sits; labels are placed in data coordinates.
+	const zones = $derived([
+		{ key: 'saturated', t: xLo + 2, td: Math.min(yHi - 8, xLo + 14), anchor: 'start' },
+		{ key: 'coldDry', t: xLo + 2, td: yLo + 2, anchor: 'start' },
+		{ key: 'hotDry', t: xHi - 1, td: yLo + 2, anchor: 'end' },
+		{ key: 'muggy', t: xHi - 1, td: Math.min(yHi - 3, 21), anchor: 'end' }
+	]);
+	const ZONE_KEYS = ['saturated', 'coldDry', 'hotDry', 'muggy', 'raw'] as const;
+
 	const xTicks = $derived(Array.from({ length: (xHi - xLo) / 10 + 1 }, (_, k) => xLo + k * 10));
 	const yTicks = $derived(Array.from({ length: (yHi - yLo) / 10 + 1 }, (_, k) => yLo + k * 10));
 </script>
 
-<div bind:clientWidth={width}>
-	<svg {width} height={H} role="img" aria-label={t('humidity.mapLabel')}>
-		<clipPath id="comfort-plot">
-			<rect
-				x={PAD.left}
-				y={PAD.top}
-				width={width - PAD.left - PAD.right}
-				height={H - PAD.top - PAD.bottom}
-			/>
-		</clipPath>
-		<path class="impossible" d={impossible} clip-path="url(#comfort-plot)" />
-		<path class="comfort" d={comfort} />
-		<text class="zone" x={x((COMFORT.tMin + COMFORT.tMax) / 2)} y={y(COMFORT.tdMax) - 6}>
-			{t('humidity.comfortZone')}
-		</text>
-
-		{#each xTicks as v (v)}
-			<line class="grid" x1={x(v)} x2={x(v)} y1={PAD.top} y2={H - PAD.bottom} />
-			<text class="tick" x={x(v)} y={H - PAD.bottom + 14}>{degrees(v)}</text>
-		{/each}
-		{#each yTicks as v (v)}
-			<line class="grid" x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} />
-			<text class="tick y" x={PAD.left - 6} y={y(v) + 4}>{degrees(v)}</text>
-		{/each}
-		<text class="axis" x={width - PAD.right} y={H - 2}>{t('humidity.temperature')} →</text>
-		<text class="axis y-axis" x={PAD.left + 6} y={PAD.top + 12}>
-			↑ {t('humidity.dewPoint')}
-		</text>
-
-		<path class="route" d={route} />
-		{#each idx as i, k (i)}
-			{#if k > 0 && k % DOT_EVERY === 0}
-				<circle class="step" cx={x(ts[k])} cy={y(tds[k])} r="3" />
-			{/if}
-		{/each}
-		{#if idx.length > 1}
-			{@const last = idx.length - 1}
-			<text class="hour" x={x(ts[last]) + 6} y={y(tds[last]) + 14}>
-				{hour(h.time[idx[last]], forecast.timezone)}:00
+<div class="plate">
+	<div bind:clientWidth={width}>
+		<svg {width} height={H} role="img" aria-label={t('humidity.mapLabel')}>
+			<clipPath id="comfort-plot">
+				<rect
+					x={PAD.left}
+					y={PAD.top}
+					width={width - PAD.left - PAD.right}
+					height={H - PAD.top - PAD.bottom}
+				/>
+			</clipPath>
+			<path class="impossible" d={impossible} clip-path="url(#comfort-plot)" />
+			<path class="comfort" d={comfort} />
+			<text class="zone" x={x((COMFORT.tMin + COMFORT.tMax) / 2)} y={y(COMFORT.tdMax) - 6}>
+				{t('humidity.comfortZone')}
 			</text>
-		{/if}
-		<circle class="now" cx={x(ts[0])} cy={y(tds[0])} r="6" />
-		<text class="hour strong" x={x(ts[0]) + 9} y={y(tds[0]) - 8}>{t('humidity.now')}</text>
-	</svg>
+
+			{#each xTicks as v (v)}
+				<line class="grid" x1={x(v)} x2={x(v)} y1={PAD.top} y2={H - PAD.bottom} />
+				<text class="tick" x={x(v)} y={H - PAD.bottom + 14}>{degrees(v)}</text>
+			{/each}
+			{#each yTicks as v (v)}
+				<line class="grid" x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} />
+				<text class="tick y" x={PAD.left - 6} y={y(v) + 4}>{degrees(v)}</text>
+			{/each}
+			<text class="axis" x={width - PAD.right} y={H - 2}>{t('humidity.temperature')} →</text>
+			<text class="axis y-axis" x={PAD.left + 6} y={PAD.top + 12}>
+				↑ {t('humidity.dewPoint')}
+			</text>
+
+			{#each zones as z (z.key)}
+				<text class="corner" x={x(z.t)} y={y(z.td)} text-anchor={z.anchor}>
+					{t(`humidity.zones.${z.key}.label`)}
+				</text>
+			{/each}
+
+			<path class="route" d={route} />
+			{#each idx as i, k (i)}
+				{#if k > 0 && k % DOT_EVERY === 0}
+					<circle class="step" cx={x(ts[k])} cy={y(tds[k])} r="3" />
+				{/if}
+			{/each}
+			{#if idx.length > 1}
+				{@const last = idx.length - 1}
+				<text class="hour" x={x(ts[last]) + 6} y={y(tds[last]) + 14}>
+					{hour(h.time[idx[last]], forecast.timezone)}:00
+				</text>
+			{/if}
+			<circle class="now" cx={x(ts[0])} cy={y(tds[0])} r="6" />
+			<text class="hour strong" x={x(ts[0]) + 9} y={y(tds[0]) - 8}>{t('humidity.now')}</text>
+		</svg>
+	</div>
 </div>
 <p class="faint">{t('humidity.mapHint')}</p>
+<ul class="zones">
+	{#each ZONE_KEYS as key (key)}
+		<li>
+			<strong>{t(`humidity.zones.${key}.label`)}</strong>
+			{t(`humidity.zones.${key}.text`)}
+		</li>
+	{/each}
+</ul>
 
 <style>
 	svg {
@@ -100,29 +125,29 @@
 	}
 
 	.impossible {
-		fill: var(--ink-faint);
+		fill: var(--plate-soft);
 		fill-opacity: 0.1;
 	}
 
 	.comfort {
-		fill: var(--aurora-mint);
+		fill: rgb(46 139 58 / 0.18);
 		stroke: var(--series-1);
 		stroke-dasharray: 4 3;
 		stroke-opacity: 0.6;
 	}
 
 	.zone {
-		fill: var(--ink-soft);
+		fill: var(--plate-soft);
 		font-size: 11px;
 		text-anchor: middle;
 	}
 
 	.grid {
-		stroke: var(--hairline);
+		stroke: var(--plate-grid);
 	}
 
 	.tick {
-		fill: var(--ink-faint);
+		fill: var(--plate-soft);
 		font-size: 11px;
 		text-anchor: middle;
 	}
@@ -132,7 +157,7 @@
 	}
 
 	.axis {
-		fill: var(--ink-soft);
+		fill: var(--plate-soft);
 		font-size: 11px;
 		text-anchor: end;
 	}
@@ -150,27 +175,41 @@
 
 	.step {
 		fill: var(--series-1);
-		stroke: var(--glass-solid);
+		stroke: #fff;
 		stroke-width: 2;
 	}
 
 	.now {
 		fill: var(--series-2);
-		stroke: var(--glass-solid);
+		stroke: #fff;
 		stroke-width: 2;
 	}
 
 	.hour {
-		fill: var(--ink-soft);
+		fill: var(--plate-soft);
 		font-size: 11px;
 	}
 
 	.hour.strong {
 		font-weight: 700;
-		fill: var(--ink);
+		fill: var(--plate-ink);
+	}
+
+	.corner {
+		fill: var(--plate-soft);
+		font-size: 10.5px;
+		font-style: italic;
 	}
 
 	p {
 		margin-top: 6px;
+	}
+
+	.zones {
+		display: grid;
+		gap: 6px;
+		margin: 4px 0 0;
+		padding-left: 1.1em;
+		font-size: 0.92rem;
 	}
 </style>

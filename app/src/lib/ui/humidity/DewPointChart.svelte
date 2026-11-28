@@ -50,7 +50,8 @@
 	);
 
 	function pick(event: MouseEvent) {
-		const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+		// Measure the inner element: the plate's own padding is not part of the plot.
+		const rect = (event.currentTarget as HTMLElement).firstElementChild!.getBoundingClientRect();
 		const k = Math.floor((event.clientX - rect.left - PAD.left) / col);
 		selected = k >= 0 && k < idx.length && k !== selected ? k : null;
 	}
@@ -64,8 +65,7 @@
 </script>
 
 <div
-	class="chart"
-	bind:clientWidth={width}
+	class="chart plate"
 	role="slider"
 	tabindex="0"
 	aria-label={t('humidity.chartLabel')}
@@ -75,67 +75,77 @@
 	onclick={pick}
 	onkeydown={step}
 >
-	<svg {width} height={H} aria-hidden="true">
-		{#each bands as b (b.band)}
-			{@const top = y(Math.min(b.below, hi))}
-			{@const bottom = y(Math.max(b.from, lo))}
-			<rect
-				x={PAD.left}
-				y={top}
-				width={plotW}
-				height={bottom - top}
-				fill="var(--series-3)"
-				fill-opacity={0.03 + b.shade * 0.14}
-			/>
-			{#if bottom - top > 14}
-				<text class="band" x={width - PAD.right - 4} y={top + 12}>{t(`comfort.${b.band}`)}</text>
-			{/if}
-		{/each}
-
-		{#each idx as i, k (i)}
-			{#if h.temperature[i] - h.dewPoint[i] <= NEAR_SATURATION}
+	<div bind:clientWidth={width}>
+		<svg {width} height={H} aria-hidden="true">
+			{#each bands as b (b.band)}
+				{@const top = y(Math.min(b.below, hi))}
+				{@const bottom = y(Math.max(b.from, lo))}
 				<rect
-					class="near"
-					x={x(k) - col / 2}
-					y={PAD.top}
-					width={col}
-					height={H - PAD.top - PAD.bottom}
+					x={PAD.left}
+					y={top}
+					width={plotW}
+					height={bottom - top}
+					fill="var(--series-3)"
+					fill-opacity={0.03 + b.shade * 0.14}
 				/>
-			{/if}
-		{/each}
+				{#if bottom - top > 14}
+					<text class="band" x={width - PAD.right - 4} y={top + 12}>{t(`comfort.${b.band}`)}</text>
+				{/if}
+			{/each}
 
-		{#each ticks as v (v)}
-			<line class="grid" x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} />
-			<text class="tick" x={PAD.left - 6} y={y(v) + 4}>{degrees(v)}</text>
-		{/each}
+			{#each idx as i, k (i)}
+				{#if h.temperature[i] - h.dewPoint[i] <= NEAR_SATURATION}
+					<rect
+						class="near"
+						x={x(k) - col / 2}
+						y={PAD.top}
+						width={col}
+						height={H - PAD.top - PAD.bottom}
+					/>
+				{/if}
+			{/each}
 
-		{#each idx as i, k (i)}
-			{@const hr = hour(h.time[i], forecast.timezone)}
-			{#if hr === '00'}
-				<line
-					class="day"
-					x1={x(k) - col / 2}
-					x2={x(k) - col / 2}
-					y1={PAD.top}
-					y2={H - PAD.bottom}
-				/>
-				<text class="tick x day-name" x={x(k)} y={H - 6}>
-					{weekday(h.time[i], forecast.timezone)}
+			{#each ticks as v (v)}
+				<line class="grid" x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} />
+				<text class="tick" x={PAD.left - 6} y={y(v) + 4}>{degrees(v)}</text>
+			{/each}
+
+			{#each idx as i, k (i)}
+				{@const hr = hour(h.time[i], forecast.timezone)}
+				{#if hr === '00'}
+					<line
+						class="day"
+						x1={x(k) - col / 2}
+						x2={x(k) - col / 2}
+						y1={PAD.top}
+						y2={H - PAD.bottom}
+					/>
+					<text class="tick x day-name" x={x(k)} y={H - 6}>
+						{weekday(h.time[i], forecast.timezone)}
+					</text>
+				{:else if k > 2 && Number(hr) % 6 === 0}
+					<text class="tick x" x={x(k)} y={H - 6}>{hr}</text>
+				{/if}
+			{/each}
+
+			<path class="temp" d={path(h.temperature)} />
+			<path class="dew" d={path(h.dewPoint)} />
+
+			{#each [{ cls: 'temp', v: h.temperature[idx[0]] }, { cls: 'dew', v: h.dewPoint[idx[0]] }] as p (p.cls)}
+				<circle class={p.cls} cx={x(0)} cy={y(p.v)} r="3.5" />
+				<text class="label" x={x(0) + 7} y={y(p.v) + (p.cls === 'temp' ? -6 : 14)}>
+					{degrees(p.v)}
 				</text>
-			{:else if Number(hr) % 6 === 0}
-				<text class="tick x" x={x(k)} y={H - 6}>{hr}</text>
+			{/each}
+			<text class="tick x now" x={x(0)} y={H - 6}>{t('home.now')}</text>
+
+			{#if selected !== null}
+				<line class="cursor" x1={x(selected)} x2={x(selected)} y1={PAD.top} y2={H - PAD.bottom} />
+				<circle class="temp" cx={x(selected)} cy={y(h.temperature[idx[selected]])} r="4" />
+				<circle class="dew" cx={x(selected)} cy={y(h.dewPoint[idx[selected]])} r="4" />
 			{/if}
-		{/each}
-
-		<path class="temp" d={path(h.temperature)} />
-		<path class="dew" d={path(h.dewPoint)} />
-
-		{#if selected !== null}
-			<line class="cursor" x1={x(selected)} x2={x(selected)} y1={PAD.top} y2={H - PAD.bottom} />
-			<circle class="temp" cx={x(selected)} cy={y(h.temperature[idx[selected]])} r="4" />
-			<circle class="dew" cx={x(selected)} cy={y(h.dewPoint[idx[selected]])} r="4" />
-		{/if}
-	</svg>
+		</svg>
+	</div>
 </div>
 
 <div class="foot">
@@ -172,17 +182,17 @@
 	}
 
 	.grid {
-		stroke: var(--hairline);
+		stroke: var(--plate-grid);
 	}
 
 	.day {
-		stroke: var(--ink-faint);
+		stroke: var(--plate-soft);
 		stroke-dasharray: 2 3;
 		stroke-opacity: 0.6;
 	}
 
 	.tick {
-		fill: var(--ink-faint);
+		fill: var(--plate-soft);
 		font-size: 11px;
 		text-anchor: end;
 	}
@@ -196,14 +206,14 @@
 	}
 
 	.band {
-		fill: var(--ink-soft);
+		fill: var(--plate-soft);
 		font-size: 11px;
 		text-anchor: end;
 	}
 
 	rect.near,
 	i.near {
-		fill: var(--ink-faint);
+		fill: var(--plate-soft);
 		fill-opacity: 0.14;
 		background: rgb(86 114 140 / 0.25);
 	}
@@ -225,12 +235,23 @@
 	}
 
 	circle {
-		fill: var(--glass-solid);
+		fill: #fff;
 		stroke-width: 2;
 	}
 
+	.label {
+		fill: var(--plate-ink);
+		font-size: 11px;
+		font-weight: 700;
+	}
+
+	.now {
+		fill: var(--plate-ink);
+		font-weight: 700;
+	}
+
 	.cursor {
-		stroke: var(--ink-faint);
+		stroke: var(--plate-soft);
 	}
 
 	i.temp {
