@@ -1,0 +1,358 @@
+{
+	"common": { "save": "Save", "cancel": "Cancel" },
+	"nav": { "about": "About mist", "settings": "Settings", "back": "Back" },
+	"pages": { "nav": "Pages", "home": "Today", "humidity": "Humidity", "details": "Details" },
+	"units": { "hours": "{h} h", "minutes": "{m} min", "hoursMinutes": "{h} h {m} min" },
+	"welcome": {
+		"intro": "Weather told by how it feels, compared with yesterday. Choose a place to start."
+	},
+	"status": {
+		"loading": "Loading the forecast…",
+		"offline": "Couldn't update. Showing the forecast from {time}.",
+		"noData": "Couldn't load the forecast. Check the connection and reopen the app."
+	},
+	"places": {
+		"title": "Places",
+		"current": "Current location",
+		"manage": "Manage places",
+		"add": "Add a place",
+		"search": "Search for a city",
+		"useLocation": "Use my location",
+		"locating": "Finding your location…",
+		"locationDenied": "Location access is off. Search for a city instead.",
+		"noResults": "No matching places.",
+		"searchFailed": "Search didn't respond. Try again in a moment.",
+		"rename": "Rename",
+		"remove": "Remove"
+	},
+	"home": {
+		"feelsLike": "Feels like",
+		"feelsWarmer": "{n}° warmer than yesterday",
+		"feelsColder": "{n}° colder than yesterday",
+		"feelsSame": "Feels like yesterday",
+		"actual": "Air temperature {value}",
+		"vsYesterday": "vs. yesterday",
+		"next24": "Next 24 hours",
+		"dry": "dry for the next 24 hours",
+		"precipitation": "Rain and snow",
+		"precipSummary": "{mm} mm, chance up to {chance} %",
+		"wind": "Wind",
+		"gustsUpTo": "gusts up to {v} km/h",
+		"readout": "{mm} mm ({chance} %), wind {wind} km/h, gusts {gusts} km/h",
+		"rain": "Rain",
+		"snow": "Snow",
+		"windMean": "Wind",
+		"gusts": "Gusts",
+		"daylight": "Daylight",
+		"sunshine": "Sunshine",
+		"about": "about {value}",
+		"noSun": "hardly any",
+		"sunByHour": "Sunshine by hour"
+	},
+	"sun": { "none": "None", "little": "A little", "some": "Some", "plenty": "Plenty" },
+	"changes": {
+		"none": "Much like yesterday.",
+		"gusts": {
+			"up": "Windier than yesterday, gusts up to {v} km/h",
+			"down": "Calmer than yesterday"
+		},
+		"precipitation": {
+			"up": "Wetter than yesterday, {mm} mm in the next hours",
+			"down": "Drier than yesterday"
+		},
+		"dewPoint": {
+			"up": "The air is more humid than yesterday",
+			"down": "The air is drier than yesterday"
+		},
+		"cloudCover": { "up": "Cloudier than yesterday", "down": "Sunnier than yesterday" },
+		"apparent": { "up": "Feels warmer than yesterday", "down": "Feels colder than yesterday" }
+	},
+	"comfort": {
+		"veryDry": "very dry",
+		"dry": "dry, fresh",
+		"comfortable": "comfortable",
+		"humid": "humid",
+		"muggy": "muggy",
+		"oppressive": "oppressive"
+	},
+	"humidity": {
+		"title": "Humidity",
+		"dewPoint": "Dew point",
+		"temperature": "Temperature",
+		"relative": "Relative humidity",
+		"absolute": "Absolute humidity",
+		"absoluteHint": "Each cubic metre of air holds {g} g of water right now.",
+		"next48": "Dew point and temperature, next 48 hours",
+		"chartLabel": "Temperature and dew point over the next 48 hours, with comfort bands",
+		"nearSaturation": "Fog, dew or frost possible",
+		"readout": "temperature {t}, dew point {td}, gap {spread}",
+		"mapTitle": "How the air will feel today",
+		"mapLabel": "Hourly temperature against dew point for the next 24 hours",
+		"mapHint": "Each step is an hour. The closer the line runs to the shaded edge, the closer the air is to saturation.",
+		"comfortZone": "comfortable",
+		"now": "now",
+		"indoorTitle": "This air indoors",
+		"heatedTo": "heated to {t}",
+		"cooler": "Lower indoor temperature",
+		"warmer": "Raise indoor temperature",
+		"indoorResult": "Outdoor air warmed to {t} reaches about {rh} % relative humidity.",
+		"indoor": {
+			"dry": "That is dry: eyes, skin and throat dry out and static shocks are more likely.",
+			"fine": "That is a comfortable indoor range.",
+			"damp": "That is damp: condensation on cold walls and mould become more likely."
+		},
+		"airingTitle": "Airing out",
+		"airingHelps": "Opening the windows now lowers the humidity inside.",
+		"airingAdds": "The outside air is wetter than a typical room right now; airing adds moisture.",
+		"airingAssumption": "Assumes a room at {t} with {rh} % humidity (dew point {td})."
+	},
+	"details": { "title": "Details" },
+	"alerts": {
+		"title": "Official warnings",
+		"badge": { "one": "1 official warning", "other": "{count} official warnings" },
+		"valid": "{from} until {to}",
+		"untilFurther": "further notice",
+		"source": "Source: {source}",
+		"external": "Official warnings for this area:",
+		"severity": {
+			"minor": "Minor",
+			"moderate": "Moderate",
+			"severe": "Severe",
+			"extreme": "Extreme"
+		}
+	},
+	"uv": {
+		"title": "UV index today",
+		"category": {
+			"low": "low",
+			"moderate": "moderate",
+			"high": "high",
+			"veryHigh": "very high",
+			"extreme": "extreme"
+		},
+		"advice": {
+			"low": "No protection needed.",
+			"moderate": "Use SPF 30+, wear a hat and sunglasses, and seek shade around midday.",
+			"high": "Use SPF 30–50+ and stay in the shade around midday.",
+			"veryHigh": "Use SPF 50+ and limit time outside around midday.",
+			"extreme": "Avoid being outside around midday. Shade, clothing, hat and SPF 50+ are essential."
+		},
+		"window": "Protection needed from {from} to {to}.",
+		"source": "Categories and advice follow the WHO UV index."
+	},
+	"aqi": {
+		"title": "Air quality",
+		"todayMax": "Highest today",
+		"category": {
+			"good": "good",
+			"fair": "fair",
+			"moderate": "moderate",
+			"poor": "poor",
+			"veryPoor": "very poor",
+			"extremelyPoor": "extremely poor"
+		},
+		"source": "European Air Quality Index, CAMS forecast."
+	},
+	"pollen": {
+		"title": "Pollen",
+		"type": {
+			"alder": "Alder",
+			"birch": "Birch",
+			"grass": "Grass",
+			"mugwort": "Mugwort",
+			"olive": "Olive",
+			"ragweed": "Ragweed"
+		},
+		"level": { "none": "none", "low": "low", "moderate": "moderate", "high": "high" },
+		"source": "Highest values today, CAMS forecast."
+	},
+	"timeline": {
+		"title": "Timeline",
+		"day": "Day",
+		"yesterday": "Yesterday",
+		"today": "Today",
+		"width": "Window",
+		"hours": { "one": "{count} h", "other": "{count} h" },
+		"window": "Selected time window. Drag or use the arrow keys to move it.",
+		"temperature": "Temperature",
+		"feelsLike": "Feels",
+		"actual": "Air",
+		"dewPoint": "Dew pt.",
+		"precipitation": "Rain and snow",
+		"wind": "Wind",
+		"sunshine": "Sunshine",
+		"uv": "UV index",
+		"aqi": "Air quality index",
+		"normalsLoading": "Preparing the climate comparison ({pct} %)…"
+	},
+	"window": {
+		"feelsLike": "Feels like",
+		"gusts": "Strongest gust",
+		"precipitation": "Precipitation",
+		"precipValue": "{mm} mm, up to {chance} %",
+		"snow": "Fresh snow",
+		"sunshine": "Sunshine",
+		"uv": "Highest UV",
+		"aqi": "Highest AQI",
+		"air": "Air",
+		"ice": "Ice risk",
+		"climateIntro": "For this time of year here:",
+		"yesterday": "Same hours yesterday: felt {feels} different, {mm} mm, gusts up to {gusts} km/h."
+	},
+	"climate": {
+		"apparent": {
+			"muchBelow": "much colder than usual",
+			"below": "a bit colder than usual",
+			"normal": "temperatures as usual",
+			"above": "a bit warmer than usual",
+			"muchAbove": "much warmer than usual"
+		},
+		"wind": {
+			"muchBelow": "unusually calm",
+			"below": "calmer than usual",
+			"normal": "typical wind",
+			"above": "windier than usual",
+			"muchAbove": "much windier than usual"
+		}
+	},
+	"activities": {
+		"title": "Your activity times",
+		"intro": "Weekly times you are usually outside. They show up on the timeline and can send a short forecast.",
+		"empty": "No activity times yet.",
+		"add": "Add activity time",
+		"edit": "Edit",
+		"remove": "Remove",
+		"label": "Name",
+		"labelHint": "Run, ride, walk…",
+		"days": "Days",
+		"start": "From",
+		"end": "To",
+		"notify": "Notification",
+		"notifyOff": "None",
+		"notifyBefore": "Before it starts",
+		"notifyEvening": "The evening before",
+		"lead": "How long before",
+		"minutesBefore": "{m} minutes before",
+		"eveningAt": "Send at"
+	},
+	"windIce": {
+		"title": "Wind and ice",
+		"wind": "Wind",
+		"gusts": "Gusts now",
+		"gustsToday": "Strongest gust, 24 h",
+		"chill": "Wind chill",
+		"snowDepth": "Snow depth",
+		"freezingLevel": "Freezing level",
+		"from": "from {time}",
+		"noIce": "No ice risk in the next 24 hours.",
+		"caveat": "Model values describe an area average. Bridges, shade and hollows freeze first."
+	},
+	"ice": {
+		"freezingRain": "Freezing rain",
+		"blackIce": "Black ice",
+		"frost": "Hoar frost",
+		"explain": {
+			"freezingRain": "Rain is falling on ground below 0 °C and can freeze on contact.",
+			"blackIce": "Wet surfaces below 0 °C can turn to clear ice.",
+			"frost": "Clear, calm air lets frost form on surfaces; expect frozen car windows."
+		}
+	},
+	"compass": {
+		"N": "N",
+		"NE": "NE",
+		"E": "E",
+		"SE": "SE",
+		"S": "S",
+		"SW": "SW",
+		"W": "W",
+		"NW": "NW"
+	},
+	"laundry": {
+		"title": "Drying laundry outside",
+		"today": "Today, 9:00 to 18:00",
+		"on": "{day}, 9:00 to 18:00",
+		"scale": "Drying conditions",
+		"tier": { "poor": "Poor", "fair": "Fair", "good": "Good", "veryGood": "Very good" },
+		"explain": {
+			"poor": "Laundry will barely dry or may get wet again.",
+			"fair": "Laundry dries slowly; thin items have the best chance.",
+			"good": "Laundry dries well over the day.",
+			"veryGood": "Dry, moving air: laundry dries quickly."
+		},
+		"indoor": "Drying indoors adds moisture to the room.",
+		"indoorLink": "See the indoor humidity"
+	},
+	"settings": {
+		"language": "Language",
+		"deviceLanguage": "Same as device",
+		"detailsPage": "Details page",
+		"showAllCards": "Show all cards",
+		"showAllCardsHint": "Normally cards for UV, air quality, pollen, wind and ice only appear when they matter that day."
+	},
+	"notifications": {
+		"title": "Notifications",
+		"intro": "Get a short forecast before your activity times and a message when an official warning is issued.",
+		"turnOn": "Turn on notifications",
+		"turnOff": "Turn off notifications",
+		"denied": "Notifications are blocked. Allow them in the browser or system settings.",
+		"failed": "Couldn't reach the notification server. Try again later.",
+		"alertLevel": "Warn me from this level",
+		"placeNote": "Notifications follow the place that is selected when you change these settings.",
+		"installIntro": "On iPhone and iPad, notifications only work after adding mist to the home screen:",
+		"installStep1": "Tap the Share button in Safari.",
+		"installStep2": "Choose “Add to Home Screen”.",
+		"installStep3": "Open mist from the home screen and turn notifications on here.",
+		"unsupported": "This browser can't receive notifications.",
+		"unconfigured": "Notifications aren't available in this build."
+	},
+	"about": {
+		"intro": "mist shows the weather the way it feels, mostly by comparing it with yesterday. People notice change more than absolute numbers. The app is free, has no ads and no accounts.",
+		"methodsTitle": "How it works",
+		"methods": {
+			"yesterday": {
+				"title": "Compared with yesterday",
+				"text": "Yesterday's values come from the same forecast model run as today's, so the comparison isn't skewed by mixing forecasts with measurements."
+			},
+			"climate": {
+				"title": "Compared with the usual",
+				"text": "For each place, mist downloads hourly ERA5 reanalysis data for {from}–{to} once and keeps only percentile tables: for each hour of the day, all values within ±7 calendar days. Below the 10th percentile counts as much lower than usual, 10–30 as a bit lower, 30–70 as normal, 70–90 as a bit higher and above 90 as much higher."
+			},
+			"comfort": {
+				"title": "Dew point comfort",
+				"text": "Below 0 °C very dry, 0–10 dry and fresh, 10–16 comfortable, 16–18 humid, 18–21 muggy, above 21 oppressive. This is a common empirical scale, not a physical law."
+			},
+			"humidity": {
+				"title": "Humidity formulas",
+				"text": "Saturation vapour pressure uses the Magnus formula over water (6.112 hPa, 17.62, 243.12 °C). Indoor humidity assumes outdoor air is warmed without adding moisture, so its dew point stays the same."
+			},
+			"ice": {
+				"title": "Ice risk",
+				"text": "Black ice: ground surface at or below 0 °C with precipitation now or in the last 3 hours. Hoar frost: surface at or below 0 °C and at or below the dew point, with at most 30 % cloud and wind up to 10 km/h. Freezing rain: rain on a surface below 0 °C."
+			},
+			"drying": {
+				"title": "Laundry drying",
+				"text": "Combines reference evapotranspiration (FAO Penman-Monteith, which already includes sun and wind) with the vapour pressure deficit, between 9:00 and 18:00. A rain chance of 50 % or more or over 0.2 mm of rain makes it poor; 30 % lowers it by one step. The thresholds are a first estimate."
+			},
+			"health": {
+				"title": "UV, air quality and pollen",
+				"text": "UV uses the WHO categories; protection is advised from 3. The air quality card appears above European AQI 40 and shows values only, no advice. Pollen appears when a type reaches a high level (approximate European Aeroallergen Network classes)."
+			}
+		},
+		"limitsTitle": "Limits",
+		"limits": "Forecasts are model values for an area of several square kilometres and can be off locally. ERA5 and the forecast model have different resolutions and biases, so the comparison with the usual is given in words rather than numbers. Official warnings are currently only shown for Germany; for Turkey the app links to the MGM warning page.",
+		"sourcesTitle": "Data sources",
+		"sources": {
+			"openMeteo": "forecast, geocoding and archive data",
+			"era5": "Climate reference: Copernicus Climate Change Service, ERA5 reanalysis, via Open-Meteo.",
+			"cams": "Air quality and pollen: Copernicus Atmosphere Monitoring Service (CAMS), via Open-Meteo.",
+			"dwd": "Official warnings for Germany: Quelle: Deutscher Wetterdienst, via"
+		},
+		"privacyTitle": "Privacy",
+		"privacy": {
+			"device": "Your places, settings and cached forecasts are stored only on this device.",
+			"requests": "To get weather data, the app sends the coordinates of the selected place directly to Open-Meteo and, in Germany, to Bright Sky. These services see your IP address like any website does.",
+			"push": "If you turn on notifications, the notification server stores your push subscription, a rounded position (about 5 km), time zone, language, activity times and warning level. Nothing else. The data is deleted when you turn notifications off or the subscription expires. IP addresses are not logged.",
+			"none": "No accounts, no analytics, no tracking, no ads. Fonts are served from this site."
+		}
+	}
+}

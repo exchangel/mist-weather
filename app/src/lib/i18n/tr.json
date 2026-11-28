@@ -1,0 +1,350 @@
+{
+	"common": { "save": "Kaydet", "cancel": "Vazgeç" },
+	"nav": { "about": "mist hakkında", "settings": "Ayarlar", "back": "Geri" },
+	"pages": { "nav": "Sayfalar", "home": "Bugün", "humidity": "Nem", "details": "Detaylar" },
+	"units": { "hours": "{h} sa", "minutes": "{m} dk", "hoursMinutes": "{h} sa {m} dk" },
+	"welcome": {
+		"intro": "Havayı nasıl hissettireceğine göre, dünle karşılaştırarak anlatır. Başlamak için bir yer seç."
+	},
+	"status": {
+		"loading": "Tahmin yükleniyor…",
+		"offline": "Güncellenemedi. {time} tarihli tahmin gösteriliyor.",
+		"noData": "Tahmin yüklenemedi. Bağlantıyı kontrol edip uygulamayı yeniden aç."
+	},
+	"places": {
+		"title": "Yerler",
+		"current": "Mevcut konum",
+		"manage": "Yerleri yönet",
+		"add": "Yer ekle",
+		"search": "Şehir ara",
+		"useLocation": "Konumumu kullan",
+		"locating": "Konum bulunuyor…",
+		"locationDenied": "Konum izni kapalı. Bunun yerine şehir ara.",
+		"noResults": "Eşleşen yer yok.",
+		"searchFailed": "Arama yanıt vermedi. Birazdan tekrar dene.",
+		"rename": "Yeniden adlandır",
+		"remove": "Kaldır"
+	},
+	"home": {
+		"feelsLike": "Hissedilen",
+		"feelsWarmer": "Dünden {n}° daha sıcak hissediliyor",
+		"feelsColder": "Dünden {n}° daha soğuk hissediliyor",
+		"feelsSame": "Dünkü gibi hissediliyor",
+		"actual": "Hava sıcaklığı {value}",
+		"vsYesterday": "düne göre",
+		"next24": "Sonraki 24 saat",
+		"dry": "sonraki 24 saat kuru",
+		"precipitation": "Yağmur ve kar",
+		"precipSummary": "{mm} mm, olasılık en fazla %{chance}",
+		"wind": "Rüzgar",
+		"gustsUpTo": "hamleler en fazla {v} km/sa",
+		"readout": "{mm} mm (%{chance}), rüzgar {wind} km/sa, hamle {gusts} km/sa",
+		"rain": "Yağmur",
+		"snow": "Kar",
+		"windMean": "Rüzgar",
+		"gusts": "Hamle",
+		"daylight": "Gün ışığı",
+		"sunshine": "Güneşlenme",
+		"about": "yaklaşık {value}",
+		"noSun": "neredeyse yok",
+		"sunByHour": "Saat saat güneş"
+	},
+	"sun": { "none": "Yok", "little": "Az", "some": "Orta", "plenty": "Bol" },
+	"changes": {
+		"none": "Dünkünden pek farklı değil.",
+		"gusts": {
+			"up": "Dünden daha rüzgarlı, hamleler en fazla {v} km/sa",
+			"down": "Dünden daha sakin"
+		},
+		"precipitation": {
+			"up": "Dünden daha yağışlı, önümüzdeki saatlerde {mm} mm",
+			"down": "Dünden daha kuru"
+		},
+		"dewPoint": { "up": "Hava dünden daha nemli", "down": "Hava dünden daha kuru" },
+		"cloudCover": { "up": "Dünden daha bulutlu", "down": "Dünden daha güneşli" },
+		"apparent": { "up": "Dünden daha sıcak hissediliyor", "down": "Dünden daha soğuk hissediliyor" }
+	},
+	"comfort": {
+		"veryDry": "çok kuru",
+		"dry": "kuru, ferah",
+		"comfortable": "rahat",
+		"humid": "nemli",
+		"muggy": "bunaltıcı",
+		"oppressive": "boğucu"
+	},
+	"humidity": {
+		"title": "Nem",
+		"dewPoint": "Çiy noktası",
+		"temperature": "Sıcaklık",
+		"relative": "Bağıl nem",
+		"absolute": "Mutlak nem",
+		"absoluteHint": "Şu an havanın her metreküpünde {g} g su var.",
+		"next48": "Çiy noktası ve sıcaklık, sonraki 48 saat",
+		"chartLabel": "Sonraki 48 saatin sıcaklığı ve çiy noktası, konfor bantlarıyla",
+		"nearSaturation": "Sis, çiy veya kırağı olabilir",
+		"readout": "sıcaklık {t}, çiy noktası {td}, fark {spread}",
+		"mapTitle": "Bugün hava nasıl hissettirecek",
+		"mapLabel": "Sonraki 24 saat için saatlik sıcaklık ve çiy noktası",
+		"mapHint": "Her adım bir saat. Çizgi gri kenara ne kadar yakınsa hava doygunluğa o kadar yakındır.",
+		"comfortZone": "rahat",
+		"now": "şimdi",
+		"indoorTitle": "Bu hava içeride",
+		"heatedTo": "içerisi {t}",
+		"cooler": "İç sıcaklığı düşür",
+		"warmer": "İç sıcaklığı artır",
+		"indoorResult": "Dış hava {t} ısıtılınca bağıl nem yaklaşık %{rh} olur.",
+		"indoor": {
+			"dry": "Bu kuru: göz, cilt ve boğaz kurur, statik elektrik çarpmaları artar.",
+			"fine": "Bu, iç mekan için rahat bir aralık.",
+			"damp": "Bu nemli: soğuk duvarlarda yoğuşma ve küf olasılığı artar."
+		},
+		"airingTitle": "Havalandırma",
+		"airingHelps": "Şimdi pencereyi açmak içerideki nemi azaltır.",
+		"airingAdds": "Dış hava şu an tipik bir odadan daha nemli; havalandırmak içeriye nem katar.",
+		"airingAssumption": "{t} sıcaklıkta ve %{rh} nemli bir oda varsayılıyor (çiy noktası {td})."
+	},
+	"details": { "title": "Detaylar" },
+	"alerts": {
+		"title": "Resmi uyarılar",
+		"badge": { "one": "1 resmi uyarı", "other": "{count} resmi uyarı" },
+		"valid": "{from} – {to}",
+		"untilFurther": "yeni duyuruya kadar",
+		"source": "Kaynak: {source}",
+		"external": "Bu bölge için resmi uyarılar:",
+		"severity": { "minor": "Düşük", "moderate": "Orta", "severe": "Şiddetli", "extreme": "Aşırı" }
+	},
+	"uv": {
+		"title": "Bugünkü UV indeksi",
+		"category": {
+			"low": "düşük",
+			"moderate": "orta",
+			"high": "yüksek",
+			"veryHigh": "çok yüksek",
+			"extreme": "aşırı"
+		},
+		"advice": {
+			"low": "Korunma gerekmiyor.",
+			"moderate": "SPF 30+, şapka ve güneş gözlüğü kullan; öğle saatlerinde gölge ara.",
+			"high": "SPF 30–50+ kullan ve öğle saatlerinde gölgede kal.",
+			"veryHigh": "SPF 50+ kullan ve öğle saatlerinde dışarıda kalmayı sınırla.",
+			"extreme": "Öğle saatlerinde dışarı çıkma. Gölge, giysi, şapka ve SPF 50+ şart."
+		},
+		"window": "{from} ile {to} arasında korunma gerekli.",
+		"source": "Kategoriler ve tavsiyeler WHO UV indeksine dayanır."
+	},
+	"aqi": {
+		"title": "Hava kalitesi",
+		"todayMax": "Bugünkü en yüksek",
+		"category": {
+			"good": "iyi",
+			"fair": "makul",
+			"moderate": "orta",
+			"poor": "kötü",
+			"veryPoor": "çok kötü",
+			"extremelyPoor": "aşırı kötü"
+		},
+		"source": "Avrupa Hava Kalitesi İndeksi, CAMS tahmini."
+	},
+	"pollen": {
+		"title": "Polen",
+		"type": {
+			"alder": "Kızılağaç",
+			"birch": "Huş",
+			"grass": "Çimen",
+			"mugwort": "Pelin",
+			"olive": "Zeytin",
+			"ragweed": "Ambrosia"
+		},
+		"level": { "none": "yok", "low": "düşük", "moderate": "orta", "high": "yüksek" },
+		"source": "Bugünün en yüksek değerleri, CAMS tahmini."
+	},
+	"timeline": {
+		"title": "Zaman çizelgesi",
+		"day": "Gün",
+		"yesterday": "Dün",
+		"today": "Bugün",
+		"width": "Pencere",
+		"hours": { "one": "{count} sa", "other": "{count} sa" },
+		"window": "Seçili zaman penceresi. Sürükle ya da ok tuşlarıyla kaydır.",
+		"temperature": "Sıcaklık",
+		"feelsLike": "Hissedilen",
+		"actual": "Hava",
+		"dewPoint": "Çiy n.",
+		"precipitation": "Yağmur ve kar",
+		"wind": "Rüzgar",
+		"sunshine": "Güneşlenme",
+		"uv": "UV indeksi",
+		"aqi": "Hava kalitesi indeksi",
+		"normalsLoading": "İklim karşılaştırması hazırlanıyor (%{pct})…"
+	},
+	"window": {
+		"feelsLike": "Hissedilen",
+		"gusts": "En güçlü hamle",
+		"precipitation": "Yağış",
+		"precipValue": "{mm} mm, en fazla %{chance}",
+		"snow": "Yeni kar",
+		"sunshine": "Güneşlenme",
+		"uv": "En yüksek UV",
+		"aqi": "En yüksek AQI",
+		"air": "Hava",
+		"ice": "Buzlanma riski",
+		"climateIntro": "Burada yılın bu dönemine göre:",
+		"yesterday": "Dün aynı saatler: hissedilen fark {feels}, {mm} mm, hamleler en fazla {gusts} km/sa."
+	},
+	"climate": {
+		"apparent": {
+			"muchBelow": "alışılmışın çok altında soğuk",
+			"below": "alışılmıştan biraz soğuk",
+			"normal": "sıcaklık normal",
+			"above": "alışılmıştan biraz sıcak",
+			"muchAbove": "alışılmışın çok üstünde sıcak"
+		},
+		"wind": {
+			"muchBelow": "alışılmadık derecede sakin",
+			"below": "alışılmıştan sakin",
+			"normal": "rüzgar normal",
+			"above": "alışılmıştan rüzgarlı",
+			"muchAbove": "alışılmışın çok üstünde rüzgarlı"
+		}
+	},
+	"activities": {
+		"title": "Aktivite saatlerin",
+		"intro": "Genelde dışarıda olduğun haftalık saatler. Zaman çizelgesinde görünür ve kısa bir tahmin bildirimi gönderebilir.",
+		"empty": "Henüz aktivite saati yok.",
+		"add": "Aktivite saati ekle",
+		"edit": "Düzenle",
+		"remove": "Kaldır",
+		"label": "Ad",
+		"labelHint": "Koşu, bisiklet, yürüyüş…",
+		"days": "Günler",
+		"start": "Başlangıç",
+		"end": "Bitiş",
+		"notify": "Bildirim",
+		"notifyOff": "Yok",
+		"notifyBefore": "Başlamadan önce",
+		"notifyEvening": "Bir önceki akşam",
+		"lead": "Ne kadar önce",
+		"minutesBefore": "{m} dakika önce",
+		"eveningAt": "Gönderme saati"
+	},
+	"windIce": {
+		"title": "Rüzgar ve buz",
+		"wind": "Rüzgar",
+		"gusts": "Şu anki hamle",
+		"gustsToday": "En güçlü hamle, 24 sa",
+		"chill": "Rüzgar soğuğu",
+		"snowDepth": "Kar kalınlığı",
+		"freezingLevel": "Donma seviyesi",
+		"from": "{time} itibarıyla",
+		"noIce": "Sonraki 24 saatte buzlanma riski yok.",
+		"caveat": "Model değerleri bir alanın ortalaması. Köprüler, gölgeli yerler ve çukurlar önce donar."
+	},
+	"ice": {
+		"freezingRain": "Donan yağmur",
+		"blackIce": "Gizli buz",
+		"frost": "Kırağı",
+		"explain": {
+			"freezingRain": "Yağmur 0 °C'nin altındaki zemine düşüyor ve temas edince donabilir.",
+			"blackIce": "0 °C'nin altındaki ıslak yüzeyler şeffaf buza dönebilir.",
+			"frost": "Açık ve sakin havada yüzeylerde kırağı oluşur; araba camları buz tutar."
+		}
+	},
+	"compass": {
+		"N": "K",
+		"NE": "KD",
+		"E": "D",
+		"SE": "GD",
+		"S": "G",
+		"SW": "GB",
+		"W": "B",
+		"NW": "KB"
+	},
+	"laundry": {
+		"title": "Çamaşırı dışarıda kurutma",
+		"today": "Bugün, 09.00–18.00",
+		"on": "{day}, 09.00–18.00",
+		"scale": "Kuruma koşulları",
+		"tier": { "poor": "Kötü", "fair": "Orta", "good": "İyi", "veryGood": "Çok iyi" },
+		"explain": {
+			"poor": "Çamaşır pek kurumaz ya da yeniden ıslanabilir.",
+			"fair": "Çamaşır yavaş kurur; ince parçaların şansı daha yüksek.",
+			"good": "Çamaşır gün içinde iyi kurur.",
+			"veryGood": "Kuru ve hareketli hava: çamaşır hızla kurur."
+		},
+		"indoor": "İçeride kurutmak odadaki nemi artırır.",
+		"indoorLink": "İç mekan nemine bak"
+	},
+	"settings": {
+		"language": "Dil",
+		"deviceLanguage": "Cihaz diliyle aynı",
+		"detailsPage": "Detaylar sayfası",
+		"showAllCards": "Tüm kartları göster",
+		"showAllCardsHint": "Normalde UV, hava kalitesi, polen, rüzgar ve buz kartları yalnızca o gün önemliyse görünür."
+	},
+	"notifications": {
+		"title": "Bildirimler",
+		"intro": "Aktivite saatlerinden önce kısa bir tahmin ve yeni bir resmi uyarı çıktığında mesaj al.",
+		"turnOn": "Bildirimleri aç",
+		"turnOff": "Bildirimleri kapat",
+		"denied": "Bildirimler engelli. Tarayıcı veya sistem ayarlarından izin ver.",
+		"failed": "Bildirim sunucusuna ulaşılamadı. Daha sonra tekrar dene.",
+		"alertLevel": "Bu seviyeden itibaren uyar",
+		"placeNote": "Bildirimler, bu ayarları değiştirdiğin sırada seçili olan yer için gönderilir.",
+		"installIntro": "iPhone ve iPad'de bildirimler ancak mist ana ekrana eklendikten sonra çalışır:",
+		"installStep1": "Safari'de Paylaş düğmesine dokun.",
+		"installStep2": "“Ana Ekrana Ekle”yi seç.",
+		"installStep3": "mist'i ana ekrandan aç ve bildirimleri buradan aç.",
+		"unsupported": "Bu tarayıcı bildirim alamıyor.",
+		"unconfigured": "Bu sürümde bildirimler kullanılamıyor."
+	},
+	"about": {
+		"intro": "mist havayı nasıl hissettirdiğine göre, özellikle dünle karşılaştırarak gösterir. İnsanlar mutlak değerlerden çok değişimi hisseder. Uygulama ücretsizdir; reklam ve hesap yoktur.",
+		"methodsTitle": "Nasıl çalışır",
+		"methods": {
+			"yesterday": {
+				"title": "Dünle karşılaştırma",
+				"text": "Dünün değerleri bugünküyle aynı model çalıştırmasından gelir. Böylece tahmin ile ölçümün karışması karşılaştırmayı bozmaz."
+			},
+			"climate": {
+				"title": "Alışılmışla karşılaştırma",
+				"text": "mist her yer için {from}–{to} dönemine ait saatlik ERA5 yeniden analiz verisini bir kez indirir ve yalnızca yüzdelik tablolarını saklar: günün her saati için ±7 takvim günü içindeki tüm değerler. 10. yüzdeliğin altı alışılmışın çok altında, 10–30 biraz altında, 30–70 normal, 70–90 biraz üstünde, 90'ın üstü çok üstünde sayılır."
+			},
+			"comfort": {
+				"title": "Çiy noktası ve his",
+				"text": "0 °C altı çok kuru, 0–10 kuru ve ferah, 10–16 rahat, 16–18 nemli, 18–21 bunaltıcı, 21 üstü boğucu. Bu yaygın, deneyime dayalı bir ölçek; fizik kuralı değil."
+			},
+			"humidity": {
+				"title": "Nem formülleri",
+				"text": "Doygun buhar basıncı su üzerinde Magnus formülüyle hesaplanır (6,112 hPa, 17,62, 243,12 °C). İç mekan neminde dış havanın nem eklenmeden ısıtıldığı, yani çiy noktasının değişmediği varsayılır."
+			},
+			"ice": {
+				"title": "Buzlanma riski",
+				"text": "Gizli buz: zemin yüzeyi 0 °C veya altında ve şu an ya da son 3 saatte yağış var. Kırağı: yüzey 0 °C ve çiy noktası veya altında, bulutluluk en fazla %30, rüzgar en fazla 10 km/sa. Donan yağmur: 0 °C altındaki yüzeye yağmur."
+			},
+			"drying": {
+				"title": "Çamaşır kuruma",
+				"text": "09.00–18.00 arasında referans buharlaşmayı (FAO Penman-Monteith; güneş ve rüzgarı zaten içerir) buhar basıncı açığıyla birleştirir. %50 veya üstü yağış olasılığı ya da 0,2 mm'den fazla yağmur sonucu kötü yapar; %30 bir kademe düşürür. Eşikler ilk tahmindir."
+			},
+			"health": {
+				"title": "UV, hava kalitesi ve polen",
+				"text": "UV, WHO kategorilerini kullanır; korunma 3'ten itibaren önerilir. Hava kalitesi kartı Avrupa AQI 40'ın üstünde görünür ve yalnızca değerleri gösterir, tavsiye vermez. Polen, bir tür yüksek seviyeye ulaşınca görünür (Avrupa Aeroalerjen Ağı sınıflarına yakın)."
+			}
+		},
+		"limitsTitle": "Sınırlar",
+		"limits": "Tahminler birkaç kilometrekarelik bir alanın model değerleridir ve yerel olarak sapabilir. ERA5 ile tahmin modelinin çözünürlüğü ve sapmaları farklıdır; bu yüzden alışılmışla karşılaştırma sayı yerine sözle verilir. Resmi uyarılar şimdilik yalnızca Almanya için gösterilir; Türkiye için MGM'nin uyarı sayfasına bağlantı verilir.",
+		"sourcesTitle": "Veri kaynakları",
+		"sources": {
+			"openMeteo": "tahmin, konum arama ve arşiv verileri",
+			"era5": "İklim referansı: Copernicus Climate Change Service, ERA5 yeniden analizi, Open-Meteo üzerinden.",
+			"cams": "Hava kalitesi ve polen: Copernicus Atmosphere Monitoring Service (CAMS), Open-Meteo üzerinden.",
+			"dwd": "Almanya için resmi uyarılar: Quelle: Deutscher Wetterdienst, kaynak:"
+		},
+		"privacyTitle": "Gizlilik",
+		"privacy": {
+			"device": "Yerlerin, ayarların ve önbellekteki tahminler yalnızca bu cihazda saklanır.",
+			"requests": "Hava verisi için uygulama seçili yerin koordinatlarını doğrudan Open-Meteo'ya, Almanya'da ayrıca Bright Sky'a gönderir. Bu servisler her web sitesi gibi IP adresini görür.",
+			"push": "Bildirimleri açarsan bildirim sunucusu push aboneliğini, yuvarlanmış bir konumu (yaklaşık 5 km), saat dilimini, dili, aktivite saatlerini ve uyarı seviyesini saklar. Başka bir şey saklanmaz. Bildirimleri kapattığında veya abonelik sona erdiğinde veriler silinir. IP adresleri kaydedilmez.",
+			"none": "Hesap, analitik, izleme ve reklam yok. Yazı tipleri bu siteden yüklenir."
+		}
+	}
+}

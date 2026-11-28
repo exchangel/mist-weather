@@ -1,0 +1,358 @@
+{
+	"common": { "save": "Speichern", "cancel": "Abbrechen" },
+	"nav": { "about": "Über mist", "settings": "Einstellungen", "back": "Zurück" },
+	"pages": { "nav": "Seiten", "home": "Heute", "humidity": "Feuchte", "details": "Details" },
+	"units": { "hours": "{h} Std.", "minutes": "{m} Min.", "hoursMinutes": "{h} Std. {m} Min." },
+	"welcome": {
+		"intro": "Wetter so, wie es sich anfühlt, im Vergleich zu gestern. Wähle einen Ort, um zu starten."
+	},
+	"status": {
+		"loading": "Vorhersage wird geladen …",
+		"offline": "Aktualisierung fehlgeschlagen. Vorhersage von {time}.",
+		"noData": "Die Vorhersage konnte nicht geladen werden. Prüfe die Verbindung und öffne die App erneut."
+	},
+	"places": {
+		"title": "Orte",
+		"current": "Aktueller Standort",
+		"manage": "Orte verwalten",
+		"add": "Ort hinzufügen",
+		"search": "Stadt suchen",
+		"useLocation": "Meinen Standort verwenden",
+		"locating": "Standort wird ermittelt …",
+		"locationDenied": "Standortzugriff ist aus. Suche stattdessen nach einer Stadt.",
+		"noResults": "Keine passenden Orte.",
+		"searchFailed": "Die Suche antwortet nicht. Versuche es gleich noch einmal.",
+		"rename": "Umbenennen",
+		"remove": "Entfernen"
+	},
+	"home": {
+		"feelsLike": "Gefühlt",
+		"feelsWarmer": "{n}° wärmer als gestern",
+		"feelsColder": "{n}° kälter als gestern",
+		"feelsSame": "Fühlt sich an wie gestern",
+		"actual": "Lufttemperatur {value}",
+		"vsYesterday": "zu gestern",
+		"next24": "Nächste 24 Stunden",
+		"dry": "trocken in den nächsten 24 Stunden",
+		"precipitation": "Regen und Schnee",
+		"precipSummary": "{mm} mm, Wahrscheinlichkeit bis {chance} %",
+		"wind": "Wind",
+		"gustsUpTo": "Böen bis {v} km/h",
+		"readout": "{mm} mm ({chance} %), Wind {wind} km/h, Böen {gusts} km/h",
+		"rain": "Regen",
+		"snow": "Schnee",
+		"windMean": "Wind",
+		"gusts": "Böen",
+		"daylight": "Tageslicht",
+		"sunshine": "Sonnenschein",
+		"about": "etwa {value}",
+		"noSun": "kaum",
+		"sunByHour": "Sonnenschein pro Stunde"
+	},
+	"sun": { "none": "Keiner", "little": "Wenig", "some": "Etwas", "plenty": "Viel" },
+	"changes": {
+		"none": "Ähnlich wie gestern.",
+		"gusts": { "up": "Windiger als gestern, Böen bis {v} km/h", "down": "Ruhiger als gestern" },
+		"precipitation": {
+			"up": "Nasser als gestern, {mm} mm in den nächsten Stunden",
+			"down": "Trockener als gestern"
+		},
+		"dewPoint": {
+			"up": "Die Luft ist feuchter als gestern",
+			"down": "Die Luft ist trockener als gestern"
+		},
+		"cloudCover": { "up": "Bewölkter als gestern", "down": "Sonniger als gestern" },
+		"apparent": {
+			"up": "Fühlt sich wärmer an als gestern",
+			"down": "Fühlt sich kälter an als gestern"
+		}
+	},
+	"comfort": {
+		"veryDry": "sehr trocken",
+		"dry": "trocken, frisch",
+		"comfortable": "angenehm",
+		"humid": "feucht",
+		"muggy": "schwül",
+		"oppressive": "drückend"
+	},
+	"humidity": {
+		"title": "Luftfeuchte",
+		"dewPoint": "Taupunkt",
+		"temperature": "Temperatur",
+		"relative": "Relative Feuchte",
+		"absolute": "Absolute Feuchte",
+		"absoluteHint": "Jeder Kubikmeter Luft enthält gerade {g} g Wasser.",
+		"next48": "Taupunkt und Temperatur, nächste 48 Stunden",
+		"chartLabel": "Temperatur und Taupunkt der nächsten 48 Stunden mit Komfortbereichen",
+		"nearSaturation": "Nebel, Tau oder Reif möglich",
+		"readout": "Temperatur {t}, Taupunkt {td}, Abstand {spread}",
+		"mapTitle": "So fühlt sich die Luft heute an",
+		"mapLabel": "Stündliche Temperatur gegen Taupunkt für die nächsten 24 Stunden",
+		"mapHint": "Jeder Schritt ist eine Stunde. Je näher die Linie am grauen Rand verläuft, desto näher ist die Luft an der Sättigung.",
+		"comfortZone": "angenehm",
+		"now": "jetzt",
+		"indoorTitle": "Diese Luft drinnen",
+		"heatedTo": "erwärmt auf {t}",
+		"cooler": "Raumtemperatur senken",
+		"warmer": "Raumtemperatur erhöhen",
+		"indoorResult": "Außenluft, erwärmt auf {t}, erreicht etwa {rh} % relative Feuchte.",
+		"indoor": {
+			"dry": "Das ist trocken: Augen, Haut und Hals trocknen aus, elektrische Schläge werden häufiger.",
+			"fine": "Das ist ein angenehmer Bereich für Innenräume.",
+			"damp": "Das ist feucht: Kondenswasser an kalten Wänden und Schimmel werden wahrscheinlicher."
+		},
+		"airingTitle": "Lüften",
+		"airingHelps": "Lüften senkt jetzt die Feuchte im Raum.",
+		"airingAdds": "Die Außenluft ist gerade feuchter als ein typischer Raum; Lüften bringt Feuchte herein.",
+		"airingAssumption": "Angenommen wird ein Raum mit {t} und {rh} % Feuchte (Taupunkt {td})."
+	},
+	"details": { "title": "Details" },
+	"alerts": {
+		"title": "Amtliche Warnungen",
+		"badge": { "one": "1 amtliche Warnung", "other": "{count} amtliche Warnungen" },
+		"valid": "{from} bis {to}",
+		"untilFurther": "auf Weiteres",
+		"source": "Quelle: {source}",
+		"external": "Amtliche Warnungen für dieses Gebiet:",
+		"severity": {
+			"minor": "Wetterwarnung",
+			"moderate": "Markante Warnung",
+			"severe": "Unwetterwarnung",
+			"extreme": "Extremes Unwetter"
+		}
+	},
+	"uv": {
+		"title": "UV-Index heute",
+		"category": {
+			"low": "niedrig",
+			"moderate": "mäßig",
+			"high": "hoch",
+			"veryHigh": "sehr hoch",
+			"extreme": "extrem"
+		},
+		"advice": {
+			"low": "Kein Schutz nötig.",
+			"moderate": "LSF 30+, Hut und Sonnenbrille; mittags Schatten suchen.",
+			"high": "LSF 30–50+ und mittags im Schatten bleiben.",
+			"veryHigh": "LSF 50+ und mittags möglichst wenig draußen sein.",
+			"extreme": "Mittags nicht ins Freie. Schatten, Kleidung, Hut und LSF 50+ sind unerlässlich."
+		},
+		"window": "Schutz nötig von {from} bis {to}.",
+		"source": "Kategorien und Empfehlungen nach dem UV-Index der WHO."
+	},
+	"aqi": {
+		"title": "Luftqualität",
+		"todayMax": "Höchstwert heute",
+		"category": {
+			"good": "gut",
+			"fair": "mäßig",
+			"moderate": "mittel",
+			"poor": "schlecht",
+			"veryPoor": "sehr schlecht",
+			"extremelyPoor": "extrem schlecht"
+		},
+		"source": "Europäischer Luftqualitätsindex, CAMS-Vorhersage."
+	},
+	"pollen": {
+		"title": "Pollen",
+		"type": {
+			"alder": "Erle",
+			"birch": "Birke",
+			"grass": "Gräser",
+			"mugwort": "Beifuß",
+			"olive": "Olive",
+			"ragweed": "Ambrosia"
+		},
+		"level": { "none": "keine", "low": "gering", "moderate": "mittel", "high": "hoch" },
+		"source": "Höchstwerte heute, CAMS-Vorhersage."
+	},
+	"timeline": {
+		"title": "Zeitverlauf",
+		"day": "Tag",
+		"yesterday": "Gestern",
+		"today": "Heute",
+		"width": "Fenster",
+		"hours": { "one": "{count} Std.", "other": "{count} Std." },
+		"window": "Gewähltes Zeitfenster. Ziehen oder mit den Pfeiltasten verschieben.",
+		"temperature": "Temperatur",
+		"feelsLike": "Gefühlt",
+		"actual": "Luft",
+		"dewPoint": "Taupkt.",
+		"precipitation": "Regen und Schnee",
+		"wind": "Wind",
+		"sunshine": "Sonnenschein",
+		"uv": "UV-Index",
+		"aqi": "Luftqualitätsindex",
+		"normalsLoading": "Klimavergleich wird vorbereitet ({pct} %) …"
+	},
+	"window": {
+		"feelsLike": "Gefühlt",
+		"gusts": "Stärkste Böe",
+		"precipitation": "Niederschlag",
+		"precipValue": "{mm} mm, bis {chance} %",
+		"snow": "Neuschnee",
+		"sunshine": "Sonnenschein",
+		"uv": "Höchster UV",
+		"aqi": "Höchster LQI",
+		"air": "Luft",
+		"ice": "Glättegefahr",
+		"climateIntro": "Für diese Jahreszeit hier:",
+		"yesterday": "Dieselben Stunden gestern: gefühlt {feels} Unterschied, {mm} mm, Böen bis {gusts} km/h."
+	},
+	"climate": {
+		"apparent": {
+			"muchBelow": "viel kälter als üblich",
+			"below": "etwas kälter als üblich",
+			"normal": "Temperaturen wie üblich",
+			"above": "etwas wärmer als üblich",
+			"muchAbove": "viel wärmer als üblich"
+		},
+		"wind": {
+			"muchBelow": "ungewöhnlich ruhig",
+			"below": "ruhiger als üblich",
+			"normal": "üblicher Wind",
+			"above": "windiger als üblich",
+			"muchAbove": "viel windiger als üblich"
+		}
+	},
+	"activities": {
+		"title": "Deine Aktivitätszeiten",
+		"intro": "Wöchentliche Zeiten, zu denen du meist draußen bist. Sie erscheinen im Zeitverlauf und können eine kurze Vorhersage senden.",
+		"empty": "Noch keine Aktivitätszeiten.",
+		"add": "Aktivitätszeit hinzufügen",
+		"edit": "Bearbeiten",
+		"remove": "Entfernen",
+		"label": "Name",
+		"labelHint": "Laufen, Radfahren, Spaziergang …",
+		"days": "Tage",
+		"start": "Von",
+		"end": "Bis",
+		"notify": "Benachrichtigung",
+		"notifyOff": "Keine",
+		"notifyBefore": "Vor Beginn",
+		"notifyEvening": "Am Vorabend",
+		"lead": "Wie lange vorher",
+		"minutesBefore": "{m} Minuten vorher",
+		"eveningAt": "Senden um"
+	},
+	"windIce": {
+		"title": "Wind und Glätte",
+		"wind": "Wind",
+		"gusts": "Böen jetzt",
+		"gustsToday": "Stärkste Böe, 24 Std.",
+		"chill": "Windchill",
+		"snowDepth": "Schneehöhe",
+		"freezingLevel": "Nullgradgrenze",
+		"from": "ab {time}",
+		"noIce": "Keine Glättegefahr in den nächsten 24 Stunden.",
+		"caveat": "Modellwerte gelten für ein Gebietsmittel. Brücken, Schatten und Senken frieren zuerst."
+	},
+	"ice": {
+		"freezingRain": "Gefrierender Regen",
+		"blackIce": "Glatteis",
+		"frost": "Reif",
+		"explain": {
+			"freezingRain": "Regen fällt auf Boden unter 0 °C und kann beim Auftreffen gefrieren.",
+			"blackIce": "Nasse Flächen unter 0 °C können zu klarem Eis werden.",
+			"frost": "Klare, ruhige Luft lässt Reif entstehen; Autoscheiben frieren zu."
+		}
+	},
+	"compass": {
+		"N": "N",
+		"NE": "NO",
+		"E": "O",
+		"SE": "SO",
+		"S": "S",
+		"SW": "SW",
+		"W": "W",
+		"NW": "NW"
+	},
+	"laundry": {
+		"title": "Wäsche draußen trocknen",
+		"today": "Heute, 9 bis 18 Uhr",
+		"on": "{day}, 9 bis 18 Uhr",
+		"scale": "Trocknungsbedingungen",
+		"tier": { "poor": "Schlecht", "fair": "Mäßig", "good": "Gut", "veryGood": "Sehr gut" },
+		"explain": {
+			"poor": "Wäsche trocknet kaum oder wird wieder nass.",
+			"fair": "Wäsche trocknet langsam; dünne Stücke haben die besten Chancen.",
+			"good": "Wäsche trocknet über den Tag gut.",
+			"veryGood": "Trockene, bewegte Luft: Wäsche trocknet schnell."
+		},
+		"indoor": "Trocknen in der Wohnung erhöht die Raumfeuchte.",
+		"indoorLink": "Zur Raumfeuchte"
+	},
+	"settings": {
+		"language": "Sprache",
+		"deviceLanguage": "Wie Gerät",
+		"detailsPage": "Detailseite",
+		"showAllCards": "Alle Karten zeigen",
+		"showAllCardsHint": "Normalerweise erscheinen UV, Luftqualität, Pollen, Wind und Glätte nur, wenn sie an dem Tag eine Rolle spielen."
+	},
+	"notifications": {
+		"title": "Benachrichtigungen",
+		"intro": "Eine kurze Vorhersage vor deinen Aktivitätszeiten und eine Nachricht bei neuen amtlichen Warnungen.",
+		"turnOn": "Benachrichtigungen einschalten",
+		"turnOff": "Benachrichtigungen ausschalten",
+		"denied": "Benachrichtigungen sind blockiert. Erlaube sie in den Browser- oder Systemeinstellungen.",
+		"failed": "Der Benachrichtigungsserver ist nicht erreichbar. Versuche es später noch einmal.",
+		"alertLevel": "Warnen ab dieser Stufe",
+		"placeNote": "Benachrichtigungen gelten für den Ort, der beim Ändern dieser Einstellungen ausgewählt ist.",
+		"installIntro": "Auf iPhone und iPad funktionieren Benachrichtigungen erst, wenn mist zum Home-Bildschirm hinzugefügt wurde:",
+		"installStep1": "Tippe in Safari auf „Teilen“.",
+		"installStep2": "Wähle „Zum Home-Bildschirm“.",
+		"installStep3": "Öffne mist vom Home-Bildschirm und schalte Benachrichtigungen hier ein.",
+		"unsupported": "Dieser Browser kann keine Benachrichtigungen empfangen.",
+		"unconfigured": "Benachrichtigungen sind in dieser Version nicht verfügbar."
+	},
+	"about": {
+		"intro": "mist zeigt das Wetter so, wie es sich anfühlt, vor allem im Vergleich zu gestern. Menschen spüren Veränderungen stärker als absolute Werte. Die App ist kostenlos, werbefrei und kommt ohne Konto aus.",
+		"methodsTitle": "So funktioniert es",
+		"methods": {
+			"yesterday": {
+				"title": "Vergleich mit gestern",
+				"text": "Die Werte von gestern stammen aus demselben Modelllauf wie die von heute. So verzerrt keine Mischung aus Vorhersage und Messung den Vergleich."
+			},
+			"climate": {
+				"title": "Vergleich mit dem Üblichen",
+				"text": "Für jeden Ort lädt mist einmalig stündliche ERA5-Reanalysedaten für {from}–{to} und speichert nur Perzentiltabellen: je Tagesstunde alle Werte innerhalb von ±7 Kalendertagen. Unter dem 10. Perzentil gilt als viel niedriger als üblich, 10–30 als etwas niedriger, 30–70 als normal, 70–90 als etwas höher und über 90 als viel höher."
+			},
+			"comfort": {
+				"title": "Taupunkt und Empfinden",
+				"text": "Unter 0 °C sehr trocken, 0–10 trocken und frisch, 10–16 angenehm, 16–18 feucht, 18–21 schwül, über 21 drückend. Das ist eine verbreitete Erfahrungsskala, kein physikalisches Gesetz."
+			},
+			"humidity": {
+				"title": "Feuchte-Formeln",
+				"text": "Der Sättigungsdampfdruck folgt der Magnus-Formel über Wasser (6,112 hPa, 17,62, 243,12 °C). Für die Raumfeuchte wird angenommen, dass Außenluft ohne zusätzliche Feuchte erwärmt wird; ihr Taupunkt bleibt gleich."
+			},
+			"ice": {
+				"title": "Glättegefahr",
+				"text": "Glatteis: Bodenoberfläche höchstens 0 °C mit Niederschlag jetzt oder in den letzten 3 Stunden. Reif: Oberfläche höchstens 0 °C und höchstens am Taupunkt, bei höchstens 30 % Bewölkung und Wind bis 10 km/h. Gefrierender Regen: Regen auf eine Oberfläche unter 0 °C."
+			},
+			"drying": {
+				"title": "Wäschetrocknung",
+				"text": "Kombiniert die Referenzverdunstung (FAO Penman-Monteith, enthält Sonne und Wind bereits) mit dem Dampfdruckdefizit zwischen 9 und 18 Uhr. Ab 50 % Regenwahrscheinlichkeit oder mehr als 0,2 mm Regen gilt sie als schlecht; ab 30 % sinkt sie um eine Stufe. Die Schwellen sind eine erste Schätzung."
+			},
+			"health": {
+				"title": "UV, Luftqualität und Pollen",
+				"text": "UV nutzt die WHO-Kategorien; Schutz ab 3. Die Luftqualitätskarte erscheint ab einem europäischen LQI über 40 und zeigt nur Werte, keine Ratschläge. Pollen erscheinen, wenn eine Art eine hohe Stufe erreicht (angelehnt an die Klassen des European Aeroallergen Network)."
+			}
+		},
+		"limitsTitle": "Grenzen",
+		"limits": "Vorhersagen sind Modellwerte für eine Fläche von mehreren Quadratkilometern und können lokal abweichen. ERA5 und das Vorhersagemodell haben unterschiedliche Auflösung und Abweichungen, deshalb wird der Vergleich mit dem Üblichen in Worten statt Zahlen angegeben. Amtliche Warnungen werden derzeit nur für Deutschland angezeigt; für die Türkei verlinkt die App auf die Warnseite des MGM.",
+		"sourcesTitle": "Datenquellen",
+		"sources": {
+			"openMeteo": "Vorhersage-, Geokodierungs- und Archivdaten",
+			"era5": "Klimareferenz: Copernicus Climate Change Service, ERA5-Reanalyse, über Open-Meteo.",
+			"cams": "Luftqualität und Pollen: Copernicus Atmosphere Monitoring Service (CAMS), über Open-Meteo.",
+			"dwd": "Amtliche Warnungen für Deutschland: Quelle: Deutscher Wetterdienst, über"
+		},
+		"privacyTitle": "Datenschutz",
+		"privacy": {
+			"device": "Deine Orte, Einstellungen und zwischengespeicherten Vorhersagen liegen nur auf diesem Gerät.",
+			"requests": "Für Wetterdaten sendet die App die Koordinaten des gewählten Orts direkt an Open-Meteo und in Deutschland an Bright Sky. Diese Dienste sehen deine IP-Adresse wie jede Website.",
+			"push": "Wenn du Benachrichtigungen einschaltest, speichert der Benachrichtigungsserver dein Push-Abonnement, eine gerundete Position (etwa 5 km), Zeitzone, Sprache, Aktivitätszeiten und Warnstufe. Sonst nichts. Die Daten werden gelöscht, wenn du Benachrichtigungen ausschaltest oder das Abonnement abläuft. IP-Adressen werden nicht protokolliert.",
+			"none": "Kein Konto, keine Analyse, kein Tracking, keine Werbung. Schriften werden von dieser Seite geladen."
+		}
+	}
+}
