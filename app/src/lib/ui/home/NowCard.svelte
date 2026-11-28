@@ -7,13 +7,16 @@
 		temperature,
 		yesterdayApparent,
 		yesterdayTime,
-		timezone
+		timezone,
+		changes
 	}: {
 		apparent: number;
 		temperature: number;
 		yesterdayApparent: number | null;
 		yesterdayTime: number;
 		timezone: string;
+		/** Other notable differences to yesterday, already worded. */
+		changes: string | null;
 	} = $props();
 
 	const delta = $derived(
@@ -45,6 +48,7 @@
 				: t(delta > 0 ? 'home.feelsWarmer' : 'home.feelsColder', { n: Math.abs(delta) })}
 		</p>
 	{/if}
+	{#if changes}<p class="changes">{changes}</p>{/if}
 </section>
 
 <style>
@@ -97,5 +101,10 @@
 		border-top: 1px solid var(--hairline);
 		font-size: 1.1rem;
 		font-weight: 600;
+	}
+
+	.changes {
+		grid-column: 1 / -1;
+		color: var(--ink-soft);
 	}
 </style>

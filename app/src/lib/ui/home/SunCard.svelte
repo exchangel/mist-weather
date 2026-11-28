@@ -68,11 +68,6 @@
 			<span>{hour(hours[0].time, forecast.timezone)}</span>
 			<span>{hour(hours[hours.length - 1].time, forecast.timezone)}</span>
 		</div>
-		<ul class="legend faint">
-			{#each tierNames as name, i (name)}
-				<li><i class="t{i}"></i>{t(`sun.${name}`)}</li>
-			{/each}
-		</ul>
 	{/if}
 </section>
 
@@ -132,26 +127,5 @@
 		justify-content: space-between;
 		margin-top: 2px;
 		font-size: 0.8rem;
-	}
-
-	.legend {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 4px 14px;
-		margin: 8px 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.legend li {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-	}
-
-	.legend i {
-		width: 12px;
-		height: 10px;
-		border-radius: 3px;
 	}
 </style>

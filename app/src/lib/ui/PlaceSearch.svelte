@@ -94,7 +94,7 @@
 		border: 1px solid var(--glass-edge);
 		border-radius: 999px;
 		background: var(--field);
-		box-shadow: inset 0 2px 6px rgb(0 40 80 / 0.2);
+		box-shadow: inset 0 1px 3px rgb(0 40 80 / 0.12);
 	}
 
 	.pill {

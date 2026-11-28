@@ -67,8 +67,8 @@
 			radial-gradient(ellipse 80% 55% at 50% 8%, rgb(255 255 255 / 0.85), transparent 70%),
 			radial-gradient(circle at 50% 120%, #7fe0ff, #1f88c9 60%, #0d5f9c);
 		box-shadow:
-			inset 0 -3px 6px rgb(0 40 90 / 0.35),
-			0 3px 10px rgb(0 40 80 / 0.3);
+			inset 0 -2px 4px rgb(0 40 90 / 0.25),
+			0 1px 4px rgb(0 40 80 / 0.15);
 		color: #fff;
 		font-weight: 700;
 		text-decoration: none;
@@ -86,7 +86,7 @@
 		width: 20px;
 		height: 20px;
 		fill: #fff;
-		filter: drop-shadow(0 1px 1px rgb(0 40 90 / 0.45));
+		filter: drop-shadow(0 1px 0 rgb(0 40 90 / 0.3));
 	}
 
 	.hole {
@@ -95,8 +95,8 @@
 
 	.glow {
 		box-shadow:
-			inset 0 -3px 6px rgb(0 40 90 / 0.35),
-			0 0 0 3px rgb(255 255 255 / 0.35),
-			0 0 18px 4px var(--warn-glow);
+			inset 0 -2px 4px rgb(0 40 90 / 0.25),
+			0 0 0 2px rgb(255 255 255 / 0.35),
+			0 0 14px 2px var(--warn-glow);
 	}
 </style>

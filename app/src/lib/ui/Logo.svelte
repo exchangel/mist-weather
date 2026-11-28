@@ -25,19 +25,11 @@
 		letter-spacing: 0.01em;
 	}
 
-	/* Blade tips overlap the letters slightly so the word sits in the grass. */
+	/* The word stands on the blade tips rather than among them. */
 	svg {
 		width: 62px;
 		height: 21px;
-		margin-top: -6px;
-		filter: drop-shadow(0 1px 1px rgb(0 40 20 / 0.35));
-	}
-
-	.back {
-		fill: #7fd08a;
-	}
-
-	.front {
+		margin-top: 1px;
 		fill: #2fa84f;
 	}
 </style>

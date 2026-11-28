@@ -30,10 +30,20 @@
 </header>
 
 <style>
+	/* Its own frosted strip keeps the controls visible on light skies; lifted above the cards
+	   so nothing on the page can sit over it and swallow taps. */
 	header {
+		position: relative;
+		z-index: 20;
 		display: flex;
 		align-items: center;
 		gap: 8px;
+		padding: 6px 6px 6px 12px;
+		border: 1px solid rgb(255 255 255 / 0.45);
+		border-radius: 999px;
+		background: rgb(18 70 120 / 0.3);
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
 	}
 
 	.brand {

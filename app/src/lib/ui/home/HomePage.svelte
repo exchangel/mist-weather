@@ -34,22 +34,9 @@
 		yesterdayApparent={i >= 24 ? forecast.hourly.apparent[i - 24] : null}
 		yesterdayTime={forecast.hourly.time[Math.max(0, i - 24)]}
 		timezone={forecast.timezone}
+		changes={changes.length ? `${t('changes.intro')} ${changes.map(describe).join(', ')}.` : null}
 	/>
-
-	{#if changes.length}
-		<p class="summary">{t('changes.intro')} {changes.map(describe).join(', ')}.</p>
-	{/if}
 
 	<HourStrip {forecast} start={i} />
 	<SunCard {forecast} {now} />
 {/if}
-
-<style>
-	.summary {
-		max-width: 34ch;
-		margin: 0 auto;
-		color: var(--ink-soft);
-		text-align: center;
-		text-wrap: balance;
-	}
-</style>

@@ -37,7 +37,7 @@
 	--ink: #ffffff;
 	--ink-soft: rgb(255 255 255 / 0.9);
 	--ink-faint: rgb(255 255 255 / 0.78);
-	--ink-shadow: 0 1px 2px rgb(0 32 64 / 0.55);
+	--ink-shadow: 0 1px 1px rgb(0 32 64 / 0.25);
 	--accent: #d6f6ff;
 	--warn: #ffd98a;
 	--warn-glow: rgb(255 200 90 / 0.85);
@@ -48,7 +48,7 @@
 	--glass-solid: rgb(22 78 132 / 0.94);
 	--glass-edge: rgb(255 255 255 / 0.7);
 	--glass-shine: rgb(255 255 255 / 0.55);
-	--glass-shadow: 0 12px 32px rgb(0 40 80 / 0.25);
+	--glass-shadow: 0 4px 14px rgb(0 40 80 / 0.1);
 	--hairline: rgb(255 255 255 / 0.3);
 	--band: rgb(255 255 255 / 0.16);
 	--field: rgb(255 255 255 / 0.22);
@@ -139,7 +139,6 @@ a {
 	border-radius: var(--radius-tray);
 	box-shadow:
 		inset 0 1px 0 var(--glass-shine),
-		inset 0 0 24px rgb(255 255 255 / 0.08),
 		var(--glass-shadow);
 	-webkit-backdrop-filter: blur(16px) saturate(150%);
 	backdrop-filter: blur(16px) saturate(150%);
@@ -170,7 +169,7 @@ a {
 	border: 1px solid rgb(255 255 255 / 0.22);
 	border-radius: var(--radius-inner);
 	background: rgb(10 50 90 / 0.14);
-	box-shadow: inset 0 1px 3px rgb(0 30 60 / 0.15);
+	box-shadow: none;
 }
 
 .pill {
@@ -186,7 +185,7 @@ a {
 		rgb(18 70 120 / 0.25);
 	box-shadow:
 		inset 0 1px 0 rgb(255 255 255 / 0.7),
-		0 3px 10px rgb(0 40 80 / 0.2);
+		0 1px 4px rgb(0 40 80 / 0.1);
 	color: var(--ink);
 	text-shadow: var(--ink-shadow);
 	text-decoration: none;
@@ -217,7 +216,7 @@ a {
 	border: 1px solid var(--glass-edge);
 	border-radius: 12px;
 	background: var(--field);
-	box-shadow: inset 0 2px 6px rgb(0 40 80 / 0.2);
+	box-shadow: inset 0 1px 3px rgb(0 40 80 / 0.12);
 	color: var(--ink);
 }
 
