@@ -51,12 +51,12 @@
 		"precipitation": "Yağmur ve kar",
 		"precipSummary": "{mm} mm, olasılık en fazla %{chance}",
 		"wind": "Rüzgar",
-		"gustsUpTo": "hamleler en fazla {v} km/sa",
-		"readout": "{mm} mm (%{chance}), rüzgar {wind} km/sa, hamle {gusts} km/sa",
+		"gustsUpTo": "ani rüzgar en fazla {v} km/sa",
+		"readout": "{mm} mm (%{chance}), rüzgar {wind} km/sa, ani rüzgar {gusts} km/sa",
 		"rain": "Yağmur",
 		"snow": "Kar",
 		"windMean": "Rüzgar",
-		"gusts": "Hamle",
+		"gusts": "Ani rüzgar",
 		"daylight": "Gün ışığı",
 		"sunshine": "Güneşlenme",
 		"about": "yaklaşık {value}",
@@ -76,7 +76,7 @@
 	"changes": {
 		"intro": "Düne göre:",
 		"gusts": {
-			"up": "daha rüzgarlı, hamleler en fazla {v} km/sa",
+			"up": "daha rüzgarlı, ani rüzgar en fazla {v} km/sa",
 			"down": "daha sakin"
 		},
 		"precipitation": {
@@ -242,7 +242,7 @@
 	},
 	"window": {
 		"feelsLike": "Hissedilen",
-		"gusts": "En güçlü hamle",
+		"gusts": "En sert ani rüzgar",
 		"precipitation": "Yağış",
 		"precipValue": "{mm} mm, en fazla %{chance}",
 		"snow": "Yeni kar",
@@ -252,7 +252,7 @@
 		"air": "Hava",
 		"ice": "Buzlanma riski",
 		"climateIntro": "Burada yılın bu dönemine göre:",
-		"yesterday": "Dün aynı saatler: hissedilen fark {feels}, {mm} mm, hamleler en fazla {gusts} km/sa."
+		"yesterday": "Dün aynı saatler: hissedilen fark {feels}, {mm} mm, ani rüzgar en fazla {gusts} km/sa."
 	},
 	"climate": {
 		"apparent": {
@@ -293,8 +293,8 @@
 	"windIce": {
 		"title": "Rüzgar ve buz",
 		"wind": "Rüzgar",
-		"gusts": "Şu anki hamle",
-		"gustsToday": "En güçlü hamle, 24 sa",
+		"gusts": "Şu anki ani rüzgar",
+		"gustsToday": "En sert ani rüzgar, 24 sa",
 		"chill": "Rüzgar soğuğu",
 		"snowDepth": "Kar kalınlığı",
 		"freezingLevel": "Donma seviyesi",
@@ -339,8 +339,7 @@
 			"good": "Çamaşır gün içinde iyi kurur.",
 			"veryGood": "Kuru ve hareketli hava: çamaşır hızla kurur."
 		},
-		"indoor": "İçeride kurutmak odadaki nemi artırır.",
-		"indoorLink": "İç mekan nemine bak"
+		"indoor": "İçeride kurutmak odadaki nemi artırır."
 	},
 	"settings": {
 		"language": "Dil",

@@ -26,7 +26,7 @@ const TEXT: Record<
 	},
 	tr: {
 		summary: (s) =>
-			`Hissedilen ${s.feels}, hamleler en fazla ${s.gusts} km/sa, ${s.mm} mm (%${s.chance}).`,
+			`Hissedilen ${s.feels}, ani rüzgar en fazla ${s.gusts} km/sa, ${s.mm} mm (%${s.chance}).`,
 		ice: 'Buzlanma riski',
 		risks: { freezingRain: 'donan yağmur', blackIce: 'gizli buz', frost: 'kırağı' },
 		until: '–'
