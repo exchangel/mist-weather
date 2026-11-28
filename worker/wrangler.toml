@@ -1,0 +1,19 @@
+name = "mist-push"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Every 10 minutes: due activity notifications and new official warnings.
+[triggers]
+crons = ["*/10 * * * *"]
+
+# Request logs would contain IP addresses; the privacy notice promises none are kept.
+[observability]
+enabled = false
+
+[vars]
+APP_ORIGIN = "http://localhost:4319"
+VAPID_SUBJECT = "http://localhost:4319"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mist"
