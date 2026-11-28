@@ -8,7 +8,7 @@
 		absoluteHumidity,
 		airingLowersHumidity,
 		dewPoint,
-		indoorRelativeHumidityWithMoisture
+		indoorRelativeHumidity
 	} from '#lib/physics/humidity.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
 	import ComfortMap from './ComfortMap.svelte';
@@ -20,31 +20,23 @@
 	const TYPICAL_INDOOR_RH = 50;
 	const INDOOR_MIN_T = 10;
 	const INDOOR_MAX_T = 30;
-	const INDOOR_STEPS: [limit: number, feel: string][] = [
+	// Relative humidity is what room hygrometers show, so indoors it is the clearer number.
+	const INDOOR_STEPS: [limit: number, feel: 'dry' | 'fine' | 'damp' | 'wet'][] = [
 		[30, 'dry'],
 		[60, 'fine'],
 		[80, 'damp'],
 		[Infinity, 'wet']
 	];
-	// Rough steady-state gains for a 50 m³ room with ordinary ventilation (about half an air change an hour).
-	const MOISTURE_SOURCES = [
-		{ key: 'empty', grams: 0 },
-		{ key: 'people', grams: 3 },
-		{ key: 'cooking', grams: 6 },
-		{ key: 'laundry', grams: 8 }
-	] as const;
-
-	let source = $state<(typeof MOISTURE_SOURCES)[number]>(MOISTURE_SOURCES[0]);
+	const TIP_COUNT = 4;
 
 	const i = $derived(hourIndex(forecast.hourly.time, now));
 	const temp = $derived(forecast.hourly.temperature[i]);
 	const td = $derived(forecast.hourly.dewPoint[i]);
 	const rh = $derived(forecast.hourly.humidity[i]);
-	const indoorRh = $derived(
-		indoorRelativeHumidityWithMoisture(td, settings.indoorTemperature, source.grams)
-	);
+	const indoorRh = $derived(indoorRelativeHumidity(td, settings.indoorTemperature));
 	const indoorTd = $derived(dewPoint(settings.indoorTemperature, TYPICAL_INDOOR_RH));
 	const indoorFeel = $derived(INDOOR_STEPS.find(([limit]) => indoorRh < limit)![1]);
+	const tips = $derived(indoorFeel === 'dry' ? 'dry' : indoorFeel === 'fine' ? null : 'damp');
 </script>
 
 <h1>{t('humidity.title')}</h1>
@@ -91,18 +83,24 @@
 				bind:value={settings.indoorTemperature}
 			/>
 		</label>
-		<div class="chips" role="group" aria-label={t('humidity.sourcesLabel')}>
-			{#each MOISTURE_SOURCES as m (m.key)}
-				<button class="pill small" aria-pressed={source.key === m.key} onclick={() => (source = m)}>
-					{t(`humidity.sources.${m.key}`)}
-				</button>
-			{/each}
+		<div class="reading">
+			<strong class="num">{number(indoorRh)} %</strong>
+			<div>
+				<span>{t('humidity.indoorLabel')}</span>
+				<span class="faint">{t('humidity.indoorIdeal')}</span>
+			</div>
 		</div>
-		<p class="result">
-			{t('humidity.indoorResult', { rh: number(indoorRh), t: degrees(settings.indoorTemperature) })}
-		</p>
-		<p class="muted">{t(`humidity.indoor.${indoorFeel}`)}</p>
-		<p class="faint">{t('humidity.sourcesHint')}</p>
+		<p>{t(`humidity.indoor.${indoorFeel}`)}</p>
+		{#if tips}
+			<div class="tips">
+				<h3>{t(`humidity.tips.${tips}.title`)}</h3>
+				<ul>
+					{#each Array.from({ length: TIP_COUNT }, (_, n) => n + 1) as n (n)}
+						<li>{t(`humidity.tips.${tips}.${n}`)}</li>
+					{/each}
+				</ul>
+			</div>
+		{/if}
 	</section>
 
 	<section class="glass tray">
@@ -174,20 +172,38 @@
 		accent-color: #1f88c9;
 	}
 
-	.chips {
+	.reading {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
+		align-items: center;
+		gap: 14px;
 	}
 
-	.pill.small {
-		min-height: 34px;
-		padding: 0 12px;
-		font-size: 0.9rem;
+	.reading strong {
+		font-size: 2.6rem;
+		font-weight: 300;
+		line-height: 1;
 	}
 
-	.result {
-		font-size: 1.15rem;
-		font-weight: 600;
+	.reading div {
+		display: grid;
+	}
+
+	.tips {
+		padding: 10px 14px;
+		border: 1px solid rgb(255 255 255 / 0.22);
+		border-radius: var(--radius-inner);
+		background: rgb(255 255 255 / 0.08);
+	}
+
+	.tips h3 {
+		margin-bottom: 4px;
+		font-size: 0.98rem;
+	}
+
+	.tips ul {
+		display: grid;
+		gap: 4px;
+		margin: 0;
+		padding-left: 1.1em;
 	}
 </style>

@@ -215,7 +215,7 @@
 	i.near {
 		fill: var(--plate-soft);
 		fill-opacity: 0.14;
-		background: rgb(86 114 140 / 0.25);
+		background: rgb(255 255 255 / 0.25);
 	}
 
 	path {

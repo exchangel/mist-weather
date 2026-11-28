@@ -4,7 +4,6 @@ import {
 	airingLowersHumidity,
 	dewPoint,
 	indoorRelativeHumidity,
-	indoorRelativeHumidityWithMoisture,
 	saturationVapourPressure
 } from './humidity';
 
@@ -32,17 +31,6 @@ describe('humidity', () => {
 
 	it('caps indoor humidity at saturation', () => {
 		expect(indoorRelativeHumidity(25, 21)).toBe(100);
-	});
-
-	it('adds moisture released indoors', () => {
-		const td = dewPoint(0, 90);
-		expect(indoorRelativeHumidityWithMoisture(td, 21, 0)).toBeCloseTo(
-			indoorRelativeHumidity(td, 21),
-			6
-		);
-		// Drying laundry (~8 g/m³) turns the same dry winter air into a damp room.
-		expect(indoorRelativeHumidityWithMoisture(td, 21, 8)).toBeCloseTo(65.8, 0);
-		expect(indoorRelativeHumidityWithMoisture(15, 18, 10)).toBe(100);
 	});
 
 	it('only recommends airing when outside air is drier', () => {

@@ -49,7 +49,6 @@
 		{ key: 'hotDry', t: xHi - 1, td: yLo + 2, anchor: 'end' },
 		{ key: 'muggy', t: xHi - 1, td: Math.min(yHi - 3, 21), anchor: 'end' }
 	]);
-	const ZONE_KEYS = ['saturated', 'coldDry', 'hotDry', 'muggy', 'raw'] as const;
 
 	const xTicks = $derived(Array.from({ length: (xHi - xLo) / 10 + 1 }, (_, k) => xLo + k * 10));
 	const yTicks = $derived(Array.from({ length: (yHi - yLo) / 10 + 1 }, (_, k) => yLo + k * 10));
@@ -87,7 +86,7 @@
 
 			{#each zones as z (z.key)}
 				<text class="corner" x={x(z.t)} y={y(z.td)} text-anchor={z.anchor}>
-					{t(`humidity.zones.${z.key}.label`)}
+					{t(`humidity.zones.${z.key}`)}
 				</text>
 			{/each}
 
@@ -108,15 +107,6 @@
 		</svg>
 	</div>
 </div>
-<p class="faint">{t('humidity.mapHint')}</p>
-<ul class="zones">
-	{#each ZONE_KEYS as key (key)}
-		<li>
-			<strong>{t(`humidity.zones.${key}.label`)}</strong>
-			{t(`humidity.zones.${key}.text`)}
-		</li>
-	{/each}
-</ul>
 
 <style>
 	svg {
@@ -130,7 +120,7 @@
 	}
 
 	.comfort {
-		fill: rgb(46 139 58 / 0.18);
+		fill: rgb(184 240 196 / 0.2);
 		stroke: var(--series-1);
 		stroke-dasharray: 4 3;
 		stroke-opacity: 0.6;
@@ -199,17 +189,5 @@
 		fill: var(--plate-soft);
 		font-size: 10.5px;
 		font-style: italic;
-	}
-
-	p {
-		margin-top: 6px;
-	}
-
-	.zones {
-		display: grid;
-		gap: 6px;
-		margin: 4px 0 0;
-		padding-left: 1.1em;
-		font-size: 0.92rem;
 	}
 </style>

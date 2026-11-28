@@ -30,20 +30,6 @@ export function indoorRelativeHumidity(outdoorDewPoint: number, indoorT: number)
 	);
 }
 
-/**
- * Same as `indoorRelativeHumidity`, plus water released indoors (people, cooking, laundry) given
- * in grams per cubic metre. Values above 100 % cannot exist: the excess condenses on cold surfaces.
- */
-export function indoorRelativeHumidityWithMoisture(
-	outdoorDewPoint: number,
-	indoorT: number,
-	addedGramsPerM3: number
-): number {
-	const added = (addedGramsPerM3 * (indoorT + 273.15)) / 216.7;
-	const e = saturationVapourPressure(outdoorDewPoint) + added;
-	return Math.min(100, (100 * e) / saturationVapourPressure(indoorT));
-}
-
 /** Airing out only removes moisture when the outside air holds less of it. */
 export function airingLowersHumidity(outdoorDewPoint: number, indoorDewPoint: number): boolean {
 	return outdoorDewPoint < indoorDewPoint;
