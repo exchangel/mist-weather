@@ -13,7 +13,7 @@ const calm: CardSignals = {
 };
 
 it('keeps calm days short', () => {
-	expect(visibleCards(calm, false)).toEqual(['timeline', 'laundry']);
+	expect(visibleCards(calm, false)).toEqual(['timeline']);
 });
 
 it('puts alerts and health cards first when they matter', () => {
@@ -21,19 +21,11 @@ it('puts alerts and health cards first when they matter', () => {
 		'alerts',
 		'uv',
 		'timeline',
-		'windIce',
-		'laundry'
+		'windIce'
 	]);
 });
 
 it('shows every card with data when asked', () => {
-	expect(visibleCards(calm, true)).toEqual([
-		'uv',
-		'airQuality',
-		'pollen',
-		'timeline',
-		'windIce',
-		'laundry'
-	]);
+	expect(visibleCards(calm, true)).toEqual(['uv', 'airQuality', 'pollen', 'timeline', 'windIce']);
 	expect(visibleCards({ ...calm, hasAirQuality: false }, true)).not.toContain('pollen');
 });

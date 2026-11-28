@@ -1,6 +1,6 @@
 import { AQI_SHOW_ABOVE, UV_PROTECTION_FROM, WIND } from './thresholds';
 
-export type CardId = 'alerts' | 'uv' | 'airQuality' | 'pollen' | 'timeline' | 'windIce' | 'laundry';
+export type CardId = 'alerts' | 'uv' | 'airQuality' | 'pollen' | 'timeline' | 'windIce';
 
 export interface CardSignals {
 	alerts: number;
@@ -21,8 +21,7 @@ const RULES: [CardId, (s: CardSignals) => boolean][] = [
 	['airQuality', (s) => s.aqiMax > AQI_SHOW_ABOVE],
 	['pollen', (s) => s.pollenHigh],
 	['timeline', () => true],
-	['windIce', (s) => s.gustMax >= WIND.showGustsFromKmh || s.iceRisk || s.snowDepth > 0],
-	['laundry', () => true]
+	['windIce', (s) => s.gustMax >= WIND.showGustsFromKmh || s.iceRisk || s.snowDepth > 0]
 ];
 
 /** Cards for the details page; quiet days produce a short page unless the user wants everything. */

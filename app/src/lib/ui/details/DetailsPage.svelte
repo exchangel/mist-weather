@@ -11,7 +11,6 @@
 	import { settings } from '#lib/state/settings.svelte.ts';
 	import AlertsCard from './AlertsCard.svelte';
 	import HealthCards from './HealthCards.svelte';
-	import LaundryCard from './LaundryCard.svelte';
 	import TimelineCard from './TimelineCard.svelte';
 	import WindIceCard from './WindIceCard.svelte';
 
@@ -95,8 +94,6 @@
 	{#if cards.includes('windIce')}
 		<WindIceCard {forecast} start={i} />
 	{/if}
-
-	<LaundryCard {forecast} {now} />
 
 	{#if external}
 		<p class="external faint">

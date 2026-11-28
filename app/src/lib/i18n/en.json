@@ -339,8 +339,7 @@
 			"good": "Laundry dries well over the day.",
 			"veryGood": "Dry, moving air: laundry dries quickly."
 		},
-		"indoor": "Drying indoors adds moisture to the room.",
-		"indoorLink": "See the indoor humidity"
+		"indoor": "Drying indoors adds moisture to the room."
 	},
 	"settings": {
 		"language": "Language",

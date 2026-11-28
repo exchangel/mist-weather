@@ -339,8 +339,7 @@
 			"good": "Wäsche trocknet über den Tag gut.",
 			"veryGood": "Trockene, bewegte Luft: Wäsche trocknet schnell."
 		},
-		"indoor": "Trocknen in der Wohnung erhöht die Raumfeuchte.",
-		"indoorLink": "Zur Raumfeuchte"
+		"indoor": "Trocknen in der Wohnung erhöht die Raumfeuchte."
 	},
 	"settings": {
 		"language": "Sprache",

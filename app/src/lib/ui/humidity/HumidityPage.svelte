@@ -13,6 +13,7 @@
 	import { settings } from '#lib/state/settings.svelte.ts';
 	import ComfortMap from './ComfortMap.svelte';
 	import DewPointChart from './DewPointChart.svelte';
+	import LaundryCard from './LaundryCard.svelte';
 
 	let { forecast, now }: { forecast: Forecast; now: number } = $props();
 
@@ -116,6 +117,8 @@
 			})}
 		</p>
 	</section>
+
+	<LaundryCard {forecast} {now} />
 {/if}
 
 <style>

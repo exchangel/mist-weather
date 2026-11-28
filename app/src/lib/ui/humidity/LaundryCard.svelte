@@ -4,7 +4,6 @@
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { DRYING } from '#lib/insights/thresholds.ts';
 	import { dryingTier } from '#lib/physics/drying.ts';
-	import { goToPage } from '#lib/state/pager.svelte.ts';
 	import { localTime } from '#lib/time.ts';
 
 	let { forecast, now }: { forecast: Forecast; now: number } = $props();
@@ -52,12 +51,7 @@
 		</ol>
 		<p>{t(`laundry.explain.${tier}`)}</p>
 	{/if}
-	<p class="muted">
-		{t('laundry.indoor')}
-		<button class="link" onclick={() => goToPage('humidity', 'indoor')}>
-			{t('laundry.indoorLink')}
-		</button>
-	</p>
+	<p class="muted">{t('laundry.indoor')}</p>
 </section>
 
 <style>
@@ -89,14 +83,5 @@
 		background: var(--cta);
 		color: #fff;
 		font-weight: 700;
-	}
-
-	.link {
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--accent);
-		text-decoration: underline;
-		cursor: pointer;
 	}
 </style>
