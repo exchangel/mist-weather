@@ -31,7 +31,8 @@ npm run lint
 cd worker
 npm install
 npx wrangler d1 execute mist --local --file schema.sql
-npm run vapid-keys # put both values in worker/.dev.vars as VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY
+npm run vapid-keys # put both values in worker/.dev.vars as VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY,
+                   # plus APP_ORIGIN=http://localhost:4319 and VAPID_SUBJECT=http://localhost:4319
 npm run dev        # http://localhost:8787, cron via /__scheduled
 npm test
 ```
@@ -44,7 +45,7 @@ Build the app against a local worker with `PUBLIC_PUSH_URL=http://localhost:8787
 2. `npx wrangler d1 create mist --jurisdiction eu` and add the printed `database_id` to `wrangler.toml`.
 3. `npx wrangler d1 execute mist --remote --file schema.sql`
 4. `npm run vapid-keys`, then `npx wrangler secret put VAPID_PUBLIC_KEY` and `npx wrangler secret put VAPID_PRIVATE_KEY`.
-5. Set `APP_ORIGIN` and `VAPID_SUBJECT` in `wrangler.toml` to the app URL, then `npm run deploy`.
+5. `npm run deploy`. `APP_ORIGIN` and `VAPID_SUBJECT` in `wrangler.toml` must match the Pages URL; change them if `mist-weather.pages.dev` is not the one you get.
 6. In Cloudflare Pages, connect the GitHub repository: root directory `app`, build command `npm run build`, output `build`, environment variables `PUBLIC_PUSH_URL` (worker URL) and `PUBLIC_VAPID_KEY`.
 
 ## Data

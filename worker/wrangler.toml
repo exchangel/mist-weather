@@ -11,8 +11,8 @@ crons = ["*/10 * * * *"]
 enabled = false
 
 [vars]
-APP_ORIGIN = "http://localhost:4319"
-VAPID_SUBJECT = "http://localhost:4319"
+APP_ORIGIN = "https://mist-weather.pages.dev"
+VAPID_SUBJECT = "https://mist-weather.pages.dev"
 
 [[d1_databases]]
 binding = "DB"
