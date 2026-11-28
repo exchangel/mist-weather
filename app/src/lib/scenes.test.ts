@@ -43,3 +43,10 @@ it('lets daylight in only on clear days', () => {
 		'radial'
 	);
 });
+
+it('derives a solid bar colour from the top of the sky', () => {
+	const bar = sceneStyle({ season: 'summer', daypart: 'day', sky: 'clear' }).bar;
+	expect(bar).toMatch(/^#[0-9a-f]{6}$/);
+	// #5fb6ea pulled 30 % towards #0b2a4a.
+	expect(bar).toBe('#468cba');
+});

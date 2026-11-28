@@ -96,8 +96,29 @@ const LIGHT: Record<Season, string> = {
 };
 export interface SceneStyle {
 	background: string;
-	/** Extra tint behind glass so white text stays readable on light skies. */
-	glassTint: number;
+	/** Neutral shade behind glass so white text stays readable on light skies. */
+	glassShade: number;
+	/**
+	 * Solid colour for the top bar, the page background and the browser theme. iOS paints the
+	 * strip under the status bar from it, so all three must match for a seamless top edge.
+	 */
+	bar: string;
+}
+
+// Darkens a hex colour towards deep blue by `t` (0–1).
+function deepen(hex: string, t: number): string {
+	const deep = [11, 42, 74];
+	const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+	return (
+		'#' +
+		rgb
+			.map((v, i) =>
+				Math.round(v * (1 - t) + deep[i] * t)
+					.toString(16)
+					.padStart(2, '0')
+			)
+			.join('')
+	);
 }
 
 export function sceneStyle(s: Scene): SceneStyle {
@@ -108,6 +129,8 @@ export function sceneStyle(s: Scene): SceneStyle {
 	layers.push(`linear-gradient(180deg, ${stops[0]} 0%, ${stops[1]} 55%, ${stops[2]} 100%)`);
 	return {
 		background: layers.join(', '),
-		glassTint: s.daypart === 'day' && s.sky === 'snow' ? 0.38 : 0.2
+		glassShade:
+			s.daypart === 'night' ? 0 : s.sky === 'snow' ? 0.16 : s.sky === 'clear' ? 0.04 : 0.1,
+		bar: deepen(stops[0], 0.3)
 	};
 }

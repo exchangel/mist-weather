@@ -32,8 +32,8 @@
 </header>
 
 <style>
-	/* Fixed, full-width frosted bar from the very top (under the status bar), like an iOS
-	   navigation bar: content scrolls softly underneath and it stays on every page. */
+	/* Fixed, full-width bar from the very top. Its solid colour matches the page background,
+	   which iOS uses for the strip under the status bar, so the top edge reads as one surface. */
 	header {
 		position: fixed;
 		top: 0;
@@ -41,10 +41,8 @@
 		right: 0;
 		z-index: 30;
 		padding: calc(env(safe-area-inset-top) + 6px) var(--gutter) 8px;
-		border-bottom: 1px solid rgb(255 255 255 / 0.28);
-		background: rgb(18 70 120 / 0.32);
-		-webkit-backdrop-filter: blur(16px) saturate(140%);
-		backdrop-filter: blur(16px) saturate(140%);
+		border-bottom: 1px solid rgb(255 255 255 / 0.2);
+		background: var(--bar);
 	}
 
 	.bar {

@@ -59,11 +59,11 @@
 	<div class="times">
 		<label>
 			<span>{t('activities.start')}</span>
-			<input type="time" bind:value={draft.start} step="900" required />
+			<input type="time" bind:value={draft.start} required />
 		</label>
 		<label>
 			<span>{t('activities.end')}</span>
-			<input type="time" bind:value={draft.end} step="900" required />
+			<input type="time" bind:value={draft.end} required />
 		</label>
 	</div>
 
@@ -87,7 +87,7 @@
 	{:else if draft.notify === 'evening'}
 		<label>
 			<span>{t('activities.eveningAt')}</span>
-			<input type="time" bind:value={draft.eveningTime} step="900" />
+			<input type="time" bind:value={draft.eveningTime} />
 		</label>
 	{/if}
 

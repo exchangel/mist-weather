@@ -6,7 +6,10 @@
 	const style = $derived(sceneStyle(scene));
 
 	$effect(() => {
-		document.documentElement.style.setProperty('--glass-tint', String(style.glassTint));
+		const root = document.documentElement.style;
+		root.setProperty('--glass-shade', String(style.glassShade));
+		root.setProperty('--bar', style.bar);
+		document.querySelector('meta[name="theme-color"]')?.setAttribute('content', style.bar);
 	});
 </script>
 
