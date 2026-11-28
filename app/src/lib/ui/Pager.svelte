@@ -88,7 +88,7 @@
 		gap: 14px;
 		max-width: 560px;
 		margin: 0 auto;
-		padding: max(env(safe-area-inset-top), 12px) var(--gutter)
+		padding: calc(env(safe-area-inset-top) + 74px) var(--gutter)
 			calc(env(safe-area-inset-bottom) + 72px);
 	}
 

@@ -61,7 +61,6 @@
 	{/snippet}
 
 	{#snippet home()}
-		<TopBar />
 		{@render status()}
 		{#if f}<HomePage forecast={f} now={clock.now} />{/if}
 	{/snippet}
@@ -84,6 +83,7 @@
 		{/if}
 	{/snippet}
 
+	<TopBar />
 	<Pager pages={[home, humidity, details]} />
 {/if}
 

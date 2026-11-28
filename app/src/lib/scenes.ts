@@ -94,9 +94,6 @@ const LIGHT: Record<Season, string> = {
 		'radial-gradient(ellipse 110% 55% at 100% -5%, rgb(255 210 150 / 0.7), rgb(255 185 120 / 0.2) 40%, transparent 65%)',
 	winter: 'radial-gradient(ellipse 120% 45% at 50% -8%, rgb(255 255 255 / 0.45), transparent 60%)'
 };
-const HAZE =
-	'radial-gradient(ellipse 130% 50% at 50% -10%, rgb(255 255 255 / 0.4), transparent 60%)';
-
 export interface SceneStyle {
 	background: string;
 	/** Extra tint behind glass so white text stays readable on light skies. */
@@ -107,10 +104,7 @@ export function sceneStyle(s: Scene): SceneStyle {
 	const stops =
 		s.daypart === 'night' ? NIGHT[s.sky] : s.sky === 'clear' ? CLEAR_DAY[s.season] : DAY[s.sky];
 	const layers: string[] = [];
-	if (s.daypart === 'day') {
-		if (s.sky === 'clear') layers.push(LIGHT[s.season]);
-		else if (s.sky !== 'rain') layers.push(HAZE);
-	}
+	if (s.daypart === 'day' && s.sky === 'clear') layers.push(LIGHT[s.season]);
 	layers.push(`linear-gradient(180deg, ${stops[0]} 0%, ${stops[1]} 55%, ${stops[2]} 100%)`);
 	return {
 		background: layers.join(', '),
