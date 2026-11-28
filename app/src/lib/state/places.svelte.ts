@@ -1,10 +1,11 @@
 import { del, get, set } from 'idb-keyval';
 import { guessCountry, type Place } from '../api/geocoding';
+import { reverseGeocode } from '../api/reverseGeocode';
 import { t } from '../i18n/index.svelte';
 
 export interface SavedPlace extends Place {
 	id: string;
-	/** The device position; refreshed on launch and shown under a translated name. */
+	/** The device position; refreshed on launch and named after the nearest town when possible. */
 	gps?: boolean;
 }
 
@@ -21,7 +22,7 @@ const GPS_ID = 'gps';
 export const places = $state<PlacesData>({ list: [], activeId: null, askedForLocation: false });
 
 export function placeName(p: SavedPlace): string {
-	return p.gps ? t('places.current') : p.name;
+	return p.gps && !p.name ? t('places.current') : p.name;
 }
 
 export function activePlace(): SavedPlace | undefined {
@@ -73,29 +74,36 @@ export function renamePlace(id: string, name: string): void {
 	}
 }
 
+export type LocateResult = 'ok' | 'denied' | 'unavailable' | 'timeout' | 'unsupported';
+
+const GEO_ERRORS: Record<number, LocateResult> = { 1: 'denied', 2: 'unavailable', 3: 'timeout' };
+
 function currentPosition(): Promise<GeolocationPosition> {
 	return new Promise((resolve, reject) =>
 		navigator.geolocation.getCurrentPosition(resolve, reject, {
 			enableHighAccuracy: false,
-			maximumAge: 10 * 60 * 1000,
-			timeout: 15_000
+			// A fix from the last half hour is fine for weather and answers instantly.
+			maximumAge: 30 * 60 * 1000,
+			timeout: 20_000
 		})
 	);
 }
 
-/** Adds or refreshes the device-location entry. Resolves false when permission is refused. */
-export async function locateDevice(makeActive: boolean): Promise<boolean> {
+/** Adds or refreshes the device-location entry and names it after the nearest town. */
+export async function locateDevice(makeActive: boolean, language: string): Promise<LocateResult> {
 	places.askedForLocation = true;
 	if (!('geolocation' in navigator)) {
 		void save();
-		return false;
+		return 'unsupported';
 	}
 	try {
 		const { coords } = await currentPosition();
+		const previous = places.list.find((p) => p.id === GPS_ID);
 		const entry: SavedPlace = {
 			id: GPS_ID,
 			gps: true,
-			name: '',
+			name: previous?.name ?? '',
+			region: previous?.region,
 			latitude: coords.latitude,
 			longitude: coords.longitude,
 			countryCode: guessCountry(coords.latitude, coords.longitude)
@@ -104,12 +112,24 @@ export async function locateDevice(makeActive: boolean): Promise<boolean> {
 		if (i >= 0) places.list[i] = entry;
 		else places.list.unshift(entry);
 		if (makeActive || !places.activeId) places.activeId = GPS_ID;
-		return true;
-	} catch {
-		return false;
+		void nameDevicePlace(coords.latitude, coords.longitude, language);
+		return 'ok';
+	} catch (error) {
+		return GEO_ERRORS[(error as GeolocationPositionError).code] ?? 'unavailable';
 	} finally {
 		void save();
 	}
+}
+
+// The name is a nicety: without it the entry still works under "My location".
+async function nameDevicePlace(lat: number, lon: number, language: string): Promise<void> {
+	const locality = await reverseGeocode(lat, lon, language).catch(() => null);
+	const entry = places.list.find((p) => p.id === GPS_ID);
+	if (!locality || !entry) return;
+	entry.name = locality.name;
+	entry.region = locality.region;
+	entry.countryCode = locality.countryCode ?? entry.countryCode;
+	void save();
 }
 
 export function hasGpsPlace(): boolean {

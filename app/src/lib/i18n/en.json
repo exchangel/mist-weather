@@ -1,7 +1,8 @@
 {
 	"common": {
 		"save": "Save",
-		"cancel": "Cancel"
+		"cancel": "Cancel",
+		"close": "Close"
 	},
 	"nav": {
 		"about": "About mist",
@@ -35,11 +36,16 @@
 		"search": "Search for a city",
 		"useLocation": "Use my location",
 		"locating": "Finding your location…",
-		"locationDenied": "Location access is off. Search for a city instead.",
 		"noResults": "No matching places.",
 		"searchFailed": "Search didn't respond. Try again in a moment.",
 		"rename": "Rename",
-		"remove": "Remove"
+		"remove": "Remove",
+		"locate": {
+			"denied": "Location access is blocked. On iPhone: Settings → Privacy & Security → Location Services → Safari Websites → \"While Using the App\". Or search for a city.",
+			"unavailable": "Your position couldn't be determined right now. Try again outdoors or search for a city.",
+			"timeout": "Finding your position took too long. Try again or search for a city.",
+			"unsupported": "This browser can't share your location. Search for a city instead."
+		}
 	},
 	"home": {
 		"feelsLike": "Feels like",
@@ -47,7 +53,6 @@
 		"feelsColder": "Feels {n}° colder than yesterday at this time",
 		"feelsSame": "Feels the same as yesterday at this time",
 		"next24": "Next 24 hours",
-		"dry": "dry for the next 24 hours",
 		"precipitation": "Rain, snow and wind",
 		"precipSummary": "{mm} mm, chance up to {chance} %",
 		"wind": "Wind",
@@ -65,7 +70,8 @@
 		"air": "Air temperature",
 		"yesterdayAt": "Yesterday at {time}",
 		"felt": "felt {value}",
-		"now": "now"
+		"now": "now",
+		"dryShort": "no rain or snow in the next 24 hours"
 	},
 	"sun": {
 		"none": "None",
@@ -90,7 +96,8 @@
 		"cloudCover": {
 			"up": "cloudier",
 			"down": "sunnier"
-		}
+		},
+		"none": "No other notable changes."
 	},
 	"comfort": {
 		"veryDry": "very dry",
@@ -409,9 +416,12 @@
 		"privacyTitle": "Privacy",
 		"privacy": {
 			"device": "Your places, settings and cached forecasts are stored only on this device.",
-			"requests": "To get weather data, the app sends the coordinates of the selected place directly to Open-Meteo and, in Germany, to Bright Sky. These services see your IP address like any website does.",
+			"requests": "To get weather data, the app sends the coordinates of the selected place directly to Open-Meteo and, in Germany, to Bright Sky. To name your current location, it sends the rounded position to BigDataCloud. These services see your IP address like any website does.",
 			"push": "If you turn on notifications, the notification server stores your push subscription, a rounded position (about 5 km), time zone, language, activity times and warning level. Nothing else. The data is deleted when you turn notifications off or the subscription expires. IP addresses are not logged.",
 			"none": "No accounts, no analytics, no tracking, no ads. Fonts are served from this site."
 		}
+	},
+	"easter": {
+		"ankara": "Welcome to Ankara"
 	}
 }

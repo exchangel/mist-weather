@@ -87,9 +87,11 @@
 		display: grid;
 	}
 
+	/* One line at any width keeps the card the same height every day. */
 	.stats strong {
-		font-size: 1.15rem;
+		font-size: clamp(0.95rem, 4.4vw, 1.15rem);
 		font-weight: 600;
+		white-space: nowrap;
 	}
 
 	.strip {

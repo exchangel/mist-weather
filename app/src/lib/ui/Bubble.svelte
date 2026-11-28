@@ -10,14 +10,12 @@
 		glyph,
 		label,
 		href,
-		glow = false,
 		onclick,
 		children
 	}: {
 		glyph: BubbleGlyph;
 		label: string;
 		href?: ResolvedPathname;
-		glow?: boolean;
 		onclick?: () => void;
 		children?: Snippet;
 	} = $props();
@@ -47,7 +45,7 @@
 {#if href}
 	<a class="bubble press" {href} aria-label={label}>{@render icon()}</a>
 {:else}
-	<button class="bubble press" class:glow aria-label={label} {onclick}>{@render icon()}</button>
+	<button class="bubble press" aria-label={label} {onclick}>{@render icon()}</button>
 {/if}
 
 <style>
@@ -91,10 +89,5 @@
 
 	.hole {
 		fill: #1f88c9;
-	}
-
-	/* Active warnings only change the rim colour; no halo. */
-	.glow {
-		border: 2px solid var(--warn);
 	}
 </style>

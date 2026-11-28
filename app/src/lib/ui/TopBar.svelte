@@ -18,14 +18,15 @@
 		</a>
 		<PlaceSwitcher />
 		<nav>
-			<Bubble
-				glyph="warning"
-				glow={alertCount > 0}
-				label={alertCount > 0 ? t('alerts.badge', { count: alertCount }) : t('alerts.none')}
-				onclick={() => goToPage('details', 'alerts')}
-			>
-				{#if alertCount > 0}<span class="num">{alertCount}</span>{/if}
-			</Bubble>
+			{#if alertCount > 0}
+				<Bubble
+					glyph="warning"
+					label={t('alerts.badge', { count: alertCount })}
+					onclick={() => goToPage('details', 'alerts')}
+				>
+					<span class="num">{alertCount}</span>
+				</Bubble>
+			{/if}
 			<Bubble glyph="settings" label={t('nav.settings')} href={resolve('/settings')} />
 		</nav>
 	</div>
@@ -53,12 +54,12 @@
 		margin: 0 auto;
 	}
 
+	/* Name and place share one typeface and size so they read as one line: "mist | Ankara". */
 	.brand {
 		display: flex;
 		flex: none;
 		align-items: center;
-		gap: 6px;
-		padding-right: 8px;
+		padding-right: 10px;
 		border-right: 1px solid var(--hairline);
 		color: inherit;
 		text-decoration: none;

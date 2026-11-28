@@ -16,6 +16,7 @@
 	} from '#lib/state/places.svelte.ts';
 	import { applyLanguage, settings } from '#lib/state/settings.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
+	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import PlaceSearch from '#lib/ui/PlaceSearch.svelte';
 	import ActivityEditor from '#lib/ui/settings/ActivityEditor.svelte';
 
@@ -78,10 +79,7 @@
 </script>
 
 <main>
-	<header>
-		<a class="back" href={resolve('/')} aria-label={t('nav.back')}><Icon name="back" /></a>
-		<h1>{t('nav.settings')}</h1>
-	</header>
+	<PageHeader title={t('nav.settings')} />
 
 	<section class="glass tray">
 		<h2>{t('settings.language')}</h2>
@@ -261,26 +259,8 @@
 		gap: 14px;
 		max-width: 560px;
 		margin: 0 auto;
-		padding: max(env(safe-area-inset-top), 12px) var(--gutter)
+		padding: calc(env(safe-area-inset-top) + 72px) var(--gutter)
 			calc(env(safe-area-inset-bottom) + 32px);
-	}
-
-	header {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-	}
-
-	h1 {
-		font-size: 1.25rem;
-	}
-
-	.back {
-		display: grid;
-		place-items: center;
-		width: 40px;
-		height: 40px;
-		color: var(--ink);
 	}
 
 	.tray {

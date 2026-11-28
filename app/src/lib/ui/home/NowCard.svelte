@@ -48,7 +48,7 @@
 				: t(delta > 0 ? 'home.feelsWarmer' : 'home.feelsColder', { n: Math.abs(delta) })}
 		</p>
 	{/if}
-	{#if changes}<p class="changes">{changes}</p>{/if}
+	<p class="changes">{changes ?? t('changes.none')}</p>
 </section>
 
 <style>

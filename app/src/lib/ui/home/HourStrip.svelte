@@ -58,11 +58,11 @@
 <section class="glass tray" aria-label={t('home.next24')}>
 	<div class="head">
 		<h2>{t('home.precipitation')}</h2>
-		<span class="muted num">
+		<p class="faint num">
 			{dry
-				? t('home.dry')
+				? t('home.dryShort')
 				: t('home.precipSummary', { mm: number(totalPrecip, 1), chance: number(maxChance) })}
-		</span>
+		</p>
 	</div>
 
 	<div class="plate" bind:clientWidth={width}>
@@ -88,8 +88,14 @@
 					{number(h.precipitation[idx[wettest]], 1)}
 				</text>
 			</svg>
-			<p class="unit">mm</p>
+		{:else}
+			<!-- Same height as the bars, so the card does not jump between dry and wet days. -->
+			<svg width={plotW} height={BAR_H} aria-hidden="true">
+				<line class="grid" x1={LEFT} x2={plotW} y1={barY(0)} y2={barY(0)} />
+				<text class="tick" x={LEFT - 4} y={barY(0) + 4}>0</text>
+			</svg>
 		{/if}
+		<p class="unit">mm</p>
 
 		<svg width={plotW} height={WIND_H} aria-hidden="true">
 			{#each windTicks as v (v)}
@@ -160,15 +166,8 @@
 	}
 
 	.head {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 8px;
-		font-size: 0.92rem;
-	}
-
-	.head h2 {
-		font-size: 1rem;
+		display: grid;
+		gap: 2px;
 	}
 
 	.plate {

@@ -1,7 +1,8 @@
 {
 	"common": {
 		"save": "Speichern",
-		"cancel": "Abbrechen"
+		"cancel": "Abbrechen",
+		"close": "Schließen"
 	},
 	"nav": {
 		"about": "Über mist",
@@ -35,11 +36,16 @@
 		"search": "Stadt suchen",
 		"useLocation": "Meinen Standort verwenden",
 		"locating": "Standort wird ermittelt …",
-		"locationDenied": "Standortzugriff ist aus. Suche stattdessen nach einer Stadt.",
 		"noResults": "Keine passenden Orte.",
 		"searchFailed": "Die Suche antwortet nicht. Versuche es gleich noch einmal.",
 		"rename": "Umbenennen",
-		"remove": "Entfernen"
+		"remove": "Entfernen",
+		"locate": {
+			"denied": "Standortzugriff ist blockiert. Auf dem iPhone: Einstellungen → Datenschutz & Sicherheit → Ortungsdienste → Safari-Websites → „Beim Verwenden der App“. Oder suche nach einer Stadt.",
+			"unavailable": "Dein Standort lässt sich gerade nicht bestimmen. Versuche es draußen noch einmal oder suche nach einer Stadt.",
+			"timeout": "Die Standortsuche hat zu lange gedauert. Versuche es noch einmal oder suche nach einer Stadt.",
+			"unsupported": "Dieser Browser kann keinen Standort teilen. Suche stattdessen nach einer Stadt."
+		}
 	},
 	"home": {
 		"feelsLike": "Gefühlt",
@@ -47,7 +53,6 @@
 		"feelsColder": "Fühlt sich {n}° kälter an als gestern um diese Zeit",
 		"feelsSame": "Fühlt sich an wie gestern um diese Zeit",
 		"next24": "Nächste 24 Stunden",
-		"dry": "trocken in den nächsten 24 Stunden",
 		"precipitation": "Regen, Schnee und Wind",
 		"precipSummary": "{mm} mm, Wahrscheinlichkeit bis {chance} %",
 		"wind": "Wind",
@@ -65,7 +70,8 @@
 		"air": "Lufttemperatur",
 		"yesterdayAt": "Gestern um {time}",
 		"felt": "gefühlt {value}",
-		"now": "jetzt"
+		"now": "jetzt",
+		"dryShort": "kein Regen oder Schnee in den nächsten 24 Stunden"
 	},
 	"sun": {
 		"none": "Keiner",
@@ -90,7 +96,8 @@
 		"cloudCover": {
 			"up": "bewölkter",
 			"down": "sonniger"
-		}
+		},
+		"none": "Sonst keine auffälligen Änderungen."
 	},
 	"comfort": {
 		"veryDry": "sehr trocken",
@@ -409,9 +416,12 @@
 		"privacyTitle": "Datenschutz",
 		"privacy": {
 			"device": "Deine Orte, Einstellungen und zwischengespeicherten Vorhersagen liegen nur auf diesem Gerät.",
-			"requests": "Für Wetterdaten sendet die App die Koordinaten des gewählten Orts direkt an Open-Meteo und in Deutschland an Bright Sky. Diese Dienste sehen deine IP-Adresse wie jede Website.",
+			"requests": "Für Wetterdaten sendet die App die Koordinaten des gewählten Orts direkt an Open-Meteo und in Deutschland an Bright Sky. Um deinen aktuellen Standort zu benennen, sendet sie die gerundete Position an BigDataCloud. Diese Dienste sehen deine IP-Adresse wie jede Website.",
 			"push": "Wenn du Benachrichtigungen einschaltest, speichert der Benachrichtigungsserver dein Push-Abonnement, eine gerundete Position (etwa 5 km), Zeitzone, Sprache, Aktivitätszeiten und Warnstufe. Sonst nichts. Die Daten werden gelöscht, wenn du Benachrichtigungen ausschaltest oder das Abonnement abläuft. IP-Adressen werden nicht protokolliert.",
 			"none": "Kein Konto, keine Analyse, kein Tracking, keine Werbung. Schriften werden von dieser Seite geladen."
 		}
+	},
+	"easter": {
+		"ankara": "Willkommen in Ankara"
 	}
 }

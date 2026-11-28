@@ -1,7 +1,8 @@
 {
 	"common": {
 		"save": "Kaydet",
-		"cancel": "Vazgeç"
+		"cancel": "Vazgeç",
+		"close": "Kapat"
 	},
 	"nav": {
 		"about": "mist hakkında",
@@ -35,11 +36,16 @@
 		"search": "Şehir ara",
 		"useLocation": "Konumumu kullan",
 		"locating": "Konum bulunuyor…",
-		"locationDenied": "Konum izni kapalı. Bunun yerine şehir ara.",
 		"noResults": "Eşleşen yer yok.",
 		"searchFailed": "Arama yanıt vermedi. Birazdan tekrar dene.",
 		"rename": "Yeniden adlandır",
-		"remove": "Kaldır"
+		"remove": "Kaldır",
+		"locate": {
+			"denied": "Konum izni kapalı. iPhone'da: Ayarlar → Gizlilik ve Güvenlik → Konum Servisleri → Safari Web Siteleri → \"Uygulamayı Kullanırken\". Ya da şehir ara.",
+			"unavailable": "Konumun şu an belirlenemedi. Açık alanda tekrar dene veya şehir ara.",
+			"timeout": "Konum bulma çok uzun sürdü. Tekrar dene veya şehir ara.",
+			"unsupported": "Bu tarayıcı konum paylaşamıyor. Bunun yerine şehir ara."
+		}
 	},
 	"home": {
 		"feelsLike": "Hissedilen",
@@ -47,7 +53,6 @@
 		"feelsColder": "Dün bu saate göre {n}° daha soğuk hissediliyor",
 		"feelsSame": "Dün bu saattekiyle aynı hissediliyor",
 		"next24": "Sonraki 24 saat",
-		"dry": "sonraki 24 saat kuru",
 		"precipitation": "Yağmur, kar ve rüzgar",
 		"precipSummary": "{mm} mm, olasılık en fazla %{chance}",
 		"wind": "Rüzgar",
@@ -65,7 +70,8 @@
 		"air": "Hava sıcaklığı",
 		"yesterdayAt": "Dün {time}",
 		"felt": "hissedilen {value}",
-		"now": "şimdi"
+		"now": "şimdi",
+		"dryShort": "sonraki 24 saatte yağmur veya kar yok"
 	},
 	"sun": {
 		"none": "Yok",
@@ -90,7 +96,8 @@
 		"cloudCover": {
 			"up": "daha bulutlu",
 			"down": "daha güneşli"
-		}
+		},
+		"none": "Başka belirgin bir değişiklik yok."
 	},
 	"comfort": {
 		"veryDry": "çok kuru",
@@ -409,9 +416,12 @@
 		"privacyTitle": "Gizlilik",
 		"privacy": {
 			"device": "Yerlerin, ayarların ve önbellekteki tahminler yalnızca bu cihazda saklanır.",
-			"requests": "Hava verisi için uygulama seçili yerin koordinatlarını doğrudan Open-Meteo'ya, Almanya'da ayrıca Bright Sky'a gönderir. Bu servisler her web sitesi gibi IP adresini görür.",
+			"requests": "Hava verisi için uygulama seçili yerin koordinatlarını doğrudan Open-Meteo'ya, Almanya'da ayrıca Bright Sky'a gönderir. Mevcut konumuna isim vermek için yuvarlanmış konumu BigDataCloud'a gönderir. Bu servisler her web sitesi gibi IP adresini görür.",
 			"push": "Bildirimleri açarsan bildirim sunucusu push aboneliğini, yuvarlanmış bir konumu (yaklaşık 5 km), saat dilimini, dili, aktivite saatlerini ve uyarı seviyesini saklar. Başka bir şey saklanmaz. Bildirimleri kapattığında veya abonelik sona erdiğinde veriler silinir. IP adresleri kaydedilmez.",
 			"none": "Hesap, analitik, izleme ve reklam yok. Yazı tipleri bu siteden yüklenir."
 		}
+	},
+	"easter": {
+		"ankara": "Ankara'ya hoş geldiniz"
 	}
 }

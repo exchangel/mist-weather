@@ -24,9 +24,18 @@ export const settings = $state<Settings>({
 	alertMinSeverity: 'moderate'
 });
 
+function assign<K extends keyof Settings>(key: K, value: Settings[K]): void {
+	settings[key] = value;
+}
+
 export async function loadSettings(): Promise<void> {
 	const stored = await get<Partial<Settings>>(KEY).catch(() => undefined);
-	if (stored) Object.assign(settings, stored);
+	// Copy only fields that still exist, so settings from older versions do not linger.
+	if (stored) {
+		for (const key of Object.keys(settings) as (keyof Settings)[]) {
+			if (stored[key] !== undefined) assign(key, stored[key]);
+		}
+	}
 	applyLanguage();
 }
 

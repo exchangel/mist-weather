@@ -45,10 +45,10 @@
 
 	async function useLocation() {
 		locating = true;
-		const ok = await locateDevice(true);
+		const result = await locateDevice(true, i18n.language);
 		locating = false;
-		if (ok) onDone?.();
-		else message = t('places.locationDenied');
+		if (result === 'ok') onDone?.();
+		else message = t(`places.locate.${result}`);
 	}
 </script>
 

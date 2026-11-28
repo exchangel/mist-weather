@@ -1,9 +1,8 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { NORMAL_FIRST_YEAR, NORMAL_LAST_YEAR } from '#lib/api/archive.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { IMPRESSUM } from '#lib/legal.ts';
-	import Icon from '#lib/ui/Icon.svelte';
+	import PageHeader from '#lib/ui/PageHeader.svelte';
 
 	const METHODS = [
 		'yesterday',
@@ -17,10 +16,7 @@
 </script>
 
 <main>
-	<header>
-		<a class="back" href={resolve('/')} aria-label={t('nav.back')}><Icon name="back" /></a>
-		<h1>{t('nav.about')}</h1>
-	</header>
+	<PageHeader title={t('nav.about')} />
 
 	<section class="glass tray">
 		<p>{t('about.intro')}</p>
@@ -91,31 +87,13 @@
 		gap: 14px;
 		max-width: 640px;
 		margin: 0 auto;
-		padding: max(env(safe-area-inset-top), 12px) var(--gutter)
+		padding: calc(env(safe-area-inset-top) + 72px) var(--gutter)
 			calc(env(safe-area-inset-bottom) + 32px);
-	}
-
-	header {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-	}
-
-	h1 {
-		font-size: 1.25rem;
 	}
 
 	h3 {
 		margin-top: 6px;
 		font-size: 1rem;
-	}
-
-	.back {
-		display: grid;
-		place-items: center;
-		width: 40px;
-		height: 40px;
-		color: var(--ink);
 	}
 
 	.tray {

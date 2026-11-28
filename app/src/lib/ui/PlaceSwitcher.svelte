@@ -56,8 +56,10 @@
 		padding: 6px 4px;
 		border: 0;
 		background: none;
-		font-size: 1.05rem;
-		font-weight: 600;
+		font-family: var(--font-brand);
+		font-size: 1.3rem;
+		font-weight: 700;
+		line-height: 1;
 		text-shadow: inherit;
 		cursor: pointer;
 	}
