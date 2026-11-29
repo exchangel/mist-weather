@@ -31,6 +31,8 @@
 	<NowCard
 		apparent={forecast.hourly.apparent[i]}
 		temperature={forecast.hourly.temperature[i]}
+		humidity={forecast.hourly.humidity[i]}
+		windSpeed={forecast.hourly.windSpeed[i]}
 		yesterdayApparent={i >= 24 ? forecast.hourly.apparent[i - 24] : null}
 		yesterdayTime={forecast.hourly.time[Math.max(0, i - 24)]}
 		timezone={forecast.timezone}

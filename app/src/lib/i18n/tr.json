@@ -71,7 +71,15 @@
 		"yesterdayAt": "Dün {time}",
 		"felt": "hissedilen {value}",
 		"now": "şimdi",
-		"dryShort": "sonraki 24 saatte yağmur veya kar yok"
+		"dryShort": "sonraki 24 saatte yağmur veya kar yok",
+		"why": "Neden böyle hissediliyor",
+		"parts": {
+			"air": "hava",
+			"wind": "rüzgar {v} km/sa",
+			"dry": "kuru hava",
+			"humid": "nemli hava",
+			"felt": "hissedilen"
+		}
 	},
 	"sun": {
 		"none": "Yok",
@@ -378,6 +386,10 @@
 			"yesterday": {
 				"title": "Dünle karşılaştırma",
 				"text": "Dünün değerleri bugünküyle aynı model çalıştırmasından gelir. Böylece tahmin ile ölçümün karışması karşılaştırmayı bozmaz."
+			},
+			"feels": {
+				"title": "Hissedilen sıcaklık",
+				"text": "Avustralya Meteoroloji Bürosu formülünü (Steadman) kullanır: hava sıcaklığı + 0,33 × su buharı basıncı (hPa) − 0,7 × rüzgar hızı (m/s) − 4. Rüzgar her zaman daha soğuk hissettirir; kuru hava daha soğuk, nemli hava daha sıcak hissettirir. Güneş dahil değildir. Ana ekran bu farkı iki parçaya ayırır ve gösterilen sayılara eşit olacak şekilde yuvarlar."
 			},
 			"climate": {
 				"title": "Alışılmışla karşılaştırma",

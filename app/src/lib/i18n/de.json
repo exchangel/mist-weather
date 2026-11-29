@@ -71,7 +71,15 @@
 		"yesterdayAt": "Gestern um {time}",
 		"felt": "gefühlt {value}",
 		"now": "jetzt",
-		"dryShort": "kein Regen oder Schnee in den nächsten 24 Stunden"
+		"dryShort": "kein Regen oder Schnee in den nächsten 24 Stunden",
+		"why": "Warum es sich so anfühlt",
+		"parts": {
+			"air": "Luft",
+			"wind": "Wind {v} km/h",
+			"dry": "trockene Luft",
+			"humid": "feuchte Luft",
+			"felt": "gefühlt"
+		}
 	},
 	"sun": {
 		"none": "Keiner",
@@ -378,6 +386,10 @@
 			"yesterday": {
 				"title": "Vergleich mit gestern",
 				"text": "Die Werte von gestern stammen aus demselben Modelllauf wie die von heute. So verzerrt keine Mischung aus Vorhersage und Messung den Vergleich."
+			},
+			"feels": {
+				"title": "Gefühlte Temperatur",
+				"text": "Folgt der Formel des australischen Wetterdienstes (Steadman): Lufttemperatur plus 0,33 × Wasserdampfdruck (hPa), minus 0,7 × Windgeschwindigkeit (m/s), minus 4. Wind macht es immer kälter; trockene Luft fühlt sich kälter, feuchte wärmer an. Sonne ist nicht enthalten. Der Startbildschirm teilt den Unterschied in diese zwei Anteile, so gerundet, dass sie die angezeigten Werte ergeben."
 			},
 			"climate": {
 				"title": "Vergleich mit dem Üblichen",

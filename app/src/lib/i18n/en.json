@@ -71,7 +71,15 @@
 		"yesterdayAt": "Yesterday at {time}",
 		"felt": "felt {value}",
 		"now": "now",
-		"dryShort": "no rain or snow in the next 24 hours"
+		"dryShort": "no rain or snow in the next 24 hours",
+		"why": "Why it feels this way",
+		"parts": {
+			"air": "air",
+			"wind": "wind {v} km/h",
+			"dry": "dry air",
+			"humid": "humid air",
+			"felt": "feels like"
+		}
 	},
 	"sun": {
 		"none": "None",
@@ -378,6 +386,10 @@
 			"yesterday": {
 				"title": "Compared with yesterday",
 				"text": "Yesterday's values come from the same forecast model run as today's, so the comparison isn't skewed by mixing forecasts with measurements."
+			},
+			"feels": {
+				"title": "Feels-like temperature",
+				"text": "Follows the formula of the Australian Bureau of Meteorology (Steadman): air temperature plus 0.33 × water vapour pressure (hPa), minus 0.7 × wind speed (m/s), minus 4. Wind always makes it feel colder; dry air feels colder and humid air warmer. Sunshine is not included. The home screen splits the difference into these two parts, rounded so they add up to the numbers shown."
 			},
 			"climate": {
 				"title": "Compared with the usual",

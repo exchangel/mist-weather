@@ -6,6 +6,7 @@
 
 	const METHODS = [
 		'yesterday',
+		'feels',
 		'climate',
 		'comfort',
 		'humidity',
