@@ -10,8 +10,15 @@ crons = ["*/10 * * * *"]
 [observability]
 enabled = false
 
+# Workers Caching: GET answers of the weather API are kept as long as their Cache-Control says
+# (30 minutes for forecasts, 10 for warnings). Subscription calls are PUT/DELETE, never cached.
+[cache]
+enabled = true
+
 [vars]
 APP_ORIGIN = "https://mist-weather.leventb151.workers.dev"
+# Other apps of mine that read /api/v1/ from a browser. Servers send no Origin and may always read.
+API_ORIGINS = "https://exchangel.github.io"
 VAPID_SUBJECT = "https://mist-weather.leventb151.workers.dev"
 
 [[d1_databases]]

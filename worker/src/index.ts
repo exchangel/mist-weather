@@ -1,5 +1,6 @@
 import { NOTIFY_LEAD_MINUTES, type Activity } from '../../app/src/lib/activities';
 import { SEVERITIES, type Severity } from '../../app/src/lib/api/alerts/types';
+import { handleApi, isApiPath } from './api';
 import { runCron } from './cron';
 import type { Env } from './env';
 import { removeSubscriber, saveSubscriber, type Subscriber } from './store';
@@ -134,6 +135,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
 
 export default {
 	async fetch(request, env): Promise<Response> {
+		if (isApiPath(new URL(request.url).pathname)) return handleApi(request, env);
 		let response: Response;
 		try {
 			response = await handle(request, env);

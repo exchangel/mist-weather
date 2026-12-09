@@ -48,6 +48,15 @@ Build the app against a local worker with `PUBLIC_PUSH_URL=http://localhost:8787
 5. `npm run deploy`. `APP_ORIGIN` and `VAPID_SUBJECT` in `wrangler.toml` must match the app's URL.
 6. In Cloudflare, create a Worker from the GitHub repository: path `app`, build command `npm run build`, deploy command `npx wrangler deploy` (uses `app/wrangler.jsonc`), build variables `PUBLIC_PUSH_URL` (push worker URL), `PUBLIC_VAPID_KEY` and `NODE_VERSION=24`. The app is then served at `https://mist-weather.<subdomain>.workers.dev`.
 
+## Weather API
+
+The push worker also answers read-only weather requests, so my other apps can share one source:
+
+- `GET /api/v1/forecast?pts=lat,lon;lat,lon&days=1..16&past=0..7&hourly=...&daily=...&timezone=Europe/Berlin&wind=ms|kmh` returns `{ source, fetchedAt, points: [{ requested, latitude, longitude, elevation, timezone, hourly, daily }] }` in Open-Meteo's shape. Up to 60 points; positions are snapped to 0.01°. The allowed variables are listed in `worker/src/api.ts` (cloud layers, 925/850 hPa temperature, visibility, dew point, snow depth and more).
+- `GET /api/v1/alerts?lat=&lon=&lang=en|de` returns DWD warnings as `{ source, fetchedAt, alerts }`.
+
+Answers carry `Cache-Control` (30 minutes for forecasts, 10 for warnings) and Workers Caching (`[cache]` in `wrangler.toml`) keeps them, so the same request from several apps costs one upstream call. Browsers may read from `APP_ORIGIN` and the origins in `API_ORIGINS`; requests without an `Origin` header (servers, scheduled jobs) are always allowed. Nothing about the caller is stored.
+
 ## Data
 
 Forecasts, geocoding, ERA5 climate data, air quality and pollen come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, non-commercial use). Official warnings for Germany: Quelle: Deutscher Wetterdienst, via [Bright Sky](https://brightsky.dev/). Turkish locations link to MGM's warning page, which has no open feed.
