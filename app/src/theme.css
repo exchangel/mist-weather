@@ -1,13 +1,13 @@
 /* the look all my projects share. only the colours differ per project. */
 
 :root {
-	--pastel: #bcdcea;
-	--paper: #dfecf5;
-	--surface: #f1f8fd;
-	--ink: #1b2931;
-	--ink-soft: #455762;
-	--line: #9fb2bf;
-	--accent: #1c6488;
+	--pastel: #bedaf5;
+	--paper: #e1ebf6;
+	--surface: #f2f8fe;
+	--ink: #1e2832;
+	--ink-soft: #485563;
+	--line: #a2b1c1;
+	--accent: #32608d;
 	--on-accent: #ffffff;
 	--warn: #a5321a;
 	--needle: #d8431f;
@@ -23,14 +23,14 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--pastel: #27424f;
-		--paper: #141b20;
-		--surface: #1b252b;
-		--ink: #dce9f1;
-		--ink-soft: #a3b4bf;
-		--line: #415059;
-		--accent: #84c8f1;
-		--on-accent: #111e27;
+		--pastel: #2f4255;
+		--paper: #161b21;
+		--surface: #1d252c;
+		--ink: #dee8f3;
+		--ink-soft: #a6b3c0;
+		--line: #444f5a;
+		--accent: #92c4f7;
+		--on-accent: #131d28;
 		--warn: #f0957d;
 		--needle: #f0653f;
 	}

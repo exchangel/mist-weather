@@ -96,6 +96,12 @@
 {/if}
 
 <style>
+	/* in line with the box above it */
+	main > :global(.made) {
+		width: min(100%, 460px);
+		margin-inline: auto;
+	}
+
 	.welcome {
 		gap: 16px;
 		width: min(100%, 460px);
