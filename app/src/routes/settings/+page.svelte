@@ -16,6 +16,7 @@
 	} from '#lib/state/places.svelte.ts';
 	import { applyLanguage, settings } from '#lib/state/settings.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
+	import MadeBy from '#lib/ui/MadeBy.svelte';
 	import PlaceSearch from '#lib/ui/PlaceSearch.svelte';
 	import ActivityEditor from '#lib/ui/settings/ActivityEditor.svelte';
 
@@ -251,6 +252,7 @@
 	</section>
 
 	<p class="foot"><a href={resolve('/about')}>{t('nav.about')}</a></p>
+	<MadeBy />
 </main>
 
 <style>

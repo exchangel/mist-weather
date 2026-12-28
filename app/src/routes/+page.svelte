@@ -9,6 +9,7 @@
 	import DetailsPage from '#lib/ui/details/DetailsPage.svelte';
 	import HomePage from '#lib/ui/home/HomePage.svelte';
 	import HumidityPage from '#lib/ui/humidity/HumidityPage.svelte';
+	import MadeBy from '#lib/ui/MadeBy.svelte';
 	import Pager from '#lib/ui/Pager.svelte';
 	import PlaceSearch from '#lib/ui/PlaceSearch.svelte';
 	import AnkaraWelcome from '#lib/ui/AnkaraWelcome.svelte';
@@ -52,6 +53,7 @@
 				<PlaceSearch />
 			{/if}
 		</div>
+		<MadeBy />
 	</main>
 {:else}
 	{#snippet status()}

@@ -2,6 +2,7 @@
 	import { NORMAL_FIRST_YEAR, NORMAL_LAST_YEAR } from '#lib/api/archive.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { IMPRESSUM } from '#lib/legal.ts';
+	import MadeBy from '#lib/ui/MadeBy.svelte';
 
 	const METHODS = [
 		'yesterday',
@@ -82,6 +83,7 @@
 			</address>
 		</section>
 	{/if}
+	<MadeBy />
 </main>
 
 <style>

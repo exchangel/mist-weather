@@ -3,6 +3,7 @@
 	import { onMount, tick } from 'svelte';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { clearPageRequest, pager, PAGES } from '#lib/state/pager.svelte.ts';
+	import MadeBy from './MadeBy.svelte';
 
 	let { pages }: { pages: Snippet[] } = $props();
 
@@ -46,7 +47,10 @@
 <div class="track" bind:this={track}>
 	{#each pages as page, i (i)}
 		<section class="page" data-index={i} aria-label={t(`pages.${PAGES[i]}`)}>
-			<div class="column">{@render page()}</div>
+			<div class="column">
+				{@render page()}
+				<MadeBy />
+			</div>
 		</section>
 	{/each}
 </div>
@@ -91,7 +95,8 @@
 	}
 
 	.column > :global(h1),
-	.column > :global(p) {
+	.column > :global(p),
+	.column > :global(.made) {
 		column-span: all;
 	}
 </style>
