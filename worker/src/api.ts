@@ -1,15 +1,15 @@
 import { fetchBrightSkyAlerts } from '../../app/src/lib/api/alerts/brightSky';
 import type { Env } from './env';
 
-// Read-only weather API for other apps of mine. It forwards to Open-Meteo and Bright Sky and lets
-// Workers Caching ([cache] in wrangler.toml) keep each answer for a while, so several apps asking
-// for the same places cost one upstream request. Nothing about the caller is stored.
+// read-only weather API for other apps of mine. it forwards to open-meteo and bright sky and lets
+// workers caching ([cache] in wrangler.toml) keep each answer for a while, so several apps asking
+// for the same places cost one upstream request. nothing about the caller is stored.
 
 const OPEN_METEO = 'https://api.open-meteo.com/v1/forecast';
 const MAX_POINTS = 60;
 const MAX_DAYS = 16;
 const MAX_PAST_DAYS = 7;
-// About 1 km. Fine enough to tell a valley from a summit, coarse enough to share cache entries.
+// about 1 km. fine enough to tell a valley from a summit, coarse enough to share cache entries.
 const STEP = 0.01;
 const FORECAST_MAX_AGE = 30 * 60;
 const ALERTS_MAX_AGE = 10 * 60;
@@ -149,7 +149,7 @@ async function forecast(params: URLSearchParams): Promise<Response> {
 	const res = await fetch(openMeteoUrl(q), { signal: AbortSignal.timeout(15_000) });
 	if (!res.ok) return json({ error: `open-meteo ${res.status}` }, 502, 0);
 	const body = (await res.json()) as OpenMeteoPoint | OpenMeteoPoint[];
-	// Open-Meteo answers one point with an object and several with an array.
+	// open-meteo answers one point with an object and several with an array.
 	const points = (Array.isArray(body) ? body : [body]).map((p, i) => ({
 		requested: q.points[i],
 		latitude: p.latitude,
@@ -176,7 +176,7 @@ async function alerts(params: URLSearchParams): Promise<Response> {
 		{
 			source: 'Deutscher Wetterdienst via Bright Sky',
 			fetchedAt: new Date().toISOString(),
-			// Infinity (no end given) does not survive JSON.
+			// infinity (no end given) does not survive JSON.
 			alerts: list.map((a) => ({ ...a, expires: Number.isFinite(a.expires) ? a.expires : null }))
 		},
 		200,
@@ -194,7 +194,7 @@ function json(data: unknown, status: number, maxAge: number): Response {
 	});
 }
 
-/** Origins allowed to read the API from a browser. Servers (no Origin header) may always read. */
+/** origins allowed to read the API from a browser. servers (no origin header) may always read. */
 export function apiOrigins(env: Env): string[] {
 	return [env.APP_ORIGIN, ...(env.API_ORIGINS ?? '').split(',')]
 		.map((s) => s.trim())
@@ -208,7 +208,7 @@ function withCors(res: Response, origin: string | null, env: Env): Response {
 		out.headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
 		out.headers.set('Access-Control-Max-Age', '86400');
 	}
-	// The CORS header depends on the caller, so cached copies must be kept per origin.
+	// the CORS header depends on the caller, so cached copies must be kept per origin.
 	out.headers.set('Vary', 'Origin');
 	return out;
 }

@@ -1,4 +1,4 @@
-// Prints a fresh VAPID key pair. The public key goes to the app build, the private key into a worker secret.
+// prints a fresh VAPID key pair. the public key goes to the app build, the private key into a worker secret.
 const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, [
 	'sign'
 ]);

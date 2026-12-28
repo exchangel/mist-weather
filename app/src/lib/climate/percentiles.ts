@@ -3,7 +3,7 @@ import type { NormalVariable } from '../api/archive';
 export const CUTPOINTS = [0.1, 0.3, 0.7, 0.9] as const;
 export const DAYS = 366;
 export const HOURS = 24;
-/** Reference set is the same hour within ±7 calendar days across all years. */
+/** reference set is the same hour within ±7 calendar days across all years. */
 export const DAY_WINDOW = 7;
 
 export type NormalTables = Record<NormalVariable, Float32Array>;
@@ -13,7 +13,7 @@ const TIERS: Tier[] = ['muchBelow', 'below', 'normal', 'above', 'muchAbove'];
 
 const MONTH_START = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
 
-/** Day index on a leap-year calendar, so Feb 29 has its own slot and Mar 1 is always 60. */
+/** day index on a leap-year calendar, so feb 29 has its own slot and mar 1 is always 60. */
 export function calendarDay(month: number, day: number): number {
 	return MONTH_START[month - 1] + day - 1;
 }
@@ -26,8 +26,8 @@ export function quantile(sorted: ArrayLike<number>, p: number): number {
 }
 
 /**
- * Builds a cutpoint table from values already bucketed by calendar day and local hour.
- * Layout: [(day * HOURS + hour) * CUTPOINTS.length + k].
+ * builds a cutpoint table from values already bucketed by calendar day and local hour.
+ * layout: [(day * HOURS + hour) * CUTPOINTS.length + k].
  */
 export function buildTable(buckets: number[][]): Float32Array {
 	const table = new Float32Array(DAYS * HOURS * CUTPOINTS.length).fill(NaN);
@@ -55,7 +55,7 @@ export function tierOf(table: Float32Array, day: number, hour: number, value: nu
 	return TIERS[i];
 }
 
-/** Collapses several hourly tiers into one by averaging their ordinal position. */
+/** collapses several hourly tiers into one by averaging their ordinal position. */
 export function combinedTier(tiers: Tier[]): Tier | null {
 	if (tiers.length === 0) return null;
 	const mean = tiers.reduce((s, t) => s + TIERS.indexOf(t), 0) / tiers.length;

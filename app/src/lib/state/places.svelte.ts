@@ -5,14 +5,14 @@ import { t } from '../i18n/index.svelte';
 
 export interface SavedPlace extends Place {
 	id: string;
-	/** The device position; refreshed on launch and named after the nearest town when possible. */
+	/** the device position; refreshed on launch and named after the nearest town when possible. */
 	gps?: boolean;
 }
 
 interface PlacesData {
 	list: SavedPlace[];
 	activeId: string | null;
-	/** Set once the automatic location prompt has been shown, so it is never repeated. */
+	/** set once the automatic location prompt has been shown, so it is never repeated. */
 	askedForLocation: boolean;
 }
 
@@ -82,14 +82,14 @@ function currentPosition(): Promise<GeolocationPosition> {
 	return new Promise((resolve, reject) =>
 		navigator.geolocation.getCurrentPosition(resolve, reject, {
 			enableHighAccuracy: false,
-			// A fix from the last half hour is fine for weather and answers instantly.
+			// a fix from the last half hour is fine for weather and answers instantly.
 			maximumAge: 30 * 60 * 1000,
 			timeout: 20_000
 		})
 	);
 }
 
-/** Adds or refreshes the device-location entry and names it after the nearest town. */
+/** adds or refreshes the device-location entry and names it after the nearest town. */
 export async function locateDevice(makeActive: boolean, language: string): Promise<LocateResult> {
 	places.askedForLocation = true;
 	if (!('geolocation' in navigator)) {
@@ -121,7 +121,7 @@ export async function locateDevice(makeActive: boolean, language: string): Promi
 	}
 }
 
-// The name is a nicety: without it the entry still works under "My location".
+// the name is a nicety: without it the entry still works under "my location".
 async function nameDevicePlace(lat: number, lon: number, language: string): Promise<void> {
 	const locality = await reverseGeocode(lat, lon, language).catch(() => null);
 	const entry = places.list.find((p) => p.id === GPS_ID);

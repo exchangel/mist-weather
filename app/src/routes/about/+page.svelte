@@ -2,7 +2,6 @@
 	import { NORMAL_FIRST_YEAR, NORMAL_LAST_YEAR } from '#lib/api/archive.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { IMPRESSUM } from '#lib/legal.ts';
-	import PageHeader from '#lib/ui/PageHeader.svelte';
 
 	const METHODS = [
 		'yesterday',
@@ -17,26 +16,30 @@
 </script>
 
 <main>
-	<PageHeader title={t('nav.about')} />
+	<h1>{t('nav.about')}</h1>
 
-	<section class="glass tray">
+	<section class="card">
 		<p>{t('about.intro')}</p>
 	</section>
 
-	<section class="glass tray">
+	<section class="card">
 		<h2>{t('about.methodsTitle')}</h2>
-		{#each METHODS as m (m)}
-			<h3>{t(`about.methods.${m}.title`)}</h3>
-			<p>{t(`about.methods.${m}.text`, { from: NORMAL_FIRST_YEAR, to: NORMAL_LAST_YEAR })}</p>
-		{/each}
+		<div>
+			{#each METHODS as m (m)}
+				<details>
+					<summary>{t(`about.methods.${m}.title`)}</summary>
+					<p>{t(`about.methods.${m}.text`, { from: NORMAL_FIRST_YEAR, to: NORMAL_LAST_YEAR })}</p>
+				</details>
+			{/each}
+		</div>
 	</section>
 
-	<section class="glass tray">
+	<section class="card">
 		<h2>{t('about.limitsTitle')}</h2>
 		<p>{t('about.limits')}</p>
 	</section>
 
-	<section class="glass tray">
+	<section class="card">
 		<h2>{t('about.sourcesTitle')}</h2>
 		<ul>
 			<li>
@@ -61,7 +64,7 @@
 		</ul>
 	</section>
 
-	<section class="glass tray" id="privacy">
+	<section class="card" id="privacy">
 		<h2>{t('about.privacyTitle')}</h2>
 		<p>{t('about.privacy.device')}</p>
 		<p>{t('about.privacy.requests')}</p>
@@ -70,7 +73,7 @@
 	</section>
 
 	{#if IMPRESSUM}
-		<section class="glass tray" id="impressum">
+		<section class="card" id="impressum">
 			<h2>Impressum</h2>
 			<address>
 				{IMPRESSUM.name}<br />
@@ -82,30 +85,8 @@
 </main>
 
 <style>
-	main {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 14px;
-		max-width: 640px;
-		margin: 0 auto;
-		padding: calc(env(safe-area-inset-top) + 72px) var(--gutter)
-			calc(env(safe-area-inset-bottom) + 32px);
-	}
-
-	h3 {
-		margin-top: 6px;
-		font-size: 1rem;
-	}
-
-	.tray {
-		display: grid;
-		gap: 8px;
-		padding: 16px 18px;
-		line-height: 1.55;
-	}
-
-	p {
-		max-width: 68ch;
+	details p {
+		padding-bottom: 14px;
 	}
 
 	ul {

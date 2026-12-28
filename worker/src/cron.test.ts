@@ -13,7 +13,7 @@ const run: Activity = {
 	eveningTime: '20:00'
 };
 
-// Monday 2026-01-12, 07:00 in Berlin is 06:00 UTC.
+// monday 2026-01-12, 07:00 in berlin is 06:00 UTC.
 const START = Date.UTC(2026, 0, 12, 6) / 1000;
 const TZ = 'Europe/Berlin';
 
@@ -26,7 +26,7 @@ describe('notification timing', () => {
 
 	it('sends the evening before at the chosen local time', () => {
 		const evening = { ...run, notify: 'evening' as const };
-		// Sunday 20:00 in Berlin is 19:00 UTC.
+		// sunday 20:00 in berlin is 19:00 UTC.
 		const at = Date.UTC(2026, 0, 11, 19) / 1000;
 		const [o] = dueOccurrences([evening], at + 120, TZ);
 		expect(sendTime(o, TZ)).toBe(at);

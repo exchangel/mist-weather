@@ -1,4 +1,4 @@
-// Web Push with VAPID (RFC 8292) and aes128gcm payload encryption (RFC 8291), on Web Crypto only.
+// web push with VAPID (RFC 8292) and aes128gcm payload encryption (RFC 8291), on web crypto only.
 
 const encoder = new TextEncoder();
 
@@ -52,7 +52,7 @@ function privateJwk(d: Uint8Array, publicRaw: Uint8Array): JsonWebKey {
 }
 
 export interface EncryptOptions {
-	/** Fixed values for tests; production uses fresh random ones per message. */
+	/** fixed values for tests; production uses fresh random ones per message. */
 	salt?: Uint8Array<ArrayBuffer>;
 	serverKeys?: { privateKey: Uint8Array; publicKey: Uint8Array<ArrayBuffer> };
 }
@@ -93,7 +93,7 @@ export async function encryptPayload(
 		false,
 		[]
 	);
-	// Workers' type definitions spell this field `$public`; the runtime expects the standard `public`.
+	// workers' type definitions spell this field `$public`; the runtime expects the standard `public`.
 	const ecdh = { name: 'ECDH', public: uaKey } as unknown as SubtleCryptoDeriveKeyAlgorithm;
 	const ecdhSecret = new Uint8Array(await crypto.subtle.deriveBits(ecdh, asPrivate, 256));
 
@@ -151,7 +151,7 @@ export async function vapidAuthorization(
 		false,
 		['sign']
 	);
-	// Web Crypto already returns the raw r||s signature that JWS expects.
+	// web crypto already returns the raw r||s signature that JWS expects.
 	const signature = await crypto.subtle.sign(
 		{ name: 'ECDSA', hash: 'SHA-256' },
 		key,

@@ -12,7 +12,7 @@ interface Snapshot {
 	airQuality: AirQuality | null;
 	alerts: OfficialAlert[];
 	language: string;
-	/** Coordinates the data belongs to; the GPS entry keeps its id while moving. */
+	/** coordinates the data belongs to; the GPS entry keeps its id while moving. */
 	coords: string;
 	fetchedAt: number;
 }
@@ -21,13 +21,13 @@ const coordsOf = (p: SavedPlace) => `${p.latitude.toFixed(2)},${p.longitude.toFi
 
 type Status = 'idle' | 'loading' | 'ready' | 'offline';
 
-// Raw state: these are large arrays that are replaced wholesale, never mutated in place.
+// raw state: these are large arrays that are replaced wholesale, never mutated in place.
 let snapshot = $state.raw<Snapshot | null>(null);
 let normals = $state.raw<NormalTables | undefined>(undefined);
 let normalsProgress = $state<number | null>(null);
 let status = $state<Status>('idle');
 let placeKey = '';
-// Plain array on purpose: this bookkeeping is not reactive state.
+// plain array on purpose: this bookkeeping is not reactive state.
 const normalsRequested: string[] = [];
 
 export const weather = {
@@ -57,7 +57,7 @@ export const weather = {
 
 async function fetchSnapshot(place: SavedPlace, language: string): Promise<Snapshot> {
 	const { latitude: lat, longitude: lon } = place;
-	// Air quality and alerts are optional; a failure there must not hide the forecast.
+	// air quality and alerts are optional; a failure there must not hide the forecast.
 	const [forecast, airQuality, alerts] = await Promise.all([
 		fetchForecast(lat, lon),
 		fetchAirQuality(lat, lon).catch(() => null),
@@ -66,7 +66,7 @@ async function fetchSnapshot(place: SavedPlace, language: string): Promise<Snaps
 	return { forecast, airQuality, alerts, language, coords: coordsOf(place), fetchedAt: Date.now() };
 }
 
-/** Shows cached data immediately, then refreshes it when stale. */
+/** shows cached data immediately, then refreshes it when stale. */
 export async function loadWeather(
 	place: SavedPlace,
 	language: string,
@@ -120,7 +120,7 @@ async function prepareNormals(place: SavedPlace): Promise<void> {
 		);
 		if (placeKey === key) normals = tables;
 	} catch {
-		// Next launch retries; the app works without the climate comparison.
+		// next launch retries; the app works without the climate comparison.
 		normalsRequested.splice(normalsRequested.indexOf(id), 1);
 	} finally {
 		normalsProgress = null;

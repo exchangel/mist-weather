@@ -9,7 +9,7 @@
 		onCancel
 	}: { activity: Activity; onSave: (a: Activity) => void; onCancel: () => void } = $props();
 
-	// Edit a copy so cancelling leaves the saved activity untouched.
+	// edit a copy so cancelling leaves the saved activity untouched.
 	// svelte-ignore state_referenced_locally
 	let draft = $state(structuredClone($state.snapshot(activity)));
 	const valid = $derived(
@@ -46,7 +46,7 @@
 			{#each weekdayNames() as name, d (d)}
 				<button
 					type="button"
-					class="pill day"
+					class="day"
 					aria-pressed={draft.days.includes(d)}
 					onclick={() => toggleDay(d)}
 				>
@@ -92,8 +92,8 @@
 	{/if}
 
 	<div class="actions">
-		<button type="button" class="pill" onclick={onCancel}>{t('common.cancel')}</button>
-		<button type="submit" class="pill primary" disabled={!valid}>{t('common.save')}</button>
+		<button type="button" class="btn ghost" onclick={onCancel}>{t('common.cancel')}</button>
+		<button type="submit" class="btn" disabled={!valid}>{t('common.save')}</button>
 	</div>
 </form>
 
@@ -101,9 +101,6 @@
 	.editor {
 		display: grid;
 		gap: 12px;
-		padding: 14px;
-		border-radius: var(--radius-inner);
-		background: var(--band);
 	}
 
 	label {
@@ -114,7 +111,7 @@
 	label > span,
 	legend {
 		color: var(--ink-soft);
-		font-size: 0.9rem;
+		font-size: 13px;
 	}
 
 	fieldset {
@@ -123,33 +120,36 @@
 		border: 0;
 	}
 
-	input,
-	select {
-		min-height: 42px;
-		padding: 0 12px;
-		border: 1px solid var(--glass-edge);
-		border-radius: 12px;
-		background: var(--field);
-		box-shadow: inset 0 1px 3px rgb(0 40 80 / 0.12);
-	}
-
 	.days {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
 		margin-top: 4px;
+		border: var(--border);
+		border-radius: var(--radius);
+		overflow: hidden;
 	}
 
 	.day {
-		min-width: 48px;
-		min-height: 36px;
-		justify-content: center;
-		padding: 0 8px;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: var(--surface);
+		color: inherit;
+		font: 500 12px/1 var(--text);
+		cursor: pointer;
+	}
+
+	.day + .day {
+		border-left: 1px solid var(--line);
+	}
+
+	.day[aria-pressed='true'] {
+		background: var(--pastel);
 	}
 
 	.times {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 10px;
 	}
 

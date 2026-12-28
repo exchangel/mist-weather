@@ -20,7 +20,7 @@
 		yesterdayApparent: number | null;
 		yesterdayTime: number;
 		timezone: string;
-		/** Other notable differences to yesterday, already worded. */
+		/** other notable differences to yesterday, already worded. */
 		changes: string | null;
 	} = $props();
 
@@ -36,38 +36,38 @@
 	);
 </script>
 
-<section class="glass now">
+<section class="card now">
 	<div class="main">
 		<span class="label">{t('home.feelsLike')}</span>
-		<span class="value num">{degrees(apparent)}</span>
+		<span class="big">{degrees(apparent)}</span>
 	</div>
 	<dl>
 		<div>
 			<dt>{t('home.air')}</dt>
-			<dd class="num">{degrees(temperature)}</dd>
+			<dd>{degrees(temperature)}</dd>
 		</div>
 		{#if yesterdayApparent !== null}
 			<div>
 				<dt>{t('home.yesterdayAt', { time: clock(yesterdayTime, timezone) })}</dt>
-				<dd class="num">{t('home.felt', { value: degrees(yesterdayApparent) })}</dd>
+				<dd>{t('home.felt', { value: degrees(yesterdayApparent) })}</dd>
 			</div>
 		{/if}
 	</dl>
 	{#if parts.length}
-		<!-- Air + each effect = felt, in whole degrees that match the numbers above. -->
+		<!-- air + each effect = felt, in whole degrees that match the numbers above. -->
 		<div class="why" role="group" aria-label={t('home.why')}>
 			<span class="term">
-				<strong class="num">{degrees(temperature)}</strong>
+				<strong>{degrees(temperature)}</strong>
 				<small>{t('home.parts.air')}</small>
 			</span>
 			{#each parts as p (p.kind)}
 				<span class="term">
-					<strong class="num">{signedDegrees(p.degrees)}</strong>
+					<strong>{signedDegrees(p.degrees)}</strong>
 					<small>{partLabel(p.kind, p.degrees)}</small>
 				</span>
 			{/each}
 			<span class="term result">
-				<strong class="num">= {degrees(apparent)}</strong>
+				<strong>= {degrees(apparent)}</strong>
 				<small>{t('home.parts.felt')}</small>
 			</span>
 		</div>
@@ -84,71 +84,56 @@
 
 <style>
 	.now {
-		display: grid;
-		grid-template-columns: auto 1fr;
+		grid-template-columns: auto minmax(0, 1fr);
 		align-items: center;
-		gap: 4px 20px;
-		padding: 16px 18px;
+		gap: 12px 20px;
+		padding: 16px;
+		background: var(--pastel);
 	}
 
 	.main {
 		display: grid;
+		gap: 4px;
 	}
 
-	.label {
-		color: var(--ink-soft);
-	}
-
-	.value {
-		font-size: 4.2rem;
-		font-weight: 300;
-		line-height: 1;
-		letter-spacing: -0.03em;
+	.big {
+		font-size: 72px;
 	}
 
 	dl {
 		display: grid;
-		gap: 8px;
+		gap: 6px;
 		margin: 0;
-		padding-left: 18px;
-		border-left: 1px solid var(--hairline);
+		padding-left: 20px;
+		border-left: var(--border);
 	}
 
-	dt {
-		color: var(--ink-faint);
-		font-size: 0.88rem;
+	.now dt,
+	.term small {
+		color: var(--ink);
 	}
 
-	dd {
-		margin: 0;
-		font-size: 1.15rem;
-		font-weight: 600;
+	.why,
+	.verdict,
+	.changes {
+		grid-column: 1 / -1;
 	}
 
 	.why {
-		grid-column: 1 / -1;
 		display: flex;
 		justify-content: space-between;
 		gap: 10px;
-		margin-top: 10px;
-		padding: 10px 12px;
-		border-radius: var(--radius-inner);
-		background: rgb(255 255 255 / 0.1);
+		padding: 10px 0;
+		border-block: 1px solid var(--ink);
 	}
 
 	.term {
 		display: grid;
-		line-height: 1.15;
-	}
-
-	.term strong {
-		font-size: 1.1rem;
-		font-weight: 600;
+		line-height: 1.3;
 	}
 
 	.term small {
-		color: var(--ink-faint);
-		font-size: 0.8rem;
+		font-size: 11px;
 	}
 
 	.result {
@@ -156,16 +141,7 @@
 	}
 
 	.verdict {
-		grid-column: 1 / -1;
-		margin-top: 8px;
-		padding-top: 10px;
-		border-top: 1px solid var(--hairline);
-		font-size: 1.1rem;
-		font-weight: 600;
-	}
-
-	.changes {
-		grid-column: 1 / -1;
-		color: var(--ink-soft);
+		font: 600 20px/1.2 var(--head);
+		letter-spacing: -0.02em;
 	}
 </style>

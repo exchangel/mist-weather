@@ -19,7 +19,7 @@ it('converts wall-clock time across daylight saving', () => {
 });
 
 it('lists weekly occurrences in the location time zone', () => {
-	// Monday 2026-01-12 00:00 UTC, one week.
+	// monday 2026-01-12 00:00 UTC, one week.
 	const from = Date.UTC(2026, 0, 12) / 1000;
 	const list = occurrencesBetween(run, from, from + 7 * 86400, 'Europe/Berlin');
 	expect(list.map((o) => new Date(o.start * 1000).getUTCDate())).toEqual([12, 14, 16]);

@@ -31,7 +31,7 @@ function formatter(timeZone: string): Intl.DateTimeFormat {
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-/** Wall-clock fields of a unix time in a given zone. `weekday` is 0 for Monday. */
+/** wall-clock fields of a unix time in a given zone. `weekday` is 0 for monday. */
 export function localTime(unixSeconds: number, timeZone: string): LocalTime {
 	const parts: Record<string, string> = {};
 	for (const p of formatter(timeZone).formatToParts(unixSeconds * 1000)) parts[p.type] = p.value;
@@ -45,7 +45,7 @@ export function localTime(unixSeconds: number, timeZone: string): LocalTime {
 	};
 }
 
-/** Offset of `timeZone` from UTC in seconds at the given instant. */
+/** offset of `timeZone` from UTC in seconds at the given instant. */
 export function utcOffset(unixSeconds: number, timeZone: string): number {
 	const t = localTime(unixSeconds, timeZone);
 	const asUtc = Date.UTC(t.year, t.month - 1, t.day, t.hour, t.minute) / 1000;

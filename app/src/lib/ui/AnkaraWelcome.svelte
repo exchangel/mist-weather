@@ -3,7 +3,7 @@
 	import { SvelteSet } from 'svelte/reactivity';
 
 	const KEY = 'easter:ankara';
-	// Shown once per place, ever: closing it is remembered across launches.
+	// shown once per place, ever: closing it is remembered across launches.
 	const dismissed = new SvelteSet<string>();
 	let loaded = $state(false);
 
@@ -16,6 +16,7 @@
 <script lang="ts">
 	import { isAnkara } from '#lib/easter.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
+	import Icon from './Icon.svelte';
 	import type { SavedPlace } from '#lib/state/places.svelte.ts';
 
 	let { place }: { place: SavedPlace } = $props();
@@ -31,7 +32,7 @@
 {#if open}
 	<div class="backdrop" role="presentation" onclick={close}>
 		<div
-			class="glass card"
+			class="card welcome"
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="ankara-title"
@@ -39,7 +40,9 @@
 			onclick={(e) => e.stopPropagation()}
 			onkeydown={(e) => e.key === 'Escape' && close()}
 		>
-			<button class="close" aria-label={t('common.close')} onclick={close}>×</button>
+			<button class="icon-btn close" aria-label={t('common.close')} onclick={close}>
+				<Icon name="close" />
+			</button>
 			<img src="/easter/ankara.png" alt="" width="128" height="91" />
 			<h2 id="ankara-title">{t('easter.ankara')}</h2>
 		</div>
@@ -54,43 +57,30 @@
 		display: grid;
 		place-items: center;
 		padding: var(--gutter);
-		background: rgb(0 20 40 / 0.35);
+		background: rgb(0 0 0 / 0.4);
 	}
 
-	.card {
-		display: grid;
+	.welcome {
+		position: relative;
 		justify-items: center;
 		gap: 14px;
 		width: min(100%, 320px);
-		padding: 28px 20px 22px;
-		background: var(--bar);
+		padding: 44px 20px 22px;
+		background: var(--pastel);
 	}
 
-	/* The photo is deliberately low resolution; keep its pixels crisp when scaled up. */
+	/* the photo is small on purpose, its pixels stay crisp when scaled up. */
 	img {
 		width: 256px;
 		height: auto;
-		border-radius: 12px;
+		border: var(--border);
+		border-radius: var(--radius);
 		image-rendering: pixelated;
-	}
-
-	h2 {
-		font-family: var(--font-brand);
-		font-size: 1.3rem;
-		text-align: center;
 	}
 
 	.close {
 		position: absolute;
-		top: 8px;
-		right: 10px;
-		width: 36px;
-		height: 36px;
-		border: 0;
-		border-radius: 50%;
-		background: rgb(255 255 255 / 0.18);
-		font-size: 1.4rem;
-		line-height: 1;
-		cursor: pointer;
+		top: 0;
+		right: 0;
 	}
 </style>

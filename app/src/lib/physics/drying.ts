@@ -11,8 +11,8 @@ export interface DryingHour {
 }
 
 /**
- * Outdoor drying over a span of hours. ET0 (Penman-Monteith) already folds in sun and wind;
- * VPD adds how thirsty the air itself is. Rain risk then caps the result.
+ * outdoor drying over a span of hours. ET0 (penman-monteith) already folds in sun and wind;
+ * VPD adds how thirsty the air itself is. rain risk then caps the result.
  */
 export function dryingTier(hours: DryingHour[]): DryingTier | null {
 	const valid = hours.filter((h) => !Number.isNaN(h.et0) && !Number.isNaN(h.vpd));

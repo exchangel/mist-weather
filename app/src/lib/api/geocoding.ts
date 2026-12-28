@@ -37,7 +37,7 @@ export async function searchPlaces(
 	}));
 }
 
-// Coarse boxes are enough to pick the alert provider for a GPS fix without a reverse-geocoding call.
+// coarse boxes are enough to pick the alert provider for a GPS fix without a reverse-geocoding call.
 const COUNTRY_BOXES: Record<string, [south: number, west: number, north: number, east: number]> = {
 	DE: [47.27, 5.87, 55.06, 15.04],
 	TR: [35.81, 25.66, 42.11, 44.82]

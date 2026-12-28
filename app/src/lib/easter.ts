@@ -1,4 +1,4 @@
-// Ankara province, roughly; enough to catch any place in or around the city.
+// ankara province, roughly; enough to catch any place in or around the city.
 const ANKARA = { south: 38.7, west: 31.2, north: 40.6, east: 34.1 };
 
 export function isAnkara(p: {

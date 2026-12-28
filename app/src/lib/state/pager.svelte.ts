@@ -16,7 +16,7 @@ export const pager = {
 	}
 };
 
-/** Asks the pager to scroll to a page and optionally to an element id on it. */
+/** asks the pager to scroll to a page and optionally to an element id on it. */
 export function goToPage(page: PageName, anchor?: string): void {
 	request = { page: PAGES.indexOf(page), anchor };
 }

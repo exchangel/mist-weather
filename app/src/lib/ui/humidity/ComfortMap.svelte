@@ -10,7 +10,7 @@
 		hours = 24
 	}: { forecast: Forecast; start: number; hours?: number } = $props();
 
-	// Commonly cited comfort region for still air indoors and out; an approximation, not a standard.
+	// commonly cited comfort region for still air indoors and out; an approximation, not a standard.
 	const COMFORT = { tMin: 18, tMax: 25, tdMin: 5, tdMax: 15 };
 	const DOT_EVERY = 3;
 	const H = 260;
@@ -32,7 +32,7 @@
 	const x = (v: number) => PAD.left + ((v - xLo) / (xHi - xLo)) * (width - PAD.left - PAD.right);
 	const y = (v: number) => PAD.top + ((yHi - v) / (yHi - yLo)) * (H - PAD.top - PAD.bottom);
 
-	// Dew point can never exceed temperature: everything above the diagonal is impossible air.
+	// dew point can never exceed temperature: everything above the diagonal is impossible air.
 	const impossible = $derived(
 		`M${x(xLo)},${y(xLo)} L${x(Math.min(xHi, yHi))},${y(Math.min(xHi, yHi))} L${x(xLo)},${y(yHi)} Z`
 	);
@@ -42,7 +42,7 @@
 	const route = $derived(
 		idx.map((_, k) => `${k ? 'L' : 'M'}${x(ts[k]).toFixed(1)},${y(tds[k]).toFixed(1)}`).join('')
 	);
-	// Where each corner of the map sits; labels are placed in data coordinates.
+	// where each corner of the map sits; labels are placed in data coordinates.
 	const zones = $derived([
 		{ key: 'saturated', t: xLo + 2, td: Math.min(yHi - 8, xLo + 14), anchor: 'start' },
 		{ key: 'coldDry', t: xLo + 2, td: yLo + 2, anchor: 'start' },
@@ -115,29 +115,29 @@
 	}
 
 	.impossible {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		fill-opacity: 0.1;
 	}
 
 	.comfort {
-		fill: rgb(184 240 196 / 0.2);
+		fill: rgb(90 190 120 / 0.2);
 		stroke: var(--series-1);
 		stroke-dasharray: 4 3;
 		stroke-opacity: 0.6;
 	}
 
 	.zone {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 11px;
 		text-anchor: middle;
 	}
 
 	.grid {
-		stroke: var(--plate-grid);
+		stroke: var(--line);
 	}
 
 	.tick {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 11px;
 		text-anchor: middle;
 	}
@@ -147,7 +147,7 @@
 	}
 
 	.axis {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 11px;
 		text-anchor: end;
 	}
@@ -165,28 +165,28 @@
 
 	.step {
 		fill: var(--series-1);
-		stroke: #fff;
+		stroke: var(--surface);
 		stroke-width: 2;
 	}
 
 	.now {
 		fill: var(--series-2);
-		stroke: #fff;
+		stroke: var(--surface);
 		stroke-width: 2;
 	}
 
 	.hour {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 11px;
 	}
 
 	.hour.strong {
-		font-weight: 700;
-		fill: var(--plate-ink);
+		font-weight: 500;
+		fill: var(--ink);
 	}
 
 	.corner {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 10.5px;
 		font-style: italic;
 	}

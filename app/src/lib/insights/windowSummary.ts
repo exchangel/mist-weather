@@ -81,7 +81,7 @@ function climateTiers(f: Forecast, normals: NormalTables, start: number, hours: 
 	return { apparent: combinedTier(apparent), wind: combinedTier(wind) };
 }
 
-/** Everything the details page says about a selected span of hours. No time recommendation. */
+/** everything the details page says about a selected span of hours. no time recommendation. */
 export function summarizeWindow(
 	f: Forecast,
 	aq: AirQuality | null,

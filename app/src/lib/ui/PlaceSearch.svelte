@@ -61,7 +61,7 @@
 		autocomplete="off"
 		bind:value={query}
 	/>
-	<button class="pill" onclick={useLocation} disabled={locating}>
+	<button class="btn ghost" onclick={useLocation} disabled={locating}>
 		<Icon name="locate" size={18} />
 		{locating ? t('places.locating') : t('places.useLocation')}
 	</button>
@@ -72,7 +72,7 @@
 				<li>
 					<button onclick={() => pick(r)}>
 						<strong>{r.name}</strong>
-						<span class="faint">{[r.region, r.country].filter(Boolean).join(', ')}</span>
+						<span class="small">{[r.region, r.country].filter(Boolean).join(', ')}</span>
 					</button>
 				</li>
 			{/each}
@@ -87,35 +87,30 @@
 		gap: 10px;
 	}
 
-	input {
-		width: 100%;
-		min-height: 44px;
-		padding: 0 16px;
-		border: 1px solid var(--glass-edge);
-		border-radius: 999px;
-		background: var(--field);
-		box-shadow: inset 0 1px 3px rgb(0 40 80 / 0.12);
-	}
-
-	.pill {
+	.btn {
 		justify-self: start;
+		gap: 8px;
 	}
 
 	ul {
-		display: grid;
-		gap: 4px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	li {
+		border-top: 1px solid var(--line);
+	}
+
 	ul button {
 		display: grid;
 		width: 100%;
-		padding: 10px 14px;
+		min-height: 52px;
+		padding: 8px 0;
 		border: 0;
-		border-radius: var(--radius-inner);
-		background: var(--band);
+		background: none;
+		color: inherit;
+		font: inherit;
 		text-align: left;
 		cursor: pointer;
 	}

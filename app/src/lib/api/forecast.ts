@@ -39,7 +39,7 @@ const DAILY = {
 export type HourlyField = (typeof HOURLY)[keyof typeof HOURLY];
 export type DailyField = (typeof DAILY)[keyof typeof DAILY];
 
-/** Times are unix seconds; render them with `timezone`, not the device zone. */
+/** times are unix seconds; render them with `timezone`, not the device zone. */
 export interface Forecast {
 	timezone: string;
 	hourly: { time: number[] } & Record<HourlyField, number[]>;
@@ -75,7 +75,7 @@ export async function fetchForecast(lat: number, lon: number): Promise<Forecast>
 	};
 }
 
-// Missing values become NaN so charts leave gaps and arithmetic never sees null.
+// missing values become NaN so charts leave gaps and arithmetic never sees null.
 export function remap<M extends Record<string, string>>(
 	source: Record<string, (number | null)[]>,
 	names: M

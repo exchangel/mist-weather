@@ -10,11 +10,11 @@ export interface CardSignals {
 	gustMax: number;
 	iceRisk: boolean;
 	snowDepth: number;
-	/** Whether air-quality data exists for this place at all. */
+	/** whether air-quality data exists for this place at all. */
 	hasAirQuality: boolean;
 }
 
-// Display order is importance order.
+// display order is importance order.
 const RULES: [CardId, (s: CardSignals) => boolean][] = [
 	['alerts', (s) => s.alerts > 0],
 	['uv', (s) => s.uvMax >= UV_PROTECTION_FROM],
@@ -24,7 +24,7 @@ const RULES: [CardId, (s: CardSignals) => boolean][] = [
 	['windIce', (s) => s.gustMax >= WIND.showGustsFromKmh || s.iceRisk || s.snowDepth > 0]
 ];
 
-/** Cards for the details page; quiet days produce a short page unless the user wants everything. */
+/** cards for the details page; quiet days produce a short page unless the user wants everything. */
 export function visibleCards(s: CardSignals, showAll: boolean): CardId[] {
 	return RULES.filter(([id, show]) => {
 		if (!showAll) return show(s);

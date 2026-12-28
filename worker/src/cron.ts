@@ -22,7 +22,7 @@ import {
 	type Subscriber
 } from './store';
 
-// Cron runs every 10 minutes; looking back twice that tolerates one delayed or skipped run.
+// cron runs every 10 minutes; looking back twice that tolerates one delayed or skipped run.
 const LOOKBACK_S = 20 * 60;
 const DAY = 86400;
 const KEEP_SENT_S = 8 * DAY;
@@ -34,7 +34,7 @@ function minutesOf(hhmm: string): number {
 	return h * 60 + m;
 }
 
-/** When the notification for an occurrence should go out. */
+/** when the notification for an occurrence should go out. */
 export function sendTime(o: Occurrence, timeZone: string): number | null {
 	const a = o.activity;
 	if (a.notify === 'before') return o.start - a.minutesBefore * 60;
@@ -45,7 +45,7 @@ export function sendTime(o: Occurrence, timeZone: string): number | null {
 	return null;
 }
 
-/** Occurrences whose notification time fell inside the lookback window. */
+/** occurrences whose notification time fell inside the lookback window. */
 export function dueOccurrences(
 	activities: Activity[],
 	now: number,
@@ -78,7 +78,7 @@ interface Run {
 	alerts: Cache<OfficialAlert[]>;
 }
 
-/** Sends once per key; a push-service error releases the key so the next run retries. */
+/** sends once per key; a push-service error releases the key so the next run retries. */
 async function deliver(
 	run: Run,
 	sub: Subscriber,
@@ -163,7 +163,7 @@ export async function runCron(env: Env, now = Math.floor(Date.now() / 1000)): Pr
 		subscribers.map(async (sub) => {
 			try {
 				const alive = (await notifyActivities(run, sub)) && (await notifyAlerts(run, sub));
-				// The push service no longer knows this endpoint: forget the subscriber entirely.
+				// the push service no longer knows this endpoint: forget the subscriber entirely.
 				if (!alive) await removeSubscriber(env.DB, sub.endpoint);
 			} catch (error) {
 				console.error('notification run failed', error instanceof Error ? error.message : error);

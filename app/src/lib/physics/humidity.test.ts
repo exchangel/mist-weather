@@ -20,7 +20,7 @@ describe('humidity', () => {
 	});
 
 	it('computes absolute humidity', () => {
-		// Tables list 17.3 g/m³ for saturated air at 20 °C; Magnus is within 0.5 %.
+		// tables list 17.3 g/m³ for saturated air at 20 °C; magnus is within 0.5 %.
 		expect(absoluteHumidity(20, 20)).toBeCloseTo(17.24, 1);
 	});
 

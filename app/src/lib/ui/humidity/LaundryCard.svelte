@@ -9,7 +9,7 @@
 	let { forecast, now }: { forecast: Forecast; now: number } = $props();
 
 	const h = $derived(forecast.hourly);
-	// After the drying day is over, look at tomorrow instead.
+	// after the drying day is over, look at tomorrow instead.
 	const dayIndex = $derived.by(() => {
 		const today = forecast.daily.time.findLastIndex((d) => d <= now);
 		const late = localTime(now, forecast.timezone).hour >= DRYING.dayEndHour - 2;
@@ -36,7 +36,7 @@
 	const steps = ['poor', 'fair', 'good', 'veryGood'] as const;
 </script>
 
-<section class="glass tray">
+<section class="card">
 	<h2>{t('laundry.title')}</h2>
 	{#if tier}
 		<p class="muted">
@@ -51,37 +51,38 @@
 		</ol>
 		<p>{t(`laundry.explain.${tier}`)}</p>
 	{/if}
-	<p class="muted">{t('laundry.indoor')}</p>
 </section>
 
 <style>
-	.tray {
-		display: grid;
-		gap: 10px;
-		padding: 14px 16px;
-	}
-
 	.scale {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		gap: 4px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		border: var(--border);
+		border-radius: var(--radius);
+		overflow: hidden;
 	}
 
 	.scale li {
-		padding: 6px 4px;
-		border-radius: 999px;
-		background: var(--band);
-		color: var(--ink-faint);
-		font-size: 0.85rem;
+		display: grid;
+		place-items: center;
+		min-height: 36px;
+		padding: 4px 2px;
+		color: var(--ink-soft);
+		font-size: 12px;
+		line-height: 1.2;
 		text-align: center;
 	}
 
+	.scale li + li {
+		border-left: 1px solid var(--line);
+	}
+
 	.scale li[aria-current='true'] {
-		background: var(--cta);
-		color: #fff;
-		font-weight: 700;
+		background: var(--pastel);
+		color: var(--ink);
+		font-weight: 500;
 	}
 </style>

@@ -6,8 +6,7 @@
 	},
 	"nav": {
 		"about": "mist hakkında",
-		"settings": "Ayarlar",
-		"back": "Geri"
+		"settings": "Ayarlar"
 	},
 	"pages": {
 		"nav": "Sayfalar",
@@ -21,7 +20,7 @@
 		"hoursMinutes": "{h} sa {m} dk"
 	},
 	"welcome": {
-		"intro": "Havayı nasıl hissettireceğine göre, dünle karşılaştırarak anlatır. Başlamak için bir yer seç."
+		"intro": "Havanın düne göre nasıl hissettireceğini gör. Başlamak için bir yer seç."
 	},
 	"status": {
 		"loading": "Tahmin yükleniyor…",
@@ -149,23 +148,7 @@
 			"muggy": "bunaltıcı"
 		},
 		"indoorLabel": "içerideki bağıl nem",
-		"indoorIdeal": "rahat: %40–60",
-		"tips": {
-			"dry": {
-				"title": "Kuru iç havaya karşı",
-				"1": "Odaları daha sıcak değil 19–21° tut; sıcak hava daha kuru hissettirir.",
-				"2": "Pencereyi vasistasta bırakmak yerine beş dakika ardına kadar açarak havalandır.",
-				"3": "Çamaşırı içeride kurut veya kaloriferin üstüne bir kap su koy.",
-				"4": "Bitkiler ve nemlendirici yardımcı olur; nemlendiriciyi sık temizle."
-			},
-			"damp": {
-				"title": "Nemli iç havaya karşı",
-				"1": "Günde birkaç kez 5–10 dakika pencereleri ardına kadar açarak havalandır.",
-				"2": "Yemek pişirirken kapak kullan, duştan sonra aspiratörü çalıştır.",
-				"3": "Odaları eşit ısıt, mobilyaları dış duvarlardan birkaç santim uzak tut.",
-				"4": "Çamaşırı dışarıda veya iyi havalanan bir odada kurut."
-			}
-		}
+		"indoorIdeal": "rahat: %40–60"
 	},
 	"details": {
 		"title": "Detaylar"
@@ -267,7 +250,11 @@
 		"air": "Hava",
 		"ice": "Buzlanma riski",
 		"climateIntro": "Burada yılın bu dönemine göre:",
-		"yesterday": "Dün aynı saatler: hissedilen fark {feels}, {mm} mm, ani rüzgar en fazla {gusts} km/sa."
+		"yesterday": {
+			"colder": "Dün bu saatte hava {n}° daha soğuk hissediliyordu. Yağış {mm} mm, rüzgar en fazla {gusts} km/sa idi.",
+			"warmer": "Dün bu saatte hava {n}° daha sıcak hissediliyordu. Yağış {mm} mm, rüzgar en fazla {gusts} km/sa idi.",
+			"same": "Dün bu saatte hava aynı hissediliyordu. Yağış {mm} mm, rüzgar en fazla {gusts} km/sa idi."
+		}
 	},
 	"climate": {
 		"apparent": {
@@ -314,8 +301,7 @@
 		"snowDepth": "Kar kalınlığı",
 		"freezingLevel": "Donma seviyesi",
 		"from": "{time} itibarıyla",
-		"noIce": "Sonraki 24 saatte buzlanma riski yok.",
-		"caveat": "Model değerleri bir alanın ortalaması. Köprüler, gölgeli yerler ve çukurlar önce donar."
+		"noIce": "Sonraki 24 saatte buzlanma riski yok."
 	},
 	"ice": {
 		"freezingRain": "Donan yağmur",
@@ -353,8 +339,7 @@
 			"fair": "Çamaşır yavaş kurur; ince parçaların şansı daha yüksek.",
 			"good": "Çamaşır gün içinde iyi kurur.",
 			"veryGood": "Kuru ve hareketli hava: çamaşır hızla kurur."
-		},
-		"indoor": "İçeride kurutmak odadaki nemi artırır."
+		}
 	},
 	"settings": {
 		"language": "Dil",
@@ -380,7 +365,7 @@
 		"unconfigured": "Bu sürümde bildirimler kullanılamıyor."
 	},
 	"about": {
-		"intro": "mist havayı nasıl hissettirdiğine göre, özellikle dünle karşılaştırarak gösterir. İnsanlar mutlak değerlerden çok değişimi hisseder. Uygulama ücretsizdir; reklam ve hesap yoktur.",
+		"intro": "mist havanın nasıl hissettireceğini gösterir, en çok da dünle karşılaştırarak. Ücretsizdir, reklam yoktur, hesap gerekmez.",
 		"methodsTitle": "Nasıl çalışır",
 		"methods": {
 			"yesterday": {

@@ -18,7 +18,7 @@ onmessage = async (event: MessageEvent<NormalsRequest>) => {
 		const urls = archiveChunkUrls(latitude, longitude);
 		for (const [i, url] of urls.entries()) {
 			const { timezone, data } = await fetchArchiveChunk(url);
-			// One Intl lookup per day instead of per hour keeps 260k samples fast.
+			// one intl lookup per day instead of per hour keeps 260k samples fast.
 			let offsetDay = -1;
 			let offset = 0;
 			data.time.forEach((t, j) => {

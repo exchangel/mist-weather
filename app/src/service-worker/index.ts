@@ -28,7 +28,7 @@ self.addEventListener('activate', (event) => {
 	);
 });
 
-// App shell only. Weather data lives in IndexedDB, so API calls go straight to the network.
+// app shell only. weather data lives in IndexedDB, so API calls go straight to the network.
 self.addEventListener('fetch', (event) => {
 	const url = new URL(event.request.url);
 	if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;

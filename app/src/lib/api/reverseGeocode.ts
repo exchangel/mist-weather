@@ -13,7 +13,7 @@ interface Raw {
 	countryCode?: string;
 }
 
-/** Names a GPS position. BigDataCloud's client endpoint is free and needs no key. */
+/** names a GPS position. BigDataCloud's client endpoint is free and needs no key. */
 export async function reverseGeocode(
 	lat: number,
 	lon: number,

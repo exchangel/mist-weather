@@ -30,7 +30,7 @@ function assign<K extends keyof Settings>(key: K, value: Settings[K]): void {
 
 export async function loadSettings(): Promise<void> {
 	const stored = await get<Partial<Settings>>(KEY).catch(() => undefined);
-	// Copy only fields that still exist, so settings from older versions do not linger.
+	// copy only fields that still exist, so settings from older versions do not linger.
 	if (stored) {
 		for (const key of Object.keys(settings) as (keyof Settings)[]) {
 			if (stored[key] !== undefined) assign(key, stored[key]);

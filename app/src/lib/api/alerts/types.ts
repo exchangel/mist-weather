@@ -1,7 +1,7 @@
 export const SEVERITIES = ['minor', 'moderate', 'severe', 'extreme'] as const;
 export type Severity = (typeof SEVERITIES)[number];
 
-/** Official warning text is shown exactly as issued. */
+/** official warning text is shown exactly as issued. */
 export interface OfficialAlert {
 	id: string;
 	severity: Severity;

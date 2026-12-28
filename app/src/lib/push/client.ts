@@ -5,7 +5,7 @@ import type { SavedPlace } from '../state/places.svelte';
 
 export type PushSupport = 'ready' | 'needsInstall' | 'unsupported' | 'unconfigured';
 
-// About 5 km: enough for a forecast, too coarse to locate a home.
+// about 5 km: enough for a forecast, too coarse to locate a home.
 const COORD_STEP = 0.05;
 
 function isIos(): boolean {
@@ -83,7 +83,7 @@ async function currentSubscription(): Promise<PushSubscription | null> {
 	return registration.pushManager.getSubscription();
 }
 
-/** Must run inside a user gesture: browsers only show the permission prompt then. */
+/** must run inside a user gesture: browsers only show the permission prompt then. */
 export async function enablePush(prefs: PushPreferences): Promise<boolean> {
 	const permission = await Notification.requestPermission();
 	if (permission !== 'granted') return false;

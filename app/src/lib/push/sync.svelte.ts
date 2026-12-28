@@ -18,7 +18,7 @@ export function pushPreferences(): PushPreferences | null {
 	};
 }
 
-/** Keeps the server copy of the preferences current while notifications are on. Call inside an effect root. */
+/** keeps the server copy of the preferences current while notifications are on. call inside an effect root. */
 export function watchPushPreferences(): void {
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	$effect(() => {

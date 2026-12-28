@@ -6,7 +6,7 @@ export const NOTIFY_LEAD_MINUTES = [30, 60, 120] as const;
 export interface Activity {
 	id: string;
 	label: string;
-	/** 0 = Monday … 6 = Sunday */
+	/** 0 = monday … 6 = sunday */
 	days: number[];
 	start: string;
 	end: string;
@@ -28,7 +28,7 @@ function minutesOf(hhmm: string): number {
 	return h * 60 + m;
 }
 
-/** Unix time of a wall-clock moment in `timeZone`. */
+/** unix time of a wall-clock moment in `timeZone`. */
 export function zonedTime(
 	year: number,
 	month: number,
@@ -37,7 +37,7 @@ export function zonedTime(
 	timeZone: string
 ): number {
 	const naive = Date.UTC(year, month - 1, day, 0, minutes) / 1000;
-	// Second pass corrects for an offset change between the guess and the target (DST days).
+	// second pass corrects for an offset change between the guess and the target (DST days).
 	const first = naive - utcOffset(naive, timeZone);
 	return naive - utcOffset(first, timeZone);
 }
@@ -53,7 +53,7 @@ export function occurrencesBetween(
 	let endMin = minutesOf(activity.end);
 	if (endMin <= startMin) endMin += 24 * 60;
 
-	// Start a day early so a slot that began yesterday and is still running is included.
+	// start a day early so a slot that began yesterday and is still running is included.
 	for (let t = from - DAY; t < to + DAY; t += DAY) {
 		const d = localTime(t, timeZone);
 		if (!activity.days.includes(d.weekday)) continue;

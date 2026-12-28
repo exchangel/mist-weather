@@ -41,8 +41,8 @@ function lookup(dict: Dict, key: string): string | Dict | undefined {
 type Params = Record<string, string | number>;
 
 /**
- * Translates a dotted key. A node with `one`/`other` children is a plural form chosen by
- * `params.count`. Falls back to English, then to the key itself so gaps are visible.
+ * translates a dotted key. a node with `one`/`other` children is a plural form chosen by
+ * `params.count`. falls back to english, then to the key itself so gaps are visible.
  */
 export function t(key: string, params: Params = {}): string {
 	let node = lookup(DICTS[current], key) ?? lookup(DICTS.en, key);

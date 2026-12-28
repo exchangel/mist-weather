@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { clearPageRequest, pager, PAGES } from '#lib/state/pager.svelte.ts';
 
@@ -8,9 +8,12 @@
 
 	let track: HTMLDivElement;
 
-	function scrollToPage(i: number) {
-		track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+	function scrollToPage(i: number, smooth = true) {
+		track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? 'smooth' : 'instant' });
 	}
+
+	// back from the settings: open the page that was open before
+	onMount(() => scrollToPage(pager.current, false));
 
 	$effect(() => {
 		const observer = new IntersectionObserver(
@@ -48,16 +51,6 @@
 	{/each}
 </div>
 
-<nav class="dots glass" aria-label={t('pages.nav')}>
-	{#each PAGES as name, i (name)}
-		<button
-			aria-label={t(`pages.${name}`)}
-			aria-current={pager.current === i ? 'page' : undefined}
-			onclick={() => scrollToPage(i)}
-		></button>
-	{/each}
-</nav>
-
 <style>
 	.track {
 		display: flex;
@@ -82,54 +75,23 @@
 		overscroll-behavior-y: contain;
 	}
 
+	/* one column on a phone, two or three next to each other on a wide screen */
 	.column {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 14px;
-		max-width: 560px;
+		columns: 3 340px;
+		column-gap: 14px;
+		max-width: 1240px;
 		margin: 0 auto;
-		padding: calc(env(safe-area-inset-top) + 74px) var(--gutter)
-			calc(env(safe-area-inset-bottom) + 72px);
+		padding: calc(var(--bar) + 16px) var(--gutter)
+			calc(var(--menu) + env(safe-area-inset-bottom) + 14px);
 	}
 
-	.dots {
-		position: fixed;
-		left: 50%;
-		bottom: calc(env(safe-area-inset-bottom) + 14px);
-		display: flex;
-		gap: 4px;
-		padding: 6px 8px;
-		border-radius: 999px;
-		transform: translateX(-50%);
+	.column > :global(*) {
+		margin-bottom: 14px;
+		break-inside: avoid;
 	}
 
-	.dots button {
-		width: 28px;
-		height: 28px;
-		padding: 0;
-		border: 0;
-		background: none;
-		cursor: pointer;
-	}
-
-	.dots button::after {
-		content: '';
-		display: block;
-		width: 8px;
-		height: 8px;
-		margin: auto;
-		border-radius: 50%;
-		background: var(--ink-faint);
-		opacity: 0.5;
-		transition:
-			width 0.2s,
-			opacity 0.2s;
-	}
-
-	.dots button[aria-current='page']::after {
-		width: 20px;
-		border-radius: 4px;
-		background: var(--accent);
-		opacity: 1;
+	.column > :global(h1),
+	.column > :global(p) {
+		column-span: all;
 	}
 </style>

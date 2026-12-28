@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { encryptPayload, fromBase64Url, toBase64Url, vapidAuthorization } from './push';
 
-// RFC 8291 section 5 and appendix A.
+// RFC 8291 section 5 and appendix a.
 const RFC = {
 	plaintext: 'V2hlbiBJIGdyb3cgdXAsIEkgd2FudCB0byBiZSBhIHdhdGVybWVsb24',
 	asPublic:

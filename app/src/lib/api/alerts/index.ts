@@ -4,7 +4,7 @@ import type { OfficialAlert } from './types';
 export type { OfficialAlert, Severity } from './types';
 export { SEVERITIES, severityRank } from './types';
 
-/** MGM has no open warning feed, so Turkish locations link to its warning map instead. */
+/** MGM has no open warning feed, so turkish locations link to its warning map instead. */
 export const EXTERNAL_ALERT_PAGES: Record<string, { name: string; url: string }> = {
 	TR: { name: 'MGM Meteouyarı', url: 'https://www.mgm.gov.tr/meteouyari/' }
 };

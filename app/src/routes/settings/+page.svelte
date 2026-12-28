@@ -16,7 +16,6 @@
 	} from '#lib/state/places.svelte.ts';
 	import { applyLanguage, settings } from '#lib/state/settings.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
-	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import PlaceSearch from '#lib/ui/PlaceSearch.svelte';
 	import ActivityEditor from '#lib/ui/settings/ActivityEditor.svelte';
 
@@ -79,9 +78,9 @@
 </script>
 
 <main>
-	<PageHeader title={t('nav.settings')} />
+	<h1>{t('nav.settings')}</h1>
 
-	<section class="glass tray">
+	<section class="card">
 		<h2>{t('settings.language')}</h2>
 		<select
 			value={settings.language ?? 'device'}
@@ -95,7 +94,7 @@
 		</select>
 	</section>
 
-	<section class="glass tray" id="places">
+	<section class="card" id="places">
 		<h2>{t('places.title')}</h2>
 		<ul class="list">
 			{#each places.list as p (p.id)}
@@ -110,7 +109,7 @@
 							}}
 						>
 							<input bind:value={renameValue} aria-label={t('places.rename')} maxlength="40" />
-							<button class="pill" type="submit">{t('common.save')}</button>
+							<button class="btn ghost" type="submit">{t('common.save')}</button>
 						</form>
 					{:else}
 						<label class="choice">
@@ -120,8 +119,10 @@
 								checked={p.id === place?.id}
 								onchange={() => selectPlace(p.id)}
 							/>
-							<span>{placeName(p)}</span>
-							{#if p.region && !p.gps}<span class="faint">{p.region}</span>{/if}
+							<span>
+								{placeName(p)}
+								{#if p.region && !p.gps}<span class="small">{p.region}</span>{/if}
+							</span>
 						</label>
 						<div class="row-actions">
 							{#if !p.gps}
@@ -151,24 +152,24 @@
 		{#if adding}
 			<PlaceSearch onDone={() => (adding = false)} />
 		{:else}
-			<button class="pill" onclick={() => (adding = true)}>
+			<button class="btn ghost" onclick={() => (adding = true)}>
 				<Icon name="plus" size={18} />{t('places.add')}
 			</button>
 		{/if}
 	</section>
 
-	<section class="glass tray">
+	<section class="card">
 		<h2>{t('settings.detailsPage')}</h2>
 		<label class="toggle">
 			<input type="checkbox" bind:checked={settings.showAllCards} />
 			<span>{t('settings.showAllCards')}</span>
 		</label>
-		<p class="faint">{t('settings.showAllCardsHint')}</p>
+		<p class="small">{t('settings.showAllCardsHint')}</p>
 	</section>
 
-	<section class="glass tray" id="activities">
+	<section class="card" id="activities">
 		<h2>{t('activities.title')}</h2>
-		<p class="faint">{t('activities.intro')}</p>
+		<p class="small">{t('activities.intro')}</p>
 		<ul class="list">
 			{#each settings.activities as a (a.id)}
 				<li>
@@ -177,7 +178,7 @@
 					{:else}
 						<div class="activity">
 							<strong>{a.label}</strong>
-							<span class="muted num">
+							<span class="muted">
 								{a.days.map((d) => weekdayNames()[d]).join(', ')}, {a.start}–{a.end}
 							</span>
 						</div>
@@ -205,19 +206,19 @@
 		{#if editing && !settings.activities.some((a) => a.id === editing?.id)}
 			<ActivityEditor activity={editing} onSave={saveActivity} onCancel={() => (editing = null)} />
 		{:else if !editing}
-			<button class="pill" onclick={() => (editing = newActivity())}>
+			<button class="btn ghost" onclick={() => (editing = newActivity())}>
 				<Icon name="plus" size={18} />{t('activities.add')}
 			</button>
 		{/if}
 	</section>
 
-	<section class="glass tray" id="notifications">
+	<section class="card" id="notifications">
 		<h2>{t('notifications.title')}</h2>
 		{#if support === 'ready'}
 			<p class="muted">{t('notifications.intro')}</p>
 			<button
-				class="pill"
-				class:primary={!settings.notifications}
+				class="btn"
+				class:ghost={settings.notifications}
 				onclick={togglePush}
 				disabled={pushBusy}
 			>
@@ -234,7 +235,7 @@
 					</select>
 				</label>
 			{/if}
-			<p class="faint">{t('notifications.placeNote')}</p>
+			<p class="small">{t('notifications.placeNote')}</p>
 		{:else if support === 'needsInstall'}
 			<p>{t('notifications.installIntro')}</p>
 			<ol class="steps">
@@ -253,31 +254,9 @@
 </main>
 
 <style>
-	main {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 14px;
-		max-width: 560px;
-		margin: 0 auto;
-		padding: calc(env(safe-area-inset-top) + 72px) var(--gutter)
-			calc(env(safe-area-inset-bottom) + 32px);
-	}
-
-	.tray {
-		display: grid;
-		gap: 12px;
-		padding: 14px 16px;
-		scroll-margin-top: 12px;
-	}
-
-	select,
-	input:not([type='radio'], [type='checkbox']) {
-		min-height: 42px;
-		padding: 0 12px;
-		border: 1px solid var(--glass-edge);
-		border-radius: 12px;
-		background: var(--field);
-		box-shadow: inset 0 2px 6px rgb(0 40 80 / 0.2);
+	.btn {
+		justify-self: start;
+		gap: 8px;
 	}
 
 	label {
@@ -285,53 +264,48 @@
 		gap: 4px;
 	}
 
-	.list {
-		display: grid;
-		gap: 6px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
 	.list li {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 8px;
+		min-height: 52px;
+		border-top: 1px solid var(--line);
 	}
 
 	.list li:has(form) {
 		display: block;
+		padding: 10px 0;
 	}
 
 	.choice {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 4px 10px;
 		flex: 1;
+		align-items: center;
+		gap: 0 10px;
+		min-width: 0;
+		overflow-wrap: anywhere;
 		cursor: pointer;
+	}
+
+	.choice input {
+		flex: none;
+		width: 18px;
+		min-height: 0;
+		height: 18px;
+		margin: 0;
+		accent-color: var(--accent);
 	}
 
 	.activity {
 		display: grid;
 		flex: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.row-actions {
 		display: flex;
-	}
-
-	.icon-btn {
-		display: grid;
-		place-items: center;
-		width: 40px;
-		height: 40px;
-		border: 0;
-		border-radius: 50%;
-		background: none;
-		color: var(--ink-soft);
-		cursor: pointer;
 	}
 
 	.rename {
@@ -339,20 +313,11 @@
 		gap: 8px;
 	}
 
-	.rename input {
-		flex: 1;
-	}
-
 	.toggle {
 		display: flex;
 		align-items: center;
 		gap: 10px;
-	}
-
-	.toggle input {
-		width: 20px;
-		height: 20px;
-		accent-color: var(--accent);
+		min-height: 44px;
 	}
 
 	.steps {
@@ -362,13 +327,5 @@
 
 	.warn {
 		color: var(--warn);
-	}
-
-	.pill {
-		justify-self: start;
-	}
-
-	.foot {
-		padding: 0 4px;
 	}
 </style>

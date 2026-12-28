@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { calendarSlot, localTime, utcOffset } from './time';
 
 it('reads wall-clock time in a zone', () => {
-	// 2024-07-01T10:00Z is noon in Berlin (CEST) and 13:00 in Istanbul.
+	// 2024-07-01T10:00Z is noon in berlin (CEST) and 13:00 in istanbul.
 	const t = Date.UTC(2024, 6, 1, 10) / 1000;
 	expect(localTime(t, 'Europe/Berlin')).toMatchObject({ hour: 12, day: 1, month: 7, weekday: 0 });
 	expect(localTime(t, 'Europe/Istanbul').hour).toBe(13);

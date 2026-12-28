@@ -28,7 +28,7 @@ describe('percentiles', () => {
 
 	it('builds a table from neighbouring days and classifies values', () => {
 		const buckets: number[][] = Array.from({ length: DAYS * HOURS }, () => []);
-		// Values 0..99 at noon on day 100 only; neighbours within ±7 days see them too.
+		// values 0..99 at noon on day 100 only; neighbours within ±7 days see them too.
 		for (let v = 0; v < 100; v++) buckets[100 * HOURS + 12].push(v);
 		const table = buildTable(buckets);
 

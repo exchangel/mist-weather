@@ -21,7 +21,7 @@
 	</button>
 
 	{#if open}
-		<ul id="place-list" class="glass list">
+		<ul id="place-list" class="places">
 			{#each places.list as place (place.id)}
 				<li>
 					<button
@@ -32,7 +32,7 @@
 						}}
 					>
 						{placeName(place)}
-						{#if place.region && !place.gps}<span class="faint">{place.region}</span>{/if}
+						{#if place.region && !place.gps}<span class="small">{place.region}</span>{/if}
 					</button>
 				</li>
 			{/each}
@@ -44,23 +44,23 @@
 <style>
 	.switcher {
 		position: relative;
-		flex: 1;
 		min-width: 0;
+		padding-left: 10px;
+		border-left: 1px solid var(--line);
 	}
 
 	.current {
 		display: flex;
 		align-items: center;
-		gap: 6px;
+		gap: 4px;
 		max-width: 100%;
-		padding: 6px 4px;
+		min-height: 44px;
+		padding: 0;
 		border: 0;
 		background: none;
-		font-family: var(--font-brand);
-		font-size: 1.3rem;
-		font-weight: 700;
-		line-height: 1;
-		text-shadow: inherit;
+		color: inherit;
+		font: 600 18px/1.1 var(--head);
+		letter-spacing: -0.02em;
 		cursor: pointer;
 	}
 
@@ -80,45 +80,57 @@
 		stroke-linejoin: round;
 	}
 
-	.chev {
-		transition: transform 0.2s;
-	}
-
 	.chev.open {
 		transform: rotate(180deg);
 	}
 
-	.list {
+	.places {
 		position: absolute;
-		z-index: 10;
 		top: calc(100% + 6px);
 		left: 0;
-		min-width: 240px;
+		width: 260px;
+		max-height: 60dvh;
 		margin: 0;
-		padding: 8px;
+		padding: 0;
+		overflow-y: auto;
 		list-style: none;
-		border: 1px solid var(--glass-edge);
-		border-radius: var(--radius-inner);
-		background: var(--glass-solid);
-		box-shadow: var(--glass-shadow);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--surface);
 	}
 
-	.list button,
-	.list a {
+	li + li {
+		border-top: 1px solid var(--line);
+	}
+
+	li button,
+	li a {
 		display: flex;
 		flex-direction: column;
+		justify-content: center;
 		width: 100%;
-		padding: 10px 12px;
+		min-height: 48px;
+		padding: 8px 14px;
 		border: 0;
-		border-radius: 10px;
 		background: none;
+		color: inherit;
+		font: inherit;
 		text-align: left;
-		text-decoration: none;
 		cursor: pointer;
 	}
 
-	.list button[aria-current='true'] {
-		background: var(--band);
-		font-weight: 600;
+	li button[aria-current='true'] {
+		background: var(--pastel);
+	}
+
+	/* the list would run over the edge of a small phone */
+	@media (max-width: 420px) {
+		.places {
+			position: fixed;
+			top: calc(var(--bar) + 6px);
+			left: var(--gutter);
+			right: var(--gutter);
+			width: auto;
+		}
 	}
 </style>

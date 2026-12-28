@@ -67,7 +67,7 @@ export function duration(seconds: number): string {
 }
 
 export function weekdayNames(): string[] {
-	// 2024-01-01 was a Monday.
+	// 2024-01-01 was a monday.
 	return Array.from({ length: 7 }, (_, i) =>
 		new Intl.DateTimeFormat(i18n.language, { weekday: 'short', timeZone: 'UTC' }).format(
 			Date.UTC(2024, 0, 1 + i)

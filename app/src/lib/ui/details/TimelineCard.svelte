@@ -26,7 +26,7 @@
 		now: number;
 	} = $props();
 
-	// One hour is enough to read conditions; drag along the chart to move it.
+	// one hour is enough to read conditions; drag along the chart to move it.
 	const HOURS = 1;
 	const LIST_LIMIT = 4;
 
@@ -45,7 +45,7 @@
 	let day = $state(-1);
 	let windowStart = $state(-1);
 
-	// Start on today with the window at the current hour; the user takes over from there.
+	// start on today with the window at the current hour; the user takes over from there.
 	$effect.pre(() => {
 		if (day < 0 && nowIndex >= 0) {
 			day = today;
@@ -88,13 +88,13 @@
 	}
 </script>
 
-<section class="glass tray" id="timeline">
+<section class="card" id="timeline">
 	<h2>{t('timeline.title')}</h2>
 
-	<div class="chips" role="group" aria-label={t('timeline.day')}>
+	<div class="days" role="group" aria-label={t('timeline.day')}>
 		{#each days as d, n (d.time)}
 			{#if n >= today - 1 && d.start >= 0}
-				<button class="pill small" aria-pressed={n === day} onclick={() => selectDay(n)}>
+				<button class="day" aria-pressed={n === day} onclick={() => selectDay(n)}>
 					{dayLabel(n)}
 				</button>
 			{/if}
@@ -126,7 +126,7 @@
 			</h3>
 			<WindowReadout {summary} />
 			{#if !normals && normalsProgress !== null}
-				<p class="faint">
+				<p class="small">
 					{t('timeline.normalsLoading', { pct: Math.round(normalsProgress * 100) })}
 				</p>
 			{/if}
@@ -141,7 +141,7 @@
 					<li>
 						<button onclick={() => jumpTo(o)}>
 							<strong>{o.activity.label}</strong>
-							<span class="muted num">
+							<span class="muted">
 								{weekday(o.start, forecast.timezone)}
 								{clockTime(o.start, forecast.timezone)}–{clockTime(o.end, forecast.timezone)}
 							</span>
@@ -159,63 +159,60 @@
 </section>
 
 <style>
-	.tray {
+	.days {
 		display: grid;
-		gap: 12px;
-		padding: 14px 16px;
-	}
-
-	.chips {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 6px;
 	}
 
-	.pill.small {
-		min-height: 32px;
-		padding: 0 12px;
-		font-size: 0.9rem;
+	.day {
+		min-height: 44px;
+		padding: 0 2px;
+		border: var(--border);
+		border-radius: var(--radius);
+		background: none;
+		color: inherit;
+		font: 500 clamp(10px, 3.1vw, 12px) / 1.2 var(--text);
+		cursor: pointer;
+	}
+
+	.day[aria-pressed='true'] {
+		background: var(--pastel);
 	}
 
 	.readout {
 		display: grid;
 		gap: 10px;
 		padding-top: 12px;
-		border-top: 1px solid var(--hairline);
-	}
-
-	h3 {
-		font-size: 1rem;
+		border-top: 1px solid var(--line);
 	}
 
 	.activities {
 		padding-top: 12px;
-		border-top: 1px solid var(--hairline);
+		border-top: 1px solid var(--line);
 	}
 
 	.activities ul {
-		display: grid;
-		gap: 6px;
-		margin: 8px 0 0;
+		margin: 6px 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.activities button {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 8px;
+		align-items: center;
+		gap: 0 12px;
 		width: 100%;
-		padding: 10px 12px;
-		border: 1px solid var(--glass-edge);
-		border-radius: var(--radius-inner);
-		background: var(--band);
+		min-height: 48px;
+		padding: 6px 0;
+		border: 0;
+		border-top: 1px solid var(--line);
+		background: none;
+		color: inherit;
+		font: inherit;
 		text-align: left;
 		cursor: pointer;
-	}
-
-	.activities p {
-		margin-top: 6px;
 	}
 </style>

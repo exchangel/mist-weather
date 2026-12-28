@@ -1,6 +1,6 @@
 /**
- * Wind chill (JAG/TI, used by DWD and Environment Canada).
- * Only defined for T <= 10 °C and wind > 4.8 km/h; returns null outside that range.
+ * wind chill (JAG/TI, used by DWD and environment canada).
+ * only defined for T <= 10 °C and wind > 4.8 km/h; returns null outside that range.
  */
 export function windChill(t: number, windKmh: number): number | null {
 	if (t > 10 || windKmh <= 4.8) return null;

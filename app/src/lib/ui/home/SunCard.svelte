@@ -15,7 +15,7 @@
 
 	let { forecast, now }: { forecast: Forecast; now: number } = $props();
 
-	// Cloud forecasts are uncertain, so sunshine is shown in coarse steps rather than minutes.
+	// cloud forecasts are uncertain, so sunshine is shown in coarse steps rather than minutes.
 	const ROUND_TO_S = 15 * 60;
 
 	const d = $derived(forecast.daily);
@@ -36,15 +36,15 @@
 	const tierNames = ['none', 'little', 'some', 'plenty'] as const;
 </script>
 
-<section class="glass tray">
+<section class="card">
 	<div class="stats">
 		<div>
-			<span class="faint">{t('home.daylight')}</span>
-			<strong class="num">{duration(d.daylight[day])}</strong>
+			<span class="small">{t('home.daylight')}</span>
+			<strong>{duration(d.daylight[day])}</strong>
 		</div>
 		<div>
-			<span class="faint">{t('home.sunshine')}</span>
-			<strong class="num">
+			<span class="small">{t('home.sunshine')}</span>
+			<strong>
 				{sunshine > 0 ? t('home.about', { value: duration(sunshine) }) : t('home.noSun')}
 			</strong>
 		</div>
@@ -64,7 +64,7 @@
 				</li>
 			{/each}
 		</ol>
-		<div class="ends faint num" aria-hidden="true">
+		<div class="ends small" aria-hidden="true">
 			<span>{hour(hours[0].time, forecast.timezone)}</span>
 			<span>{hour(hours[hours.length - 1].time, forecast.timezone)}</span>
 		</div>
@@ -72,10 +72,6 @@
 </section>
 
 <style>
-	.tray {
-		padding: 14px 16px;
-	}
-
 	.stats {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
@@ -87,10 +83,10 @@
 		display: grid;
 	}
 
-	/* One line at any width keeps the card the same height every day. */
+	/* one line at any width keeps the card the same height every day. */
 	.stats strong {
-		font-size: clamp(0.95rem, 4.4vw, 1.15rem);
-		font-weight: 600;
+		font-size: 16px;
+		font-weight: 500;
 		white-space: nowrap;
 	}
 
@@ -105,29 +101,28 @@
 	.strip li {
 		flex: 1;
 		height: 18px;
-		border-radius: 4px;
+		border-radius: 3px;
 	}
 
 	.t0 {
-		background: rgb(255 255 255 / 0.16);
+		background: var(--line);
 	}
 
 	.t1 {
-		background: #f3ecd2;
+		background: light-dark(#f3ecd2, #5b553d);
 	}
 
 	.t2 {
-		background: #ffe6a6;
+		background: light-dark(#fbdd8c, #96803e);
 	}
 
 	.t3 {
-		background: #ffd877;
+		background: var(--sun);
 	}
 
 	.ends {
 		display: flex;
 		justify-content: space-between;
 		margin-top: 2px;
-		font-size: 0.8rem;
 	}
 </style>

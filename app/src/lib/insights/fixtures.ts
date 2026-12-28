@@ -2,7 +2,7 @@ import type { Forecast, HourlyField } from '../api/forecast';
 
 export const T0 = Date.UTC(2026, 0, 14) / 1000;
 
-/** A flat 3-day forecast starting at T0, with selected fields overridden per hour. */
+/** a flat 3-day forecast starting at T0, with selected fields overridden per hour. */
 export function forecastFixture(
 	overrides: Partial<Record<HourlyField, (hour: number) => number>> = {}
 ): Forecast {

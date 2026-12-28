@@ -6,8 +6,7 @@
 	},
 	"nav": {
 		"about": "Über mist",
-		"settings": "Einstellungen",
-		"back": "Zurück"
+		"settings": "Einstellungen"
 	},
 	"pages": {
 		"nav": "Seiten",
@@ -21,7 +20,7 @@
 		"hoursMinutes": "{h} Std. {m} Min."
 	},
 	"welcome": {
-		"intro": "Wetter so, wie es sich anfühlt, im Vergleich zu gestern. Wähle einen Ort, um zu starten."
+		"intro": "Sieh, wie sich das Wetter anfühlen wird, im Vergleich zu gestern. Wähle einen Ort."
 	},
 	"status": {
 		"loading": "Vorhersage wird geladen …",
@@ -149,23 +148,7 @@
 			"muggy": "schwül"
 		},
 		"indoorLabel": "relative Luftfeuchte drinnen",
-		"indoorIdeal": "angenehm: 40–60 %",
-		"tips": {
-			"dry": {
-				"title": "Gegen trockene Raumluft",
-				"1": "Räume auf 19–21° statt wärmer heizen; wärmere Luft wirkt trockener.",
-				"2": "Fünf Minuten stoßlüften statt Fenster gekippt lassen.",
-				"3": "Wäsche drinnen trocknen oder eine Schale Wasser auf die Heizung stellen.",
-				"4": "Pflanzen und ein Luftbefeuchter helfen; den Befeuchter oft reinigen."
-			},
-			"damp": {
-				"title": "Gegen feuchte Raumluft",
-				"1": "Mehrmals am Tag 5–10 Minuten stoßlüften.",
-				"2": "Beim Kochen Deckel nutzen und nach dem Duschen den Lüfter laufen lassen.",
-				"3": "Räume gleichmäßig heizen und Möbel ein paar Zentimeter von Außenwänden abrücken.",
-				"4": "Wäsche draußen oder in einem gut gelüfteten Raum trocknen."
-			}
-		}
+		"indoorIdeal": "angenehm: 40–60 %"
 	},
 	"details": {
 		"title": "Details"
@@ -267,7 +250,11 @@
 		"air": "Luft",
 		"ice": "Glättegefahr",
 		"climateIntro": "Für diese Jahreszeit hier:",
-		"yesterday": "Dieselben Stunden gestern: gefühlt {feels} Unterschied, {mm} mm, Böen bis {gusts} km/h."
+		"yesterday": {
+			"colder": "Gestern um diese Zeit fühlte es sich {n}° kälter an, mit {mm} mm Regen oder Schnee und Böen bis {gusts} km/h.",
+			"warmer": "Gestern um diese Zeit fühlte es sich {n}° wärmer an, mit {mm} mm Regen oder Schnee und Böen bis {gusts} km/h.",
+			"same": "Gestern um diese Zeit fühlte es sich gleich an, mit {mm} mm Regen oder Schnee und Böen bis {gusts} km/h."
+		}
 	},
 	"climate": {
 		"apparent": {
@@ -314,8 +301,7 @@
 		"snowDepth": "Schneehöhe",
 		"freezingLevel": "Nullgradgrenze",
 		"from": "ab {time}",
-		"noIce": "Keine Glättegefahr in den nächsten 24 Stunden.",
-		"caveat": "Modellwerte gelten für ein Gebietsmittel. Brücken, Schatten und Senken frieren zuerst."
+		"noIce": "Keine Glättegefahr in den nächsten 24 Stunden."
 	},
 	"ice": {
 		"freezingRain": "Gefrierender Regen",
@@ -353,8 +339,7 @@
 			"fair": "Wäsche trocknet langsam; dünne Stücke haben die besten Chancen.",
 			"good": "Wäsche trocknet über den Tag gut.",
 			"veryGood": "Trockene, bewegte Luft: Wäsche trocknet schnell."
-		},
-		"indoor": "Trocknen in der Wohnung erhöht die Raumfeuchte."
+		}
 	},
 	"settings": {
 		"language": "Sprache",
@@ -380,7 +365,7 @@
 		"unconfigured": "Benachrichtigungen sind in dieser Version nicht verfügbar."
 	},
 	"about": {
-		"intro": "mist zeigt das Wetter so, wie es sich anfühlt, vor allem im Vergleich zu gestern. Menschen spüren Veränderungen stärker als absolute Werte. Die App ist kostenlos, werbefrei und kommt ohne Konto aus.",
+		"intro": "mist zeigt, wie sich das Wetter anfühlen wird, vor allem im Vergleich zu gestern. Die App ist kostenlos, ohne Werbung und ohne Konto.",
 		"methodsTitle": "So funktioniert es",
 		"methods": {
 			"yesterday": {

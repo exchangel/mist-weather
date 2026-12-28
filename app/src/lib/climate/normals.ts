@@ -13,7 +13,7 @@ export type NormalsResponse =
 	| { type: 'done'; tables: NormalTables }
 	| { type: 'error'; message: string };
 
-// Bump when the table layout or reference period changes.
+// bump when the table layout or reference period changes.
 const VERSION = 1;
 
 function key(lat: number, lon: number): string {
@@ -24,7 +24,7 @@ export async function loadNormals(lat: number, lon: number): Promise<NormalTable
 	return get<NormalTables>(key(lat, lon));
 }
 
-/** Downloads 30 years of ERA5 once per location and keeps only the percentile tables. */
+/** downloads 30 years of ERA5 once per location and keeps only the percentile tables. */
 export function computeNormals(
 	lat: number,
 	lon: number,

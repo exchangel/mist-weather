@@ -2,22 +2,22 @@ name = "mist-push"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
 
-# Every 10 minutes: due activity notifications and new official warnings.
+# every 10 minutes: due activity notifications and new official warnings.
 [triggers]
 crons = ["*/10 * * * *"]
 
-# Request logs would contain IP addresses; the privacy notice promises none are kept.
+# request logs would contain IP addresses; the privacy notice promises none are kept.
 [observability]
 enabled = false
 
-# Workers Caching: GET answers of the weather API are kept as long as their Cache-Control says
-# (30 minutes for forecasts, 10 for warnings). Subscription calls are PUT/DELETE, never cached.
+# workers caching: GET answers of the weather API are kept as long as their cache-control says
+# (30 minutes for forecasts, 10 for warnings). subscription calls are PUT/DELETE, never cached.
 [cache]
 enabled = true
 
 [vars]
 APP_ORIGIN = "https://mist-weather.leventb151.workers.dev"
-# Other apps of mine that read /api/v1/ from a browser. Servers send no Origin and may always read.
+# other apps of mine that read /api/v1/ from a browser. servers send no origin and may always read.
 API_ORIGINS = "https://exchangel.github.io"
 VAPID_SUBJECT = "https://mist-weather.leventb151.workers.dev"
 

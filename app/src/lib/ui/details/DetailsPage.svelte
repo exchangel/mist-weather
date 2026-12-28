@@ -96,20 +96,9 @@
 	{/if}
 
 	{#if external}
-		<p class="external faint">
+		<p class="external small">
 			{t('alerts.external')}
 			<a href={external.url} target="_blank" rel="external noopener">{external.name}</a>
 		</p>
 	{/if}
 {/if}
-
-<style>
-	h1 {
-		padding: 6px 4px 0;
-		font-size: 1.25rem;
-	}
-
-	.external {
-		padding: 0 4px;
-	}
-</style>

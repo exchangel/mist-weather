@@ -7,11 +7,13 @@
 	import { activePlace, loadPlaces } from '#lib/state/places.svelte.ts';
 	import { loadSettings, saveSettings } from '#lib/state/settings.svelte.ts';
 	import { loadWeather, weather } from '#lib/state/weather.svelte.ts';
-	import { sceneAt } from '#lib/scenes.ts';
-	import Scene from '#lib/ui/Scene.svelte';
+	import { skyAt } from '#lib/sky.ts';
+	import TopBar from '#lib/ui/TopBar.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+	const REFRESH_MS = 5 * 60 * 1000;
+
 	let ready = $state(false);
 
 	onMount(() => {
@@ -22,7 +24,12 @@
 			if (document.visibilityState === 'visible' && place) void loadWeather(place, i18n.language);
 		};
 		document.addEventListener('visibilitychange', refresh);
+		window.addEventListener('online', refresh);
+		// an app left open for hours would show an old forecast
+		const timer = setInterval(refresh, REFRESH_MS);
 		return () => {
+			clearInterval(timer);
+			window.removeEventListener('online', refresh);
 			stopClock();
 			document.removeEventListener('visibilitychange', refresh);
 		};
@@ -30,6 +37,12 @@
 
 	$effect(() => {
 		if (ready) void saveSettings();
+	});
+
+	$effect(() => {
+		const sky = skyAt(weather.forecast, clock.now);
+		if (sky) document.documentElement.dataset.sky = sky;
+		else delete document.documentElement.dataset.sky;
 	});
 
 	watchPushPreferences();
@@ -44,8 +57,7 @@
 	<title>mist</title>
 </svelte:head>
 
-<Scene scene={sceneAt(weather.forecast, clock.now, activePlace()?.latitude ?? 50)} />
-
 {#if ready}
+	<TopBar />
 	{@render children()}
 {/if}

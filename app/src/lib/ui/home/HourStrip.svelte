@@ -23,7 +23,7 @@
 	const idx = $derived(
 		Array.from({ length: hours }, (_, k) => start + k).filter((i) => i < h.time.length)
 	);
-	const plotW = $derived(width - 16);
+	const plotW = $derived(width);
 	const col = $derived((plotW - LEFT) / idx.length);
 	const cx = (k: number) => LEFT + (k + 0.5) * col;
 
@@ -55,10 +55,10 @@
 	const sel = $derived(selected === null ? null : idx[selected]);
 </script>
 
-<section class="glass tray" aria-label={t('home.next24')}>
+<section class="card" aria-label={t('home.next24')}>
 	<div class="head">
 		<h2>{t('home.precipitation')}</h2>
-		<p class="faint num">
+		<p class="small">
 			{dry
 				? t('home.dryShort')
 				: t('home.precipSummary', { mm: number(totalPrecip, 1), chance: number(maxChance) })}
@@ -89,7 +89,7 @@
 				</text>
 			</svg>
 		{:else}
-			<!-- Same height as the bars, so the card does not jump between dry and wet days. -->
+			<!-- same height as the bars, so the card does not jump between dry and wet days. -->
 			<svg width={plotW} height={BAR_H} aria-hidden="true">
 				<line class="grid" x1={LEFT} x2={plotW} y1={barY(0)} y2={barY(0)} />
 				<text class="tick" x={LEFT - 4} y={barY(0) + 4}>0</text>
@@ -124,7 +124,7 @@
 			{/each}
 		</svg>
 
-		<div class="hits" style:left="{LEFT + 8}px">
+		<div class="hits" style:left="{LEFT}px">
 			{#each idx as i, k (i)}
 				<button
 					style:width="{col}px"
@@ -137,7 +137,7 @@
 	</div>
 
 	{#if sel !== null}
-		<p class="readout num">
+		<p class="readout">
 			<strong>{hour(h.time[sel], forecast.timezone)}:00</strong>
 			{t('home.readout', {
 				mm: number(h.precipitation[sel], 1),
@@ -147,7 +147,7 @@
 			})}
 		</p>
 	{:else}
-		<ul class="legend faint">
+		<ul class="legend small">
 			{#if !dry}
 				<li><i class="rain"></i>{t('home.rain')}</li>
 				{#if hasSnow}<li><i class="snow"></i>{t('home.snow')}</li>{/if}
@@ -159,12 +159,6 @@
 </section>
 
 <style>
-	.tray {
-		display: grid;
-		gap: 10px;
-		padding: 14px 16px;
-	}
-
 	.head {
 		display: grid;
 		gap: 2px;
@@ -181,16 +175,16 @@
 
 	.unit {
 		margin: -2px 0 4px;
-		color: var(--plate-soft);
+		color: var(--ink-soft);
 		font-size: 10px;
 	}
 
 	.grid {
-		stroke: var(--plate-grid);
+		stroke: var(--line);
 	}
 
 	.tick {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 10px;
 		text-anchor: end;
 	}
@@ -201,14 +195,14 @@
 	}
 
 	.tick.now {
-		fill: var(--plate-ink);
-		font-weight: 700;
+		fill: var(--ink);
+		font-weight: 500;
 	}
 
 	.value {
-		fill: var(--plate-ink);
+		fill: var(--ink);
 		font-size: 11px;
-		font-weight: 700;
+		font-weight: 500;
 		text-anchor: middle;
 	}
 
@@ -238,12 +232,12 @@
 
 	.peak {
 		fill: var(--series-3);
-		stroke: #fff;
+		stroke: var(--surface);
 		stroke-width: 2;
 	}
 
 	.cursor {
-		stroke: var(--plate-ink);
+		stroke: var(--ink);
 		stroke-opacity: 0.5;
 	}
 
@@ -264,7 +258,7 @@
 
 	.readout {
 		min-height: 24px;
-		font-size: 0.92rem;
+		font-size: 13px;
 	}
 
 	.legend {
@@ -287,7 +281,6 @@
 		width: 14px;
 		height: 4px;
 		border-radius: 2px;
-		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
 	}
 
 	i.rain {

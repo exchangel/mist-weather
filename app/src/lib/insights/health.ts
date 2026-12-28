@@ -8,7 +8,7 @@ export function uvCategory(uv: number): UvCategory {
 	return UV_CATEGORIES[UV_STEPS.filter((s) => uv >= s).length];
 }
 
-/** First and last hour (unix) with UV at or above the protection threshold, or null. */
+/** first and last hour (unix) with UV at or above the protection threshold, or null. */
 export function uvProtectionWindow(
 	times: number[],
 	uv: number[]
@@ -47,7 +47,7 @@ export interface PollenPeak {
 	level: PollenLevel;
 }
 
-/** Peak per pollen type over an index range, strongest relative to its scale first. */
+/** peak per pollen type over an index range, strongest relative to its scale first. */
 export function pollenPeaks(aq: AirQuality, from: number, to: number): PollenPeak[] {
 	return POLLEN_TYPES.map((type) => {
 		const values = aq[type].slice(from, to).filter(Number.isFinite);

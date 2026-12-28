@@ -1,6 +1,6 @@
 const HOUR = 3600;
 
-/** Index of the hour slot containing `t`, or -1 when outside the series. */
+/** index of the hour slot containing `t`, or -1 when outside the series. */
 export function hourIndex(times: number[], t: number): number {
 	if (times.length === 0 || t < times[0] || t >= times[times.length - 1] + HOUR) return -1;
 	return Math.min(times.length - 1, Math.floor((t - times[0]) / HOUR));

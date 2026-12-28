@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { degrees, duration, number, signedDegrees } from '#lib/format.ts';
+	import { degrees, duration, number } from '#lib/format.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { dewPointBand } from '#lib/physics/comfort.ts';
 	import type { WindowSummary } from '#lib/insights/windowSummary.ts';
@@ -9,11 +9,14 @@
 	const SUN_ROUND_MIN = 10;
 
 	const s = $derived(summary);
+	const sunMinutes = $derived(Math.round(s.sunshineMinutes / SUN_ROUND_MIN) * SUN_ROUND_MIN);
 	const bandLow = $derived(t(`comfort.${dewPointBand(s.dewPointMin)}`));
 	const bandHigh = $derived(t(`comfort.${dewPointBand(s.dewPointMax)}`));
 	const feelsDelta = $derived(
 		s.yesterday
-			? (s.apparentMin + s.apparentMax - s.yesterday.apparentMin - s.yesterday.apparentMax) / 2
+			? Math.round(
+					(s.apparentMin + s.apparentMax - s.yesterday.apparentMin - s.yesterday.apparentMax) / 2
+				)
 			: null
 	);
 </script>
@@ -21,7 +24,7 @@
 <dl class="readout">
 	<div>
 		<dt>{t('window.feelsLike')}</dt>
-		<dd class="num">
+		<dd>
 			{Math.round(s.apparentMin) === Math.round(s.apparentMax)
 				? degrees(s.apparentMin)
 				: `${degrees(s.apparentMin)} … ${degrees(s.apparentMax)}`}
@@ -29,11 +32,11 @@
 	</div>
 	<div>
 		<dt>{t('window.gusts')}</dt>
-		<dd class="num">{number(s.gustMax)} km/h</dd>
+		<dd>{number(s.gustMax)} km/h</dd>
 	</div>
 	<div>
 		<dt>{t('window.precipitation')}</dt>
-		<dd class="num">
+		<dd>
 			{t('window.precipValue', {
 				mm: number(s.precipitation, 1),
 				chance: number(s.precipitationProbability)
@@ -43,27 +46,25 @@
 	{#if s.snowfall > 0}
 		<div>
 			<dt>{t('window.snow')}</dt>
-			<dd class="num">{number(s.snowfall, 1)} cm</dd>
+			<dd>{number(s.snowfall, 1)} cm</dd>
 		</div>
 	{/if}
 	<div>
 		<dt>{t('window.sunshine')}</dt>
-		<dd class="num">
-			{t('home.about', {
-				value: duration(Math.round(s.sunshineMinutes / SUN_ROUND_MIN) * SUN_ROUND_MIN * 60)
-			})}
+		<dd>
+			{sunMinutes > 0 ? t('home.about', { value: duration(sunMinutes * 60) }) : t('home.noSun')}
 		</dd>
 	</div>
 	{#if s.uvMax >= 1}
 		<div>
 			<dt>{t('window.uv')}</dt>
-			<dd class="num">{number(s.uvMax)}</dd>
+			<dd>{number(s.uvMax)}</dd>
 		</div>
 	{/if}
 	{#if Number.isFinite(s.aqiMax)}
 		<div>
 			<dt>{t('window.aqi')}</dt>
-			<dd class="num">{number(s.aqiMax)}</dd>
+			<dd>{number(s.aqiMax)}</dd>
 		</div>
 	{/if}
 	<div>
@@ -92,8 +93,8 @@
 
 {#if feelsDelta !== null && s.yesterday}
 	<p class="line muted">
-		{t('window.yesterday', {
-			feels: signedDegrees(feelsDelta),
+		{t(`window.yesterday.${feelsDelta > 0 ? 'colder' : feelsDelta < 0 ? 'warmer' : 'same'}`, {
+			n: Math.abs(feelsDelta),
 			mm: number(s.yesterday.precipitation, 1),
 			gusts: number(s.yesterday.gustMax)
 		})}
@@ -103,26 +104,12 @@
 <style>
 	.readout {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
 		gap: 10px 16px;
 		margin: 0;
 	}
 
-	dt {
-		color: var(--ink-faint);
-		font-size: 0.85rem;
-	}
-
-	dd {
-		margin: 0;
-		font-weight: 600;
-	}
-
 	.warn dd {
 		color: var(--warn);
-	}
-
-	.line {
-		margin-top: 12px;
 	}
 </style>

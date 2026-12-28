@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { explainFeels, feelsParts } from './feelsLike';
 
 it('reproduces the Steadman formula used by Open-Meteo', () => {
-	// Dresden, 29 Nov 2026 12:00: 0.7 °C, 67 %, 3.0 m/s; Open-Meteo reported −3.6 °C.
+	// dresden, 29 nov 2026 12:00: 0.7 °C, 67 %, 3.0 m/s; open-meteo reported −3.6 °C.
 	const p = feelsParts(0.7, 67, 3.0 * 3.6);
 	expect(0.7 + p.wind + p.humidity).toBeCloseTo(-3.6, 0);
 	expect(p.wind).toBeCloseTo(-2.1, 1);

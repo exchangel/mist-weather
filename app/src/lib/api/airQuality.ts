@@ -16,7 +16,7 @@ export type AirQuality = { time: number[] } & Record<
 	number[]
 >;
 
-/** CAMS Europe; outside its domain every value is NaN. */
+/** CAMS europe; outside its domain every value is NaN. */
 export async function fetchAirQuality(lat: number, lon: number): Promise<AirQuality> {
 	const url =
 		'https://air-quality-api.open-meteo.com/v1/air-quality?' +

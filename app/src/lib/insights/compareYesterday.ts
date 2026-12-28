@@ -4,7 +4,7 @@ import { hourIndex, max, mean, slice, sum } from './series';
 
 const HOURS_PER_DAY = 24;
 
-/** Difference to the same hour yesterday, from the same model run (`past_days=1`). */
+/** difference to the same hour yesterday, from the same model run (`past_days=1`). */
 export function deltaToYesterday(f: Forecast, values: number[], now: number): number | null {
 	const i = hourIndex(f.hourly.time, now);
 	if (i < HOURS_PER_DAY) return null;
@@ -21,7 +21,7 @@ export interface Change {
 	delta: number;
 }
 
-/** The one or two most noticeable differences over the next few hours versus the same hours yesterday. */
+/** the one or two most noticeable differences over the next few hours versus the same hours yesterday. */
 export function notableChanges(f: Forecast, now: number, limit = 2): Change[] {
 	const i = hourIndex(f.hourly.time, now);
 	if (i < HOURS_PER_DAY) return [];

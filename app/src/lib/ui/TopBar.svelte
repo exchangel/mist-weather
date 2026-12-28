@@ -2,74 +2,63 @@
 	import { resolve } from '$app/paths';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { goToPage } from '#lib/state/pager.svelte.ts';
+	import { activePlace } from '#lib/state/places.svelte.ts';
 	import { weather } from '#lib/state/weather.svelte.ts';
-	import Bubble from './Bubble.svelte';
+	import Icon from './Icon.svelte';
 	import Logo from './Logo.svelte';
+	import Menu from './Menu.svelte';
 	import PlaceSwitcher from './PlaceSwitcher.svelte';
 
 	const alertCount = $derived(weather.alerts.length);
 </script>
 
-<header>
-	<div class="bar">
-		<!-- The app name doubles as the way to the about page. -->
-		<a class="brand press" href={resolve('/about')} aria-label={t('nav.about')}>
-			<Logo />
-		</a>
+<header class="top">
+	<a class="logo" href={resolve('/')} onclick={() => goToPage('home')}><Logo /></a>
+	{#if activePlace()}
 		<PlaceSwitcher />
-		<nav>
-			{#if alertCount > 0}
-				<Bubble
-					glyph="warning"
-					label={t('alerts.badge', { count: alertCount })}
-					onclick={() => goToPage('details', 'alerts')}
-				>
-					<span class="num">{alertCount}</span>
-				</Bubble>
-			{/if}
-			<Bubble glyph="settings" label={t('nav.settings')} href={resolve('/settings')} />
-		</nav>
-	</div>
+		{#if alertCount > 0}
+			<a
+				class="alerts"
+				href={resolve('/')}
+				aria-label={t('alerts.badge', { count: alertCount })}
+				onclick={() => goToPage('details', 'alerts')}
+			>
+				<Icon name="warning" size={18} />{alertCount}
+			</a>
+		{/if}
+		<Menu />
+	{/if}
+	<span class="version">mi 0.1</span>
 </header>
 
 <style>
-	/* Fixed, opaque bar covering the top edge. iOS 26 blurs the top of home-screen web apps
-	   unless it finds a solid fixed box there, so this bar must stay opaque. */
-	header {
+	/* fixed and opaque: ios blurs the top edge of home screen apps unless it finds
+	   a solid fixed box there. */
+	.top {
 		position: fixed;
-		top: 0;
-		left: 0;
-		right: 0;
-		z-index: 30;
-		padding: calc(env(safe-area-inset-top) + 6px) var(--gutter) 8px;
-		border-bottom: 1px solid rgb(255 255 255 / 0.2);
-		background: var(--bar);
-	}
-
-	.bar {
-		display: flex;
-		align-items: center;
+		inset: 0 0 auto;
 		gap: 10px;
-		max-width: 560px;
-		margin: 0 auto;
+		height: var(--bar);
+		padding-top: env(safe-area-inset-top);
 	}
 
-	/* Name and place share one typeface and size so they read as one line: "mist | Ankara". */
-	.brand {
-		display: flex;
-		flex: none;
-		align-items: center;
-		padding-right: 10px;
-		border-right: 1px solid var(--hairline);
-		color: inherit;
-		text-decoration: none;
-		transition: transform 0.25s var(--spring);
-	}
-
-	nav {
-		display: flex;
-		flex: none;
-		gap: 6px;
+	.version {
 		margin-left: auto;
+	}
+
+	.alerts {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		min-height: 44px;
+		color: var(--warn);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	@media (min-width: 820px) {
+		.version {
+			margin-left: 8px;
+		}
 	}
 </style>

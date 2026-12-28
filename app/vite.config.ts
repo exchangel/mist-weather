@@ -10,7 +10,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter(),
-			// Small stylesheets are cheaper inline than as render-blocking requests.
+			// small stylesheets are cheaper inline than as render-blocking requests.
 			inlineStyleThreshold: 8192
 		})
 	],

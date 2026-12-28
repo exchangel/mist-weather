@@ -79,7 +79,7 @@ export function parseSubscriber(body: unknown): Subscriber {
 		endpoint: sub.endpoint,
 		p256dh: sub.keys.p256dh,
 		auth: sub.keys.auth,
-		// The client already rounds; rounding again means precise positions never get stored.
+		// the client already rounds; rounding again means precise positions never get stored.
 		latitude: round(b.latitude),
 		longitude: round(b.longitude),
 		countryCode: b.countryCode,

@@ -11,7 +11,7 @@ const API_NAMES: Record<NormalVariable, string> = {
 
 export const NORMAL_FIRST_YEAR = 1995;
 export const NORMAL_LAST_YEAR = 2024;
-// Five-year chunks keep each ERA5 response small and fast; one 30-year request times out.
+// five-year chunks keep each ERA5 response small and fast; one 30-year request times out.
 const CHUNK_YEARS = 5;
 
 export type ArchiveChunk = { time: number[] } & Record<NormalVariable, (number | null)[]>;

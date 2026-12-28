@@ -16,7 +16,7 @@ interface RawAlert {
 	instruction_de: string | null;
 }
 
-/** DWD warnings via Bright Sky. DWD publishes German and English only. */
+/** DWD warnings via bright sky. DWD publishes german and english only. */
 export async function fetchBrightSkyAlerts(
 	lat: number,
 	lon: number,

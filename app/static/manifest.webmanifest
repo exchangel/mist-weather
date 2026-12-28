@@ -1,12 +1,12 @@
 {
 	"name": "mist",
 	"short_name": "mist",
-	"description": "Weather told by how it feels, compared with yesterday.",
+	"description": "How the weather will feel today, compared with yesterday.",
 	"start_url": "/",
 	"scope": "/",
 	"display": "standalone",
-	"background_color": "#2a73ab",
-	"theme_color": "#2a73ab",
+	"background_color": "#e9ece0",
+	"theme_color": "#e9ece0",
 	"icons": [
 		{
 			"src": "/icon-192.png",

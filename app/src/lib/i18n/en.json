@@ -6,8 +6,7 @@
 	},
 	"nav": {
 		"about": "About mist",
-		"settings": "Settings",
-		"back": "Back"
+		"settings": "Settings"
 	},
 	"pages": {
 		"nav": "Pages",
@@ -21,7 +20,7 @@
 		"hoursMinutes": "{h} h {m} min"
 	},
 	"welcome": {
-		"intro": "Weather told by how it feels, compared with yesterday. Choose a place to start."
+		"intro": "See how the weather will feel, compared with yesterday. Choose a place to start."
 	},
 	"status": {
 		"loading": "Loading the forecast…",
@@ -149,23 +148,7 @@
 			"muggy": "muggy"
 		},
 		"indoorLabel": "relative humidity indoors",
-		"indoorIdeal": "comfortable: 40–60 %",
-		"tips": {
-			"dry": {
-				"title": "Against dry indoor air",
-				"1": "Keep rooms at 19–21° rather than warmer; warmer air feels drier.",
-				"2": "Air out for five minutes with windows wide open instead of leaving them tilted.",
-				"3": "Dry laundry indoors or put a bowl of water on the radiator.",
-				"4": "Plants and a humidifier help; clean the humidifier often."
-			},
-			"damp": {
-				"title": "Against damp indoor air",
-				"1": "Air out with windows wide open for 5–10 minutes, several times a day.",
-				"2": "Use lids when cooking and run the fan after showering.",
-				"3": "Heat rooms evenly and keep furniture a few centimetres from outside walls.",
-				"4": "Dry laundry outside or in a well-ventilated room."
-			}
-		}
+		"indoorIdeal": "comfortable: 40–60 %"
 	},
 	"details": {
 		"title": "Details"
@@ -267,7 +250,11 @@
 		"air": "Air",
 		"ice": "Ice risk",
 		"climateIntro": "For this time of year here:",
-		"yesterday": "Same hours yesterday: felt {feels} different, {mm} mm, gusts up to {gusts} km/h."
+		"yesterday": {
+			"colder": "Yesterday at this time it felt {n}° colder, with {mm} mm of rain or snow and gusts up to {gusts} km/h.",
+			"warmer": "Yesterday at this time it felt {n}° warmer, with {mm} mm of rain or snow and gusts up to {gusts} km/h.",
+			"same": "Yesterday at this time it felt the same, with {mm} mm of rain or snow and gusts up to {gusts} km/h."
+		}
 	},
 	"climate": {
 		"apparent": {
@@ -314,8 +301,7 @@
 		"snowDepth": "Snow depth",
 		"freezingLevel": "Freezing level",
 		"from": "from {time}",
-		"noIce": "No ice risk in the next 24 hours.",
-		"caveat": "Model values describe an area average. Bridges, shade and hollows freeze first."
+		"noIce": "No ice risk in the next 24 hours."
 	},
 	"ice": {
 		"freezingRain": "Freezing rain",
@@ -353,8 +339,7 @@
 			"fair": "Laundry dries slowly; thin items have the best chance.",
 			"good": "Laundry dries well over the day.",
 			"veryGood": "Dry, moving air: laundry dries quickly."
-		},
-		"indoor": "Drying indoors adds moisture to the room."
+		}
 	},
 	"settings": {
 		"language": "Language",
@@ -380,7 +365,7 @@
 		"unconfigured": "Notifications aren't available in this build."
 	},
 	"about": {
-		"intro": "mist shows the weather the way it feels, mostly by comparing it with yesterday. People notice change more than absolute numbers. The app is free, has no ads and no accounts.",
+		"intro": "mist shows how the weather will feel, mostly by comparing it with yesterday. It is free, has no ads and needs no account.",
 		"methodsTitle": "How it works",
 		"methods": {
 			"yesterday": {

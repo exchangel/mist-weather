@@ -17,9 +17,9 @@
 	}: {
 		forecast: Forecast;
 		airQuality: AirQuality | null;
-		/** Index of the first hour shown. */
+		/** index of the first hour shown. */
 		dayStart: number;
-		/** Index of the first hour inside the selection window. */
+		/** index of the first hour inside the selection window. */
 		windowStart: number;
 		windowHours: number;
 		occurrences: Occurrence[];
@@ -28,6 +28,11 @@
 
 	const HOURS = 24;
 	const PANEL_H = 54;
+	const HEAD_H = 22;
+	const KEY_LINE_H = 16;
+	// the font is monospaced, so text widths can be counted
+	const LABEL_CHAR = 7.2;
+	const KEY_CHAR = 6.6;
 	const LEFT = 30;
 
 	let width = $state(320);
@@ -152,7 +157,28 @@
 		return offset >= 0 && offset < HOURS ? LEFT + offset * col : null;
 	});
 
-	const total = $derived(panels.length * (PANEL_H + 22));
+	const labelOf = (p: Panel) => p.label + (p.unit ? ` (${p.unit})` : '');
+
+	// where each panel starts. its colour key gets a line of its own if the label needs the room.
+	const layout = $derived.by(() => {
+		let top = 0;
+		return panels.map((p) => {
+			const named = p.series.filter((s) => s.key);
+			const widths = named.map((s) => (s.key.length + 3) * KEY_CHAR);
+			const keyWidth = widths.reduce((a, b) => a + b, 0);
+			const ownLine = labelOf(p).length * LABEL_CHAR + keyWidth > plotW;
+			let x = ownLine ? LEFT : width - keyWidth + KEY_CHAR;
+			const keys = named.map((s, m) => {
+				const at = x;
+				x += widths[m];
+				return { ...s, x: at };
+			});
+			const y = top + HEAD_H - 6 + (ownLine ? KEY_LINE_H : 0);
+			top = y + PANEL_H + 6;
+			return { y, labelY: ownLine ? -4 - KEY_LINE_H : -4, keys };
+		});
+	});
+	const total = $derived(layout.length ? layout[layout.length - 1].y + PANEL_H + 6 : 0);
 	const winK = $derived(windowStart - dayStart);
 	const bands = $derived(
 		occurrences
@@ -213,10 +239,10 @@
 
 		{#each panels as p, n (p.id)}
 			{@const s = scale(p)}
-			<g transform="translate(0 {n * (PANEL_H + 22) + 16})">
-				<text class="label" x={LEFT} y="-4">{p.label}{p.unit ? ` (${p.unit})` : ''}</text>
-				{#each p.series.filter((x) => x.key) as series, m (series.key)}
-					<text class="key" x={width - 4 - (p.series.length - 1 - m) * 74} y="-4">
+			<g transform="translate(0 {layout[n].y})">
+				<text class="label" x={LEFT} y={layout[n].labelY}>{labelOf(p)}</text>
+				{#each layout[n].keys as series (series.key)}
+					<text class="key" x={series.x} y="-4">
 						<tspan class="dot {series.cls}">■</tspan>
 						{series.key}
 					</text>
@@ -275,7 +301,7 @@
 
 <style>
 	.timeline {
-		/* Horizontal drags move the window; vertical ones still scroll the page. */
+		/* horizontal drags move the window; vertical ones still scroll the page. */
 		touch-action: pan-y;
 		user-select: none;
 		cursor: ew-resize;
@@ -287,23 +313,22 @@
 	}
 
 	.label {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 12px;
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	.key {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 11px;
-		text-anchor: end;
 	}
 
 	.grid {
-		stroke: var(--plate-grid);
+		stroke: var(--line);
 	}
 
 	.tick {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 10px;
 		text-anchor: end;
 	}
@@ -314,7 +339,7 @@
 	}
 
 	.zero {
-		stroke: var(--plate-soft);
+		stroke: var(--ink-soft);
 		stroke-opacity: 0.45;
 	}
 
@@ -323,15 +348,15 @@
 	}
 
 	.now {
-		stroke: var(--plate-ink);
+		stroke: var(--ink);
 		stroke-width: 1.5;
 		stroke-dasharray: 2 3;
 	}
 
 	.now-label {
-		fill: var(--plate-ink);
+		fill: var(--ink);
 		font-size: 11px;
-		font-weight: 700;
+		font-weight: 500;
 		text-anchor: middle;
 	}
 
@@ -371,13 +396,13 @@
 	}
 
 	.activity {
-		fill: rgb(255 255 255 / 0.1);
+		fill: var(--pastel);
+		fill-opacity: 0.6;
 	}
 
 	.activity-label {
-		fill: var(--series-1);
+		fill: var(--ink);
 		font-size: 10px;
-		font-weight: 600;
 	}
 
 	.window {

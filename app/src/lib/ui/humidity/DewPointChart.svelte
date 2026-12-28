@@ -11,7 +11,7 @@
 		hours = 48
 	}: { forecast: Forecast; start: number; hours?: number } = $props();
 
-	// A spread this small means fog, dew or frost can form.
+	// a spread this small means fog, dew or frost can form.
 	const NEAR_SATURATION = 2;
 	const H = 190;
 	const PAD = { top: 8, right: 8, bottom: 22, left: 30 };
@@ -50,7 +50,7 @@
 	);
 
 	function pick(event: MouseEvent) {
-		// Measure the inner element: the plate's own padding is not part of the plot.
+		// measure the inner element: the plate's own padding is not part of the plot.
 		const rect = (event.currentTarget as HTMLElement).firstElementChild!.getBoundingClientRect();
 		const k = Math.floor((event.clientX - rect.left - PAD.left) / col);
 		selected = k >= 0 && k < idx.length && k !== selected ? k : null;
@@ -120,10 +120,12 @@
 						y1={PAD.top}
 						y2={H - PAD.bottom}
 					/>
-					<text class="tick x day-name" x={x(k)} y={H - 6}>
-						{weekday(h.time[i], forecast.timezone)}
-					</text>
-				{:else if k > 2 && Number(hr) % 6 === 0}
+					{#if x(k) - x(0) > 36}
+						<text class="tick x day-name" x={x(k)} y={H - 6}>
+							{weekday(h.time[i], forecast.timezone)}
+						</text>
+					{/if}
+				{:else if x(k) - x(0) > 28 && Number(hr) % 6 === 0}
 					<text class="tick x" x={x(k)} y={H - 6}>{hr}</text>
 				{/if}
 			{/each}
@@ -151,7 +153,7 @@
 <div class="foot">
 	{#if selected !== null}
 		{@const i = idx[selected]}
-		<p class="num">
+		<p>
 			<strong>
 				{weekday(h.time[i], forecast.timezone)}
 				{hour(h.time[i], forecast.timezone)}:00
@@ -163,7 +165,7 @@
 			})}
 		</p>
 	{:else}
-		<ul class="legend faint">
+		<ul class="legend small">
 			<li><i class="temp"></i>{t('humidity.temperature')}</li>
 			<li><i class="dew"></i>{t('humidity.dewPoint')}</li>
 			<li><i class="near"></i>{t('humidity.nearSaturation')}</li>
@@ -182,17 +184,17 @@
 	}
 
 	.grid {
-		stroke: var(--plate-grid);
+		stroke: var(--line);
 	}
 
 	.day {
-		stroke: var(--plate-soft);
+		stroke: var(--ink-soft);
 		stroke-dasharray: 2 3;
 		stroke-opacity: 0.6;
 	}
 
 	.tick {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 11px;
 		text-anchor: end;
 	}
@@ -202,20 +204,20 @@
 	}
 
 	.day-name {
-		font-weight: 700;
+		font-weight: 500;
 	}
 
 	.band {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		font-size: 11px;
 		text-anchor: end;
 	}
 
 	rect.near,
 	i.near {
-		fill: var(--plate-soft);
+		fill: var(--ink-soft);
 		fill-opacity: 0.14;
-		background: rgb(255 255 255 / 0.25);
+		background: var(--line);
 	}
 
 	path {
@@ -235,23 +237,23 @@
 	}
 
 	circle {
-		fill: #fff;
+		fill: var(--surface);
 		stroke-width: 2;
 	}
 
 	.label {
-		fill: var(--plate-ink);
+		fill: var(--ink);
 		font-size: 11px;
-		font-weight: 700;
+		font-weight: 500;
 	}
 
 	.now {
-		fill: var(--plate-ink);
-		font-weight: 700;
+		fill: var(--ink);
+		font-weight: 500;
 	}
 
 	.cursor {
-		stroke: var(--plate-soft);
+		stroke: var(--ink-soft);
 	}
 
 	i.temp {
@@ -265,7 +267,7 @@
 	.foot {
 		min-height: 26px;
 		margin-top: 6px;
-		font-size: 0.92rem;
+		font-size: 13px;
 	}
 
 	.legend {

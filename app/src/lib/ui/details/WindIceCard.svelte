@@ -15,7 +15,7 @@
 	const chill = $derived(windChill(h.temperature[start], h.windSpeed[start]));
 	const gustMax = $derived(max(h.windGusts.slice(start, start + AHEAD)));
 
-	// First hour each risk appears within the next day.
+	// first hour each risk appears within the next day.
 	const risks = $derived.by(() => {
 		const first: [IceRisk, number][] = [];
 		for (let i = start; i < Math.min(start + AHEAD, h.time.length); i++) {
@@ -27,39 +27,39 @@
 	});
 </script>
 
-<section class="glass tray">
+<section class="card">
 	<h2>{t('windIce.title')}</h2>
 	<dl>
 		<div>
-			<dt class="faint">{t('windIce.wind')}</dt>
-			<dd class="num">
+			<dt class="small">{t('windIce.wind')}</dt>
+			<dd>
 				{number(h.windSpeed[start])} km/h {t(`compass.${compassPoint(h.windDirection[start])}`)}
 			</dd>
 		</div>
 		<div>
-			<dt class="faint">{t('windIce.gusts')}</dt>
-			<dd class="num">{number(h.windGusts[start])} km/h</dd>
+			<dt class="small">{t('windIce.gusts')}</dt>
+			<dd>{number(h.windGusts[start])} km/h</dd>
 		</div>
 		<div>
-			<dt class="faint">{t('windIce.gustsToday')}</dt>
-			<dd class="num">{number(gustMax)} km/h</dd>
+			<dt class="small">{t('windIce.gustsToday')}</dt>
+			<dd>{number(gustMax)} km/h</dd>
 		</div>
 		{#if chill !== null}
 			<div>
-				<dt class="faint">{t('windIce.chill')}</dt>
-				<dd class="num">{degrees(chill)}</dd>
+				<dt class="small">{t('windIce.chill')}</dt>
+				<dd>{degrees(chill)}</dd>
 			</div>
 		{/if}
 		{#if h.snowDepth[start] > 0}
 			<div>
-				<dt class="faint">{t('windIce.snowDepth')}</dt>
-				<dd class="num">{number(h.snowDepth[start] * 100)} cm</dd>
+				<dt class="small">{t('windIce.snowDepth')}</dt>
+				<dd>{number(h.snowDepth[start] * 100)} cm</dd>
 			</div>
 		{/if}
 		{#if Number.isFinite(h.freezingLevel[start])}
 			<div>
-				<dt class="faint">{t('windIce.freezingLevel')}</dt>
-				<dd class="num">{number(Math.round(h.freezingLevel[start] / 50) * 50)} m</dd>
+				<dt class="small">{t('windIce.freezingLevel')}</dt>
+				<dd>{number(Math.round(h.freezingLevel[start] / 50) * 50)} m</dd>
 			</div>
 		{/if}
 	</dl>
@@ -69,7 +69,7 @@
 			{#each risks as [risk, time] (risk)}
 				<li>
 					<strong>{t(`ice.${risk}`)}</strong>
-					<span class="num">
+					<span>
 						{t('windIce.from', {
 							time: `${weekday(time, forecast.timezone)} ${clock(time, forecast.timezone)}`
 						})}
@@ -78,19 +78,12 @@
 				</li>
 			{/each}
 		</ul>
-		<p class="faint">{t('windIce.caveat')}</p>
 	{:else}
 		<p class="muted">{t('windIce.noIce')}</p>
 	{/if}
 </section>
 
 <style>
-	.tray {
-		display: grid;
-		gap: 12px;
-		padding: 14px 16px;
-	}
-
 	dl {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -98,28 +91,14 @@
 		margin: 0;
 	}
 
-	dd {
-		margin: 0;
-		font-weight: 600;
-	}
-
 	.risks {
-		display: grid;
-		gap: 8px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.risks li {
-		padding: 10px 12px;
-		border-left: 4px solid var(--series-3);
-		border-radius: var(--radius-inner);
-		background: var(--band);
-	}
-
-	.risks span {
-		margin-left: 6px;
-		color: var(--ink-soft);
+		padding: 10px 0;
+		border-top: 1px solid var(--line);
 	}
 </style>

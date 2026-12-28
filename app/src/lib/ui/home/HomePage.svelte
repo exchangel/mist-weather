@@ -11,7 +11,7 @@
 	let { forecast, now }: { forecast: Forecast; now: number } = $props();
 
 	const i = $derived(hourIndex(forecast.hourly.time, now));
-	// The card above already compares the felt temperature, so this line names other changes.
+	// the card above already compares the felt temperature, so this line names other changes.
 	const changes = $derived(
 		notableChanges(forecast, now, 3)
 			.filter((c) => c.kind !== 'apparent')

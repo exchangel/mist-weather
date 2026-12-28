@@ -12,7 +12,7 @@ export interface IceConditions {
 	windSpeed: number;
 }
 
-/** Risks, not verdicts: model values are area averages and bridges or shade run colder. */
+/** risks, not verdicts: model values are area averages and bridges or shade run colder. */
 export function iceRisks(c: IceConditions): IceRisk[] {
 	if (!(c.surfaceTemperature <= 0)) return [];
 	const risks: IceRisk[] = [];

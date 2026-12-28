@@ -76,7 +76,7 @@ export async function allSubscribers(db: D1Database): Promise<Subscriber[]> {
 	}));
 }
 
-/** Reserves a notification key; false means it was already sent. */
+/** reserves a notification key; false means it was already sent. */
 export async function claim(
 	db: D1Database,
 	endpoint: string,

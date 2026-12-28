@@ -1,9 +1,9 @@
-// Magnus formula over water, coefficients from Sonntag (1990) as used by WMO/DWD.
+// magnus formula over water, coefficients from sonntag (1990) as used by WMO/DWD.
 const A = 6.112;
 const B = 17.62;
 const C = 243.12;
 
-/** Saturation vapour pressure in hPa for air temperature in °C. */
+/** saturation vapour pressure in hPa for air temperature in °C. */
 export function saturationVapourPressure(t: number): number {
 	return A * Math.exp((B * t) / (C + t));
 }
@@ -17,12 +17,12 @@ export function dewPoint(t: number, relativeHumidity: number): number {
 	return (C * gamma) / (B - gamma);
 }
 
-/** Grams of water vapour per cubic metre of air. */
+/** grams of water vapour per cubic metre of air. */
 export function absoluteHumidity(t: number, dewPointC: number): number {
 	return (216.7 * saturationVapourPressure(dewPointC)) / (t + 273.15);
 }
 
-/** Relative humidity indoors once outdoor air is warmed to `indoorT` without adding moisture. */
+/** relative humidity indoors once outdoor air is warmed to `indoorT` without adding moisture. */
 export function indoorRelativeHumidity(outdoorDewPoint: number, indoorT: number): number {
 	return Math.min(
 		100,
@@ -30,7 +30,7 @@ export function indoorRelativeHumidity(outdoorDewPoint: number, indoorT: number)
 	);
 }
 
-/** Airing out only removes moisture when the outside air holds less of it. */
+/** airing out only removes moisture when the outside air holds less of it. */
 export function airingLowersHumidity(outdoorDewPoint: number, indoorDewPoint: number): boolean {
 	return outdoorDewPoint < indoorDewPoint;
 }

@@ -7,7 +7,7 @@ export class HttpError extends Error {
 	}
 }
 
-// A stalled request on a weak connection should fall back to cached data, not hang.
+// a stalled request on a weak connection should fall back to cached data, not hang.
 const TIMEOUT_MS = 15_000;
 
 export async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
