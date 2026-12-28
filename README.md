@@ -7,6 +7,15 @@ You can install it on a phone, a tablet or a computer.
 
 **Open it:** https://mist-weather.leventb151.workers.dev
 
+| | |
+| --- | --- |
+| **What it is for** | Know how the day will feel, compared with yesterday |
+| **Made with** | SvelteKit, TypeScript, Cloudflare Workers and D1, Web Push |
+| **How it works** | Takes the forecast from Open-Meteo and works out dew point, wind chill, frost and how well laundry dries, with the formulas weather services use. For "warmer than usual" it reads 30 years of climate data once per place, in a web worker. A small server checks every 10 minutes who needs a notification |
+| **Hardest part** | The explanation has to match the numbers on the screen. Air, wind and humidity are rounded so that they always add up to the temperature it feels like |
+| **Tests** | The formulas are checked against published values, the push encryption against the example in RFC 8291, and the notification times against late runs. A test also finds texts missing in one language |
+| **Status** | In use, can be installed. English, German and Turkish |
+
 ## What it shows
 
 - **Today:** how warm it feels and why, rain, snow and wind for the next 24
@@ -16,7 +25,6 @@ You can install it on a phone, a tablet or a computer.
 - **Details:** official warnings (Germany), UV, air quality and pollen on the
   days they matter, and a timeline for the whole week
 - Notifications before the times you are usually outside
-- English, German and Turkish
 
 Places and settings stay on your device. There are no accounts.
 
