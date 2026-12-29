@@ -73,27 +73,29 @@
 <h1>{t('details.title')}</h1>
 
 {#if i >= 0}
-	{#if cards.includes('alerts')}
-		<AlertsCard {alerts} timezone={forecast.timezone} />
-	{/if}
+	<div class="cards">
+		{#if cards.includes('alerts')}
+			<AlertsCard {alerts} timezone={forecast.timezone} />
+		{/if}
 
-	<HealthCards
-		show={{
-			uv: cards.includes('uv'),
-			airQuality: cards.includes('airQuality'),
-			pollen: cards.includes('pollen')
-		}}
-		{forecast}
-		{airQuality}
-		dayStart={todayStart}
-		{now}
-	/>
+		<HealthCards
+			show={{
+				uv: cards.includes('uv'),
+				airQuality: cards.includes('airQuality'),
+				pollen: cards.includes('pollen')
+			}}
+			{forecast}
+			{airQuality}
+			dayStart={todayStart}
+			{now}
+		/>
 
-	<TimelineCard {forecast} {airQuality} {normals} {normalsProgress} {now} />
+		<TimelineCard {forecast} {airQuality} {normals} {normalsProgress} {now} />
 
-	{#if cards.includes('windIce')}
-		<WindIceCard {forecast} start={i} />
-	{/if}
+		{#if cards.includes('windIce')}
+			<WindIceCard {forecast} start={i} />
+		{/if}
+	</div>
 
 	{#if external}
 		<p class="external small">

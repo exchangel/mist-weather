@@ -79,10 +79,7 @@
 		overscroll-behavior-y: contain;
 	}
 
-	/* one column on a phone, two or three next to each other on a wide screen */
 	.column {
-		columns: 3 340px;
-		column-gap: 14px;
 		max-width: 1240px;
 		margin: 0 auto;
 		padding: calc(var(--bar) + 16px) var(--gutter)
@@ -91,12 +88,5 @@
 
 	.column > :global(*) {
 		margin-bottom: 14px;
-		break-inside: avoid;
-	}
-
-	.column > :global(h1),
-	.column > :global(p),
-	.column > :global(.made) {
-		column-span: all;
 	}
 </style>

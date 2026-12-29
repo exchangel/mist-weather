@@ -41,72 +41,76 @@
 <h1>{t('humidity.title')}</h1>
 
 {#if i >= 0}
-	<section class="card now">
-		<div>
-			<span class="small">{t('humidity.dewPoint')}</span>
-			<strong class="big">{degrees(td)}</strong>
-			<span>{t(`comfort.${dewPointBand(td)}`)}</span>
-		</div>
-		<dl>
+	<div class="cards">
+		<section class="card now">
 			<div>
-				<dt class="small">{t('humidity.relative')}</dt>
-				<dd>{number(rh)} %</dd>
+				<span class="small">{t('humidity.dewPoint')}</span>
+				<strong class="big">{degrees(td)}</strong>
+				<span>{t(`comfort.${dewPointBand(td)}`)}</span>
 			</div>
-			<div>
-				<dt class="small">{t('humidity.absolute')}</dt>
-				<dd>{number(absoluteHumidity(temp, td), 1)} g/m³</dd>
+			<dl>
+				<div>
+					<dt class="small">{t('humidity.relative')}</dt>
+					<dd>{number(rh)} %</dd>
+				</div>
+				<div>
+					<dt class="small">{t('humidity.absolute')}</dt>
+					<dd>{number(absoluteHumidity(temp, td), 1)} g/m³</dd>
+				</div>
+			</dl>
+			<p class="small">
+				{t('humidity.absoluteHint', { g: number(absoluteHumidity(temp, td), 1) })}
+			</p>
+		</section>
+
+		<section class="card">
+			<h2>{t('humidity.next48')}</h2>
+			<DewPointChart {forecast} start={i} />
+		</section>
+
+		<section class="card">
+			<h2>{t('humidity.mapTitle')}</h2>
+			<ComfortMap {forecast} start={i} />
+		</section>
+
+		<section class="card" id="indoor">
+			<h2>{t('humidity.indoorTitle')}</h2>
+			<label class="slider">
+				<span>{t('humidity.heatedTo', { t: degrees(settings.indoorTemperature) })}</span>
+				<input
+					type="range"
+					min={INDOOR_MIN_T}
+					max={INDOOR_MAX_T}
+					step="1"
+					bind:value={settings.indoorTemperature}
+				/>
+			</label>
+			<div class="reading">
+				<strong class="big">{number(indoorRh)} %</strong>
+				<div>
+					<span>{t('humidity.indoorLabel')}</span>
+					<span class="small">{t('humidity.indoorIdeal')}</span>
+				</div>
 			</div>
-		</dl>
-		<p class="small">{t('humidity.absoluteHint', { g: number(absoluteHumidity(temp, td), 1) })}</p>
-	</section>
+			<p>{t(`humidity.indoor.${indoorFeel}`)}</p>
+		</section>
 
-	<section class="card">
-		<h2>{t('humidity.next48')}</h2>
-		<DewPointChart {forecast} start={i} />
-	</section>
+		<section class="card">
+			<h2>{t('humidity.airingTitle')}</h2>
+			<p>
+				{airingLowersHumidity(td, indoorTd) ? t('humidity.airingHelps') : t('humidity.airingAdds')}
+			</p>
+			<p class="small">
+				{t('humidity.airingAssumption', {
+					rh: TYPICAL_INDOOR_RH,
+					t: degrees(settings.indoorTemperature),
+					td: degrees(indoorTd)
+				})}
+			</p>
+		</section>
 
-	<section class="card">
-		<h2>{t('humidity.mapTitle')}</h2>
-		<ComfortMap {forecast} start={i} />
-	</section>
-
-	<section class="card" id="indoor">
-		<h2>{t('humidity.indoorTitle')}</h2>
-		<label class="slider">
-			<span>{t('humidity.heatedTo', { t: degrees(settings.indoorTemperature) })}</span>
-			<input
-				type="range"
-				min={INDOOR_MIN_T}
-				max={INDOOR_MAX_T}
-				step="1"
-				bind:value={settings.indoorTemperature}
-			/>
-		</label>
-		<div class="reading">
-			<strong class="big">{number(indoorRh)} %</strong>
-			<div>
-				<span>{t('humidity.indoorLabel')}</span>
-				<span class="small">{t('humidity.indoorIdeal')}</span>
-			</div>
-		</div>
-		<p>{t(`humidity.indoor.${indoorFeel}`)}</p>
-	</section>
-
-	<section class="card">
-		<h2>{t('humidity.airingTitle')}</h2>
-		<p>
-			{airingLowersHumidity(td, indoorTd) ? t('humidity.airingHelps') : t('humidity.airingAdds')}
-		</p>
-		<p class="small">
-			{t('humidity.airingAssumption', {
-				rh: TYPICAL_INDOOR_RH,
-				t: degrees(settings.indoorTemperature),
-				td: degrees(indoorTd)
-			})}
-		</p>
-	</section>
-
-	<LaundryCard {forecast} {now} />
+		<LaundryCard {forecast} {now} />
+	</div>
 {/if}
 
 <style>

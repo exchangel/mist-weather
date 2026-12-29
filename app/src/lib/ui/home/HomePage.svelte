@@ -28,17 +28,19 @@
 </script>
 
 {#if i >= 0}
-	<NowCard
-		apparent={forecast.hourly.apparent[i]}
-		temperature={forecast.hourly.temperature[i]}
-		humidity={forecast.hourly.humidity[i]}
-		windSpeed={forecast.hourly.windSpeed[i]}
-		yesterdayApparent={i >= 24 ? forecast.hourly.apparent[i - 24] : null}
-		yesterdayTime={forecast.hourly.time[Math.max(0, i - 24)]}
-		timezone={forecast.timezone}
-		changes={changes.length ? `${t('changes.intro')} ${changes.map(describe).join(', ')}.` : null}
-	/>
+	<div class="cards">
+		<NowCard
+			apparent={forecast.hourly.apparent[i]}
+			temperature={forecast.hourly.temperature[i]}
+			humidity={forecast.hourly.humidity[i]}
+			windSpeed={forecast.hourly.windSpeed[i]}
+			yesterdayApparent={i >= 24 ? forecast.hourly.apparent[i - 24] : null}
+			yesterdayTime={forecast.hourly.time[Math.max(0, i - 24)]}
+			timezone={forecast.timezone}
+			changes={changes.length ? `${t('changes.intro')} ${changes.map(describe).join(', ')}.` : null}
+		/>
 
-	<HourStrip {forecast} start={i} />
-	<SunCard {forecast} {now} />
+		<HourStrip {forecast} start={i} />
+		<SunCard {forecast} {now} />
+	</div>
 {/if}
